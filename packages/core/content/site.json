@@ -1,0 +1,1310 @@
+{
+  "identity": {
+    "name": {
+      "en": "Ahmed Adel Fekry Abdelkader",
+      "ar": "أحمد عادل فكري عبدالقادر"
+    },
+    "nickname": {
+      "en": "Ahmed4k4",
+      "ar": "Ahmed4k4"
+    },
+    "role": {
+      "en": "Computer Engineering Student · Full-Stack Web Developer · Embedded Systems & IoT",
+      "ar": "طالب هندسة حاسبات · مطور ويب متكامل · الأنظمة المدمجة وإنترنت الأشياء"
+    },
+    "tagline": {
+      "en": "I turn ideas into complete web platforms, connected devices, and practical engineering systems.",
+      "ar": "أحوّل الأفكار إلى منصات ويب متكاملة وأجهزة متصلة وحلول هندسية قابلة للتطبيق."
+    },
+    "bio": {
+      "en": "Computer Engineering student and developer working across full-stack web platforms and embedded systems. I build responsive business applications with Next.js, React, JavaScript/TypeScript, Firebase and Supabase, and develop firmware and IoT prototypes with C/C++, Arduino, AVR and ESP32. My work spans product architecture, databases and access control, PCB design, hardware integration and real-world workflows. Founder and Technical Lead at Archai Solutions.",
+      "ar": "طالب هندسة حاسبات ومطور أعمل في مجالين متكاملين: منصات الويب المتكاملة والأنظمة المدمجة. أطور تطبيقات أعمال باستخدام Next.js وReact وJavaScript/TypeScript وFirebase وSupabase، وأعمل على برمجة المتحكمات ونماذج إنترنت الأشياء باستخدام C/C++ وArduino وAVR وESP32. تشمل مشاريعي تصميم بنية الأنظمة وقواعد البيانات والصلاحيات، وتصميم الدوائر والـPCB وربط البرمجيات بالأجهزة. المؤسس والمسؤول التقني في Archai Solutions."
+    },
+    "photo": "/uploads/profile.webp",
+    "email": "Ahmad4k4@gmail.com",
+    "cv": "/uploads/resume.pdf",
+    "handle": "Ahmed4k4"
+  },
+  "theme": {
+    "brand": "#22D3EE",
+    "accent": "#F59E0B",
+    "font": "sans",
+    "motion": "reduced",
+    "blueprint": true,
+    "mode": "dark"
+  },
+  "seo": {
+    "title": {
+      "en": "Ahmed Adel (Ahmed4k4) — Web & Embedded Systems Developer",
+      "ar": "أحمد عادل (Ahmed4k4) — تطوير الويب والأنظمة المدمجة"
+    },
+    "description": {
+      "en": "Ahmed Adel Fekry Abdelkader is a Computer Engineering student and full-stack web and embedded systems developer in Cairo, Egypt. Building web platforms, firmware, IoT and PCB prototypes.",
+      "ar": "أحمد عادل فكري عبدالقادر طالب هندسة حاسبات ومطور ويب وأنظمة مدمجة من القاهرة، مصر. يعمل على منصات الويب والـFirmware وإنترنت الأشياء وتصميم الدوائر والـPCB."
+    },
+    "keywords": {
+      "en": "Ahmed Adel, Ahmed4k4, Computer Engineering, Full-Stack Developer, Embedded Systems, IoT, Firmware, C++, C, Arduino, ESP32, ATmega32, KiCad, Next.js, React, JavaScript, TypeScript, Firebase, Supabase, Cairo, Egypt",
+      "ar": "أحمد عادل, أحمد4k4, هندسة حاسبات, تطوير ويب, Full Stack, أنظمة مدمجة, إنترنت الأشياء, Firmware, C++, Arduino, ESP32, ATmega32, KiCad, Next.js, React, Firebase, Supabase, القاهرة, مصر"
+    },
+    "siteUrl": "https://ahmed-4k4.web.app",
+    "ogImage": "/og.png",
+    "googleVerification": "",
+    "bingVerification": ""
+  },
+  "nav": [
+    {
+      "id": "about",
+      "label": {
+        "en": "Profile",
+        "ar": "نبذة عني"
+      },
+      "visible": true
+    },
+    {
+      "id": "skills",
+      "label": {
+        "en": "Technical Expertise",
+        "ar": "المهارات التقنية"
+      },
+      "visible": true
+    },
+    {
+      "id": "experience",
+      "label": {
+        "en": "Experience",
+        "ar": "الخبرة"
+      },
+      "visible": true
+    },
+    {
+      "id": "work",
+      "label": {
+        "en": "Selected Work",
+        "ar": "المشاريع"
+      },
+      "visible": true
+    },
+    {
+      "id": "services",
+      "label": {
+        "en": "What I Build",
+        "ar": "مجالات العمل"
+      },
+      "visible": true
+    },
+    {
+      "id": "education",
+      "label": {
+        "en": "Education & Training",
+        "ar": "التعليم والتدريب"
+      },
+      "visible": true
+    },
+    {
+      "id": "achievements",
+      "label": {
+        "en": "Engineering Highlights",
+        "ar": "محطات ومخرجات"
+      },
+      "visible": true
+    },
+    {
+      "id": "contact",
+      "label": {
+        "en": "Contact",
+        "ar": "تواصل"
+      },
+      "visible": true
+    }
+  ],
+  "links": [
+    {
+      "label": "GitHub",
+      "url": "https://github.com/ahmed4k4",
+      "group": "personal"
+    },
+    {
+      "label": "Portfolio",
+      "url": "https://ahmed-4k4.web.app",
+      "group": "personal"
+    },
+    {
+      "label": "GitHub Pages",
+      "url": "https://ahmed4k4.github.io/CV-Ahmed-Adel/",
+      "group": "personal"
+    },
+    {
+      "label": "LinkedIn",
+      "url": "https://www.linkedin.com/in/ahmed-adel-4k4",
+      "group": "personal"
+    },
+    {
+      "label": "Email",
+      "url": "mailto:Ahmad4k4@gmail.com",
+      "group": "personal"
+    },
+    {
+      "label": "Phone",
+      "url": "tel:+201061219234",
+      "group": "personal"
+    },
+    {
+      "label": "WhatsApp",
+      "url": "https://wa.me/201061219234",
+      "group": "personal"
+    },
+    {
+      "label": "Website",
+      "url": "https://archai-website-navy.vercel.app",
+      "group": "archai"
+    },
+    {
+      "label": "GitHub",
+      "url": "https://github.com/Archai-Solution",
+      "group": "archai"
+    }
+  ],
+  "skills": [
+    {
+      "id": "embedded-systems-0-arduino",
+      "group": "Embedded Systems",
+      "name": "Arduino",
+      "level": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "embedded-systems-1-avr--atmega32",
+      "group": "Embedded Systems",
+      "name": "AVR / ATmega32",
+      "level": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "embedded-systems-2-esp32--esp8266",
+      "group": "Embedded Systems",
+      "name": "ESP32 / ESP8266",
+      "level": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "embedded-systems-3-microcontroller-programming",
+      "group": "Embedded Systems",
+      "name": "Microcontroller Programming",
+      "level": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "embedded-systems-4-firmware-drivers",
+      "group": "Embedded Systems",
+      "name": "Firmware Drivers",
+      "level": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "embedded-systems-5-sensors--actuators",
+      "group": "Embedded Systems",
+      "name": "Sensors & Actuators",
+      "level": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "programming-0-c",
+      "group": "Programming",
+      "name": "C",
+      "level": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "programming-1-c",
+      "group": "Programming",
+      "name": "C++",
+      "level": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "programming-2-javascript",
+      "group": "Programming",
+      "name": "JavaScript",
+      "level": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "programming-3-typescript",
+      "group": "Programming",
+      "name": "TypeScript",
+      "level": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "programming-4-python",
+      "group": "Programming",
+      "name": "Python",
+      "level": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "programming-5-php",
+      "group": "Programming",
+      "name": "PHP",
+      "level": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "web-development-0-html5",
+      "group": "Web Development",
+      "name": "HTML5",
+      "level": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "web-development-1-css3",
+      "group": "Web Development",
+      "name": "CSS3",
+      "level": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "web-development-2-react",
+      "group": "Web Development",
+      "name": "React",
+      "level": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "web-development-3-next-js",
+      "group": "Web Development",
+      "name": "Next.js",
+      "level": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "web-development-4-tailwind-css",
+      "group": "Web Development",
+      "name": "Tailwind CSS",
+      "level": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "web-development-5-node-js",
+      "group": "Web Development",
+      "name": "Node.js",
+      "level": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "backend-&-databases-0-firebase",
+      "group": "Backend & Databases",
+      "name": "Firebase",
+      "level": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "backend-&-databases-1-cloud-firestore",
+      "group": "Backend & Databases",
+      "name": "Cloud Firestore",
+      "level": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "backend-&-databases-2-supabase",
+      "group": "Backend & Databases",
+      "name": "Supabase",
+      "level": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "backend-&-databases-3-postgresql",
+      "group": "Backend & Databases",
+      "name": "PostgreSQL",
+      "level": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "backend-&-databases-4-mysql",
+      "group": "Backend & Databases",
+      "name": "MySQL",
+      "level": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "backend-&-databases-5-rest-apis",
+      "group": "Backend & Databases",
+      "name": "REST APIs",
+      "level": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "communication-protocols-0-uart",
+      "group": "Communication Protocols",
+      "name": "UART",
+      "level": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "communication-protocols-1-spi",
+      "group": "Communication Protocols",
+      "name": "SPI",
+      "level": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "communication-protocols-2-i2c",
+      "group": "Communication Protocols",
+      "name": "I2C",
+      "level": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "communication-protocols-3-bluetooth",
+      "group": "Communication Protocols",
+      "name": "Bluetooth",
+      "level": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "communication-protocols-4-wi-fi",
+      "group": "Communication Protocols",
+      "name": "Wi-Fi",
+      "level": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "communication-protocols-5-serial-communication",
+      "group": "Communication Protocols",
+      "name": "Serial Communication",
+      "level": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "hardware-design-&-tools-0-kicad",
+      "group": "Hardware Design & Tools",
+      "name": "KiCad",
+      "level": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "hardware-design-&-tools-1-pcb-schematic--layout",
+      "group": "Hardware Design & Tools",
+      "name": "PCB Schematic & Layout",
+      "level": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "hardware-design-&-tools-2-fusion-360",
+      "group": "Hardware Design & Tools",
+      "name": "Fusion 360",
+      "level": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "hardware-design-&-tools-3-blender",
+      "group": "Hardware Design & Tools",
+      "name": "Blender",
+      "level": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "hardware-design-&-tools-4-3ds-max",
+      "group": "Hardware Design & Tools",
+      "name": "3ds Max",
+      "level": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "hardware-design-&-tools-5-git--github",
+      "group": "Hardware Design & Tools",
+      "name": "Git & GitHub",
+      "level": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "hardware-design-&-tools-6-vs-code",
+      "group": "Hardware Design & Tools",
+      "name": "VS Code",
+      "level": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "hardware-design-&-tools-7-arduino-ide",
+      "group": "Hardware Design & Tools",
+      "name": "Arduino IDE",
+      "level": {
+        "en": "",
+        "ar": ""
+      }
+    }
+  ],
+  "experience": [
+    {
+      "id": "archai",
+      "role": {
+        "en": "Founder & Technical Lead",
+        "ar": "المؤسس والمسؤول التقني"
+      },
+      "company": "Archai Solutions",
+      "period": {
+        "en": "Jul 2026 – Present",
+        "ar": "يوليو 2026 – الآن"
+      },
+      "summary": {
+        "en": "Founded a technology venture focused on custom software, full-stack web platforms, embedded systems and IoT. Lead technical direction, solution architecture and delivery across internal products and client-oriented work.",
+        "ar": "أسست كيانًا تقنيًا يعمل على البرمجيات المخصصة ومنصات الويب والأنظمة المدمجة وإنترنت الأشياء. أقود التوجه التقني وتصميم الحلول ومتابعة تنفيذ المنتجات الداخلية ومشروعات العملاء."
+      }
+    },
+    {
+      "id": "freelance",
+      "role": {
+        "en": "Freelance Web & Embedded Systems Developer",
+        "ar": "مطور ويب وأنظمة مدمجة مستقل"
+      },
+      "company": "Independent",
+      "period": {
+        "en": "2024 – Present",
+        "ar": "2024 – الآن"
+      },
+      "summary": {
+        "en": "Develop custom web applications, e-commerce and management platforms, and microcontroller-based prototypes. Work across requirements, interface implementation, database design, firmware, debugging and hardware integration.",
+        "ar": "أطور تطبيقات ويب مخصصة ومنصات تجارة إلكترونية وإدارة، إلى جانب نماذج أولية تعتمد على المتحكمات الدقيقة. تشمل المهام تحليل المتطلبات وتنفيذ الواجهات وتصميم قواعد البيانات والـFirmware وتصحيح الأعطال وربط البرمجيات بالأجهزة."
+      }
+    }
+  ],
+  "education": [
+    {
+      "id": "bsc",
+      "title": {
+        "en": "Bachelor of Computer Engineering — Senior Year",
+        "ar": "بكالوريوس هندسة الحاسبات — الفرقة النهائية"
+      },
+      "place": {
+        "en": "Modern Academy for Engineering · Cairo",
+        "ar": "الأكاديمية الحديثة للهندسة · القاهرة"
+      },
+      "period": {
+        "en": "2022 – Present · Expected graduation: 2027",
+        "ar": "2022 – الآن · التخرج المتوقع: 2027"
+      }
+    },
+    {
+      "id": "iti-embedded",
+      "title": {
+        "en": "Intensive Embedded Systems Training",
+        "ar": "تدريب مكثف في الأنظمة المدمجة"
+      },
+      "place": {
+        "en": "Information Technology Institute (ITI)",
+        "ar": "معهد تكنولوجيا المعلومات (ITI)"
+      },
+      "period": {
+        "en": "AVR, C programming, timers, ADC, UART, SPI, I2C and driver architecture",
+        "ar": "AVR وبرمجة C والمؤقتات وADC وUART وSPI وI2C وبنية الـDrivers"
+      }
+    },
+    {
+      "id": "amit-ai",
+      "title": {
+        "en": "Artificial Intelligence Training",
+        "ar": "تدريب الذكاء الاصطناعي"
+      },
+      "place": {
+        "en": "AMIT Learning",
+        "ar": "AMIT Learning"
+      },
+      "period": {
+        "en": "Machine learning fundamentals and Python data libraries",
+        "ar": "أساسيات تعلم الآلة ومكتبات تحليل البيانات في Python"
+      }
+    }
+  ],
+  "services": [
+    {
+      "id": "web",
+      "title": {
+        "en": "Full-Stack Web Platforms",
+        "ar": "منصات ويب متكاملة"
+      },
+      "summary": {
+        "en": "Responsive bilingual websites, dashboards, SaaS products, role-based workflows and database-backed business systems.",
+        "ar": "مواقع متجاوبة وثنائية اللغة ولوحات تحكم ومنتجات SaaS وأنظمة أعمال تعتمد على قواعد البيانات والصلاحيات."
+      }
+    },
+    {
+      "id": "embedded",
+      "title": {
+        "en": "Embedded Firmware & IoT",
+        "ar": "برمجة الأنظمة المدمجة وإنترنت الأشياء"
+      },
+      "summary": {
+        "en": "Microcontroller firmware, sensor integration, motor control, communication protocols and connected prototypes.",
+        "ar": "برمجة المتحكمات الدقيقة وربط المستشعرات والتحكم في المحركات وبروتوكولات الاتصال والنماذج المتصلة."
+      }
+    },
+    {
+      "id": "hardware",
+      "title": {
+        "en": "Circuit & PCB Prototyping",
+        "ar": "تصميم الدوائر والـPCB"
+      },
+      "summary": {
+        "en": "Circuit design, schematic capture, PCB layout and practical hardware validation for embedded projects.",
+        "ar": "تصميم الدوائر والمخططات وتخطيط لوحات PCB واختبار النماذج العملية لمشروعات الأنظمة المدمجة."
+      }
+    },
+    {
+      "id": "iot",
+      "title": {
+        "en": "System Integration & Automation",
+        "ar": "تكامل الأنظمة والأتمتة"
+      },
+      "summary": {
+        "en": "Connecting web applications, local services, printers, devices and AI-assisted workflows into practical systems.",
+        "ar": "ربط تطبيقات الويب والخدمات المحلية والطابعات والأجهزة وسير العمل المدعوم بالذكاء الاصطناعي في أنظمة عملية."
+      }
+    }
+  ],
+  "achievements": [
+    {
+      "id": "fullstack",
+      "title": {
+        "en": "Built bilingual business platforms with role-based access, project workflows, customer management and cloud-backed data.",
+        "ar": "تطوير منصات أعمال ثنائية اللغة تشمل الصلاحيات وإدارة المشروعات والعملاء والبيانات السحابية."
+      }
+    },
+    {
+      "id": "printing",
+      "title": {
+        "en": "Integrated browser-based POS workflows with a local Windows print agent and Arabic ESC/POS receipt rendering.",
+        "ar": "ربط أنظمة نقاط البيع عبر المتصفح ببرنامج طباعة محلي على Windows مع دعم طباعة الإيصالات العربية بصيغة ESC/POS."
+      }
+    },
+    {
+      "id": "hardware",
+      "title": {
+        "en": "Worked across microcontroller firmware, PCB design, energy-harvesting circuits and robotic prototypes.",
+        "ar": "العمل على برمجة المتحكمات وتصميم لوحات PCB ودوائر حصاد الطاقة والنماذج الروبوتية."
+      }
+    }
+  ],
+  "categories": [
+    {
+      "id": "web",
+      "name": {
+        "en": "Web & Full-Stack",
+        "ar": "الويب والـFull-Stack"
+      }
+    },
+    {
+      "id": "embedded",
+      "name": {
+        "en": "Embedded & IoT",
+        "ar": "الأنظمة المدمجة وإنترنت الأشياء"
+      }
+    },
+    {
+      "id": "hardware",
+      "name": {
+        "en": "Hardware & PCB",
+        "ar": "الهاردوير وتصميم PCB"
+      }
+    },
+    {
+      "id": "ai",
+      "name": {
+        "en": "AI & Automation",
+        "ar": "الذكاء الاصطناعي والأتمتة"
+      }
+    }
+  ],
+  "projects": [
+    {
+      "id": "archai-hub",
+      "categoryId": "web",
+      "status": "published",
+      "title": {
+        "en": "Archai Hub — Project & Team Management",
+        "ar": "Archai Hub — إدارة المشروعات وفريق العمل"
+      },
+      "summary": {
+        "en": "A bilingual workspace for managing projects, team members, tasks, progress, files, PDFs and project notes.",
+        "ar": "منصة ثنائية اللغة لإدارة المشروعات وأعضاء الفريق والمهام ونسب الإنجاز والملفات وملفات PDF والملاحظات."
+      },
+      "tags": [
+        "Next.js",
+        "React",
+        "TypeScript",
+        "Supabase",
+        "PostgreSQL",
+        "RLS",
+        "Tailwind CSS"
+      ],
+      "url": "",
+      "caseStudy": {
+        "problem": {
+          "en": "Teams need a shared place to coordinate project work, ownership, tasks and documents without exposing every record to every user.",
+          "ar": "تحتاج الفرق إلى مكان موحد لتنظيم المشروعات والمسؤوليات والمهام والمستندات مع التحكم في صلاحيات الوصول لكل مستخدم."
+        },
+        "solution": {
+          "en": "Built a bilingual project workspace with admin and member experiences, project membership, task tracking, progress, file uploads, PDFs and notes.",
+          "ar": "تطوير منصة ثنائية اللغة بواجهات للإدارة والأعضاء، مع عضوية المشروعات وتتبع المهام والإنجاز ورفع الملفات وملفات PDF والملاحظات."
+        },
+        "role": {
+          "en": "Product architecture and full-stack implementation.",
+          "ar": "تصميم بنية المنتج وتنفيذ الـFull-Stack."
+        },
+        "architecture": {
+          "en": "Next.js App Router with Supabase authentication and PostgreSQL. Access model includes platform roles and project-level OWNER, ADMIN, MEMBER and VIEWER permissions, backed by database policies.",
+          "ar": "Next.js App Router مع مصادقة Supabase وقاعدة PostgreSQL، ونظام صلاحيات على مستوى المنصة والمشروع يشمل OWNER وADMIN وMEMBER وVIEWER مع سياسات قاعدة البيانات."
+        },
+        "result": {
+          "en": "A structured foundation for team collaboration and project visibility.",
+          "ar": "قاعدة منظمة للتعاون بين أعضاء الفريق ومتابعة المشروعات."
+        }
+      }
+    },
+    {
+      "id": "archai-showcase",
+      "categoryId": "web",
+      "status": "published",
+      "title": {
+        "en": "Archai Solutions — Corporate Web Experience",
+        "ar": "Archai Solutions — الموقع التعريفي للشركة"
+      },
+      "summary": {
+        "en": "A bilingual company website with Arabic RTL support, project showcases, animated visual identity and dashboard-oriented content architecture.",
+        "ar": "موقع شركة ثنائي اللغة يدعم العربية RTL ويعرض المشروعات بهوية بصرية تفاعلية وبنية محتوى قابلة للإدارة."
+      },
+      "tags": [
+        "Next.js",
+        "React",
+        "TypeScript",
+        "next-intl",
+        "Supabase",
+        "GSAP",
+        "Responsive UI"
+      ],
+      "url": "https://archai-website-navy.vercel.app",
+      "caseStudy": {
+        "problem": {
+          "en": "A company website must communicate a clear technical identity in Arabic and English while keeping content maintainable as services and projects evolve.",
+          "ar": "يحتاج الموقع التعريفي إلى عرض هوية تقنية واضحة بالعربية والإنجليزية مع سهولة تحديث المحتوى مع تطور الخدمات والمشروعات."
+        },
+        "solution": {
+          "en": "Developed a responsive bilingual company experience with RTL layouts, service and project sections, motion-led presentation and dashboard-connected content direction.",
+          "ar": "تطوير تجربة شركة متجاوبة وثنائية اللغة، مع تخطيطات RTL وأقسام للخدمات والمشروعات وعناصر حركة وبنية محتوى موجهة للإدارة."
+        },
+        "role": {
+          "en": "Founder and technical lead; led the web architecture and implementation.",
+          "ar": "المؤسس والمسؤول التقني؛ قيادة بنية الموقع وتنفيذه."
+        },
+        "architecture": {
+          "en": "Next.js App Router, next-intl routing, Supabase integration and responsive component styling. Visual layers use controlled motion rather than requiring a heavy 3D scene on every page.",
+          "ar": "Next.js App Router وnext-intl للتوجيه متعدد اللغات وSupabase وتنسيقات متجاوبة للمكونات، مع استخدام حركة محسوبة دون فرض مشهد 3D ثقيل على كل الصفحات."
+        },
+        "result": {
+          "en": "A bilingual public-facing experience for the Archai brand.",
+          "ar": "واجهة عامة ثنائية اللغة لهوية Archai."
+        }
+      }
+    },
+    {
+      "id": "secure-lms",
+      "categoryId": "web",
+      "status": "published",
+      "title": {
+        "en": "Secure LMS Marketplace",
+        "ar": "منصة تعليم إلكتروني وسوق للدورات"
+      },
+      "summary": {
+        "en": "A course marketplace foundation for instructors, students and administrators, with private video storage and access-controlled learning content.",
+        "ar": "بنية منصة دورات للمدرسين والطلاب والإدارة، مع تخزين خاص للفيديوهات والتحكم في الوصول للمحتوى التعليمي."
+      },
+      "tags": [
+        "Next.js 15",
+        "React",
+        "TypeScript",
+        "Supabase",
+        "PostgreSQL",
+        "RLS",
+        "Cloudflare R2"
+      ],
+      "url": "",
+      "caseStudy": {
+        "problem": {
+          "en": "A learning marketplace needs clear roles, protected course content and a scalable way to store large video assets without making private lessons public.",
+          "ar": "تحتاج منصة الدورات إلى صلاحيات واضحة وحماية المحتوى التعليمي وطريقة قابلة للتوسع لتخزين الفيديوهات دون إتاحتها للعامة."
+        },
+        "solution": {
+          "en": "Designed course, instructor, student and admin workflows with course management, lessons, private video storage, signed access and a payment-ready data model.",
+          "ar": "تصميم مسارات إدارة الدورات والمدرسين والطلاب والإدارة، مع الدروس وتخزين الفيديوهات الخاص وروابط وصول موقعة وبنية بيانات جاهزة لربط المدفوعات."
+        },
+        "role": {
+          "en": "Full-stack product development and security-focused implementation.",
+          "ar": "تطوير المنتج من الواجهة إلى الخلفية مع التركيز على الأمان."
+        },
+        "architecture": {
+          "en": "Next.js 15 with Supabase Auth, PostgreSQL and Row Level Security; Cloudflare R2 for private media with signed upload/playback workflows and an HLS processing direction.",
+          "ar": "Next.js 15 مع Supabase Auth وPostgreSQL وسياسات Row Level Security، وتخزين خاص عبر Cloudflare R2 مع روابط رفع وتشغيل موقعة وتجهيز لمسار HLS."
+        },
+        "result": {
+          "en": "An extensible LMS foundation; the product is under active development.",
+          "ar": "بنية قابلة للتوسع لمنصة LMS، والمشروع قيد التطوير."
+        }
+      }
+    },
+    {
+      "id": "archai-pos-print",
+      "categoryId": "web",
+      "status": "published",
+      "title": {
+        "en": "Arabic POS & Local Print Agent",
+        "ar": "نظام نقاط بيع عربي ووكيل طباعة محلي"
+      },
+      "summary": {
+        "en": "An Arabic RTL point-of-sale workflow with admin and employee roles, Firebase data and a Windows print agent for local thermal printers.",
+        "ar": "نظام نقاط بيع بواجهة عربية RTL وصلاحيات إدارة وموظفين وبيانات Firebase مع وكيل طباعة محلي على Windows للطابعات الحرارية."
+      },
+      "tags": [
+        "Next.js",
+        "TypeScript",
+        "Firebase",
+        "Cloud Firestore",
+        "ESC/POS",
+        "Windows Print Agent"
+      ],
+      "url": "",
+      "caseStudy": {
+        "problem": {
+          "en": "A browser-hosted POS cannot directly depend on a server-side loopback address to reach a printer installed on the cashier computer.",
+          "ar": "لا يمكن لنظام نقاط البيع المستضاف على الويب الاعتماد على عنوان loopback في السيرفر للوصول إلى الطابعة المتصلة بجهاز الكاشير."
+        },
+        "solution": {
+          "en": "Separated invoice creation from local device printing: the web application sends a job to a local print agent, which forwards printer-ready output to the thermal printer.",
+          "ar": "فصل إنشاء الفاتورة عن الطباعة المحلية؛ يرسل تطبيق الويب مهمة إلى وكيل طباعة يعمل محليًا، ثم يحولها إلى خرج مناسب للطابعة الحرارية."
+        },
+        "role": {
+          "en": "Designed the application workflow and printing integration.",
+          "ar": "تصميم مسار عمل التطبيق وتكامل الطباعة."
+        },
+        "architecture": {
+          "en": "Next.js and Firebase for the application; a local Windows print service bridges the browser to TCP/ESC-POS output, including rasterized Arabic invoice rendering.",
+          "ar": "Next.js وFirebase للتطبيق، وخدمة طباعة محلية على Windows تربط المتصفح بخرج TCP/ESC-POS مع تجهيز الإيصالات العربية كصور نقطية عند الحاجة."
+        },
+        "result": {
+          "en": "A practical local-printing architecture for web-based POS deployments.",
+          "ar": "بنية عملية للطباعة المحلية في أنظمة نقاط البيع المعتمدة على الويب."
+        }
+      }
+    },
+    {
+      "id": "archai-nfc",
+      "categoryId": "web",
+      "status": "published",
+      "title": {
+        "en": "NFC & QR Customer Capture",
+        "ar": "نظام تسجيل العملاء عبر NFC وQR"
+      },
+      "summary": {
+        "en": "A Firebase-based customer capture system with brand accounts, branch-specific public links, configurable forms and spreadsheet exports.",
+        "ar": "نظام تسجيل عملاء يعتمد على Firebase مع حسابات للعلامات التجارية وروابط عامة ثابتة لكل فرع ونماذج قابلة للتخصيص وتصدير Excel."
+      },
+      "tags": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Firebase",
+        "Firestore",
+        "NFC",
+        "QR",
+        "Excel Export"
+      ],
+      "url": "",
+      "caseStudy": {
+        "problem": {
+          "en": "Businesses need to collect customer details at physical branches while keeping branch records separate and public QR/NFC links stable.",
+          "ar": "تحتاج الأنشطة التجارية إلى جمع بيانات العملاء داخل الفروع مع فصل سجلات كل فرع والحفاظ على ثبات روابط QR وNFC العامة."
+        },
+        "solution": {
+          "en": "Built brand and branch management, configurable customer forms, branch-specific customer lists, customer details, date filters and role-specific Excel exports.",
+          "ar": "تطوير إدارة العلامات التجارية والفروع والنماذج القابلة للتخصيص وقوائم العملاء الخاصة بكل فرع وتفاصيل العميل وفلاتر التاريخ وتصدير Excel حسب الصلاحيات."
+        },
+        "role": {
+          "en": "Designed the application structure and Firebase data workflows.",
+          "ar": "تصميم هيكل التطبيق ومسارات البيانات على Firebase."
+        },
+        "architecture": {
+          "en": "Plain HTML, CSS and JavaScript with Firebase Authentication and Firestore; public branch URLs are stable identifiers suitable for QR and NFC tags.",
+          "ar": "HTML وCSS وJavaScript بدون إطار عمل ثقيل، مع Firebase Authentication وFirestore؛ وروابط الفروع العامة تعتمد على معرّفات ثابتة مناسبة لرموز QR ووسوم NFC."
+        },
+        "result": {
+          "en": "A simple branch-oriented workflow for in-person customer data capture.",
+          "ar": "مسار بسيط لتسجيل بيانات العملاء داخل الفروع."
+        }
+      }
+    },
+    {
+      "id": "quiz-platform",
+      "categoryId": "web",
+      "status": "published",
+      "title": {
+        "en": "Online Examination & Quiz System",
+        "ar": "نظام امتحانات واختبارات إلكتروني"
+      },
+      "summary": {
+        "en": "A PHP-based examination application with question management, student exams, result handling and admin pages.",
+        "ar": "تطبيق امتحانات مبني بـPHP لإدارة الأسئلة والاختبارات ونتائج الطلاب وصفحات الإدارة."
+      },
+      "tags": [
+        "PHP",
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "JSON"
+      ],
+      "url": "https://github.com/ahmed4k4/quiz",
+      "caseStudy": {
+        "problem": {
+          "en": "An online examination workflow needs separate administration tools for managing questions and reviewing student results.",
+          "ar": "يحتاج نظام الامتحانات الإلكتروني إلى أدوات إدارية مستقلة لإدارة الأسئلة ومراجعة نتائج الطلاب."
+        },
+        "solution": {
+          "en": "Created exam pages and admin functions for question creation, editing, deletion, exam delivery and result review.",
+          "ar": "إنشاء صفحات الاختبارات ووظائف الإدارة لإضافة الأسئلة وتعديلها وحذفها وتقديم الامتحان ومراجعة النتائج."
+        },
+        "role": {
+          "en": "Built the public repository project.",
+          "ar": "تنفيذ المشروع المنشور على GitHub."
+        },
+        "architecture": {
+          "en": "PHP pages with JSON data files for question and result records, plus HTML/CSS front-end pages.",
+          "ar": "صفحات PHP مع ملفات JSON لبيانات الأسئلة والنتائج وواجهات HTML/CSS."
+        },
+        "result": {
+          "en": "Public repository available on GitHub.",
+          "ar": "المشروع متاح في مستودع عام على GitHub."
+        }
+      }
+    },
+    {
+      "id": "quran-web",
+      "categoryId": "web",
+      "status": "published",
+      "title": {
+        "en": "Quran Reading & Audio Website",
+        "ar": "موقع القرآن الكريم للقراءة والاستماع"
+      },
+      "summary": {
+        "en": "A lightweight Quran website with reading-oriented pages, image assets and bundled audio recitations.",
+        "ar": "موقع خفيف للقرآن الكريم يركز على القراءة ويضم صورًا وملفات تلاوات صوتية."
+      },
+      "tags": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "jQuery",
+        "Audio"
+      ],
+      "url": "https://github.com/ahmed4k4/quran",
+      "caseStudy": {
+        "problem": {
+          "en": "A focused reading experience should keep navigation simple and make the available audio material easy to access.",
+          "ar": "تحتاج تجربة القراءة إلى تنقل بسيط وإتاحة واضحة للمحتوى الصوتي المتوفر."
+        },
+        "solution": {
+          "en": "Built a static website with page styling, image resources and audio files for recitation playback.",
+          "ar": "إنشاء موقع ثابت بتنسيقات للصفحات وموارد الصور وملفات صوتية لتشغيل التلاوات."
+        },
+        "role": {
+          "en": "Built the public repository project.",
+          "ar": "تنفيذ المشروع المنشور على GitHub."
+        },
+        "architecture": {
+          "en": "HTML and CSS with JavaScript/jQuery interactions and local audio/image assets.",
+          "ar": "HTML وCSS مع تفاعلات JavaScript/jQuery وملفات صوتية وصور محلية."
+        },
+        "result": {
+          "en": "Public repository available on GitHub.",
+          "ar": "المشروع متاح في مستودع عام على GitHub."
+        }
+      }
+    },
+    {
+      "id": "ai-api",
+      "categoryId": "ai",
+      "status": "published",
+      "title": {
+        "en": "Python Machine Learning API",
+        "ar": "واجهة API لمشروعات تعلم الآلة"
+      },
+      "summary": {
+        "en": "A Python API and machine-learning project with model code and structured datasets.",
+        "ar": "مشروع API باستخدام Python وتعلم الآلة، يضم كود النموذج ومجموعات بيانات منظمة."
+      },
+      "tags": [
+        "Python",
+        "Machine Learning",
+        "API",
+        "Data"
+      ],
+      "url": "https://github.com/ahmed4k4/ai-api",
+      "caseStudy": {
+        "problem": {
+          "en": "Predictive workflows require a reusable model layer and a way to expose model functionality to an application.",
+          "ar": "تحتاج تطبيقات التنبؤ إلى طبقة نموذج قابلة لإعادة الاستخدام وطريقة لإتاحة وظائف النموذج للتطبيقات."
+        },
+        "solution": {
+          "en": "Created a Python API project with a model module and CSV datasets for experimentation.",
+          "ar": "إنشاء مشروع API بلغة Python مع ملف للنموذج ومجموعات بيانات CSV للتجربة."
+        },
+        "role": {
+          "en": "Built the public repository project.",
+          "ar": "تنفيذ المشروع المنشور على GitHub."
+        },
+        "architecture": {
+          "en": "Python API code with a separate machine-learning module and CSV data files.",
+          "ar": "كود API بلغة Python مع وحدة مستقلة لتعلم الآلة وملفات بيانات CSV."
+        },
+        "result": {
+          "en": "Public repository available on GitHub.",
+          "ar": "المشروع متاح في مستودع عام على GitHub."
+        }
+      }
+    },
+    {
+      "id": "pc-build-ai",
+      "categoryId": "ai",
+      "status": "published",
+      "title": {
+        "en": "AI-Assisted PC Build Recommender",
+        "ar": "مساعد ذكي لتجميعات الكمبيوتر"
+      },
+      "summary": {
+        "en": "A PC configuration tool focused on Egyptian-pound budgets, component compatibility and guided AI-assisted build recommendations.",
+        "ar": "أداة لتجميع أجهزة الكمبيوتر تركز على الميزانيات بالجنيه المصري وتوافق القطع واقتراح التجميعات بمساعدة الذكاء الاصطناعي."
+      },
+      "tags": [
+        "JavaScript",
+        "AI Integration",
+        "PC Components",
+        "Compatibility",
+        "EGP Pricing"
+      ],
+      "url": "",
+      "caseStudy": {
+        "problem": {
+          "en": "Choosing a balanced PC build requires matching component compatibility to a real budget and available parts.",
+          "ar": "اختيار تجميعة متوازنة يحتاج إلى مراعاة توافق المكونات مع الميزانية الفعلية والقطع المتاحة."
+        },
+        "solution": {
+          "en": "Designed a guided build workflow with budget constraints in EGP, compatibility checks, paginated component listings and AI-assisted recommendations.",
+          "ar": "تصميم مسار لتجميع الجهاز بميزانية بالجنيه المصري، وفحص توافق القطع، وقوائم مكونات مقسمة إلى صفحات، واقتراحات بمساعدة الذكاء الاصطناعي."
+        },
+        "role": {
+          "en": "Product workflow and application development.",
+          "ar": "تصميم مسار المنتج وتطوير التطبيق."
+        },
+        "architecture": {
+          "en": "A JavaScript-oriented web application with an AI build-generation endpoint and structured component data.",
+          "ar": "تطبيق ويب يعتمد على JavaScript مع نقطة API لتوليد التجميعات وبيانات منظمة للمكونات."
+        },
+        "result": {
+          "en": "An evolving tool for clearer PC build planning and component selection.",
+          "ar": "أداة قيد التطوير لتسهيل تخطيط التجميعات واختيار المكونات."
+        }
+      }
+    },
+    {
+      "id": "embedded-robotics",
+      "categoryId": "embedded",
+      "status": "published",
+      "title": {
+        "en": "Arduino & ESP32 Robotics Projects",
+        "ar": "مشروعات الروبوتات باستخدام Arduino وESP32"
+      },
+      "summary": {
+        "en": "A collection of embedded prototypes including line following, obstacle avoidance, Bluetooth-controlled movement, smart-home control and an ESP32 robot arm.",
+        "ar": "مجموعة نماذج مدمجة تشمل تتبع الخط وتجنب العوائق والتحكم عبر Bluetooth وأنظمة المنزل الذكي وذراعًا روبوتية تعمل بـESP32."
+      },
+      "tags": [
+        "C",
+        "C++",
+        "Arduino",
+        "ESP32",
+        "IR Sensors",
+        "Ultrasonic",
+        "Bluetooth",
+        "Wi-Fi"
+      ],
+      "url": "",
+      "caseStudy": {
+        "problem": {
+          "en": "Robotics prototypes combine sensing, actuation, embedded logic and reliable communication between the controller and external devices.",
+          "ar": "تجمع النماذج الروبوتية بين الاستشعار والتحريك والمنطق المضمن والاتصال الموثوق بين المتحكم والأجهزة الخارجية."
+        },
+        "solution": {
+          "en": "Developed several learning and prototype builds: an IR line follower, an ultrasonic obstacle-avoiding car, a smartphone-controlled car, Wi-Fi smart-home control and an ESP32 robotic arm.",
+          "ar": "تنفيذ عدة مشروعات تعليمية ونماذج أولية: سيارة تتبع خط بحساسات IR، وسيارة تتجنب العوائق بالموجات فوق الصوتية، وسيارة تعمل بتحكم الهاتف، ونظام منزل ذكي عبر Wi-Fi، وذراع روبوتية باستخدام ESP32."
+        },
+        "role": {
+          "en": "Firmware development, controller integration and hardware testing.",
+          "ar": "تطوير الـFirmware وربط المتحكمات واختبار الهاردوير."
+        },
+        "architecture": {
+          "en": "Arduino and ESP32 microcontrollers, sensor inputs, motor drivers and Bluetooth/Wi-Fi communication.",
+          "ar": "متحكمات Arduino وESP32 مع مداخل المستشعرات ودرايفرات المحركات واتصالات Bluetooth وWi-Fi."
+        },
+        "result": {
+          "en": "Hands-on experience connecting firmware with physical hardware.",
+          "ar": "خبرة عملية في ربط الـFirmware بالدوائر والأجزاء الميكانيكية."
+        }
+      }
+    },
+    {
+      "id": "piezo-tile",
+      "categoryId": "hardware",
+      "status": "published",
+      "title": {
+        "en": "Piezoelectric Energy-Harvesting Tile",
+        "ar": "بلاطة حصاد الطاقة باستخدام Piezoelectric"
+      },
+      "summary": {
+        "en": "An energy-harvesting floor-tile research project using 30 piezoelectric elements and custom power-conditioning circuits.",
+        "ar": "مشروع بحثي لبلاطة أرضية لحصاد الطاقة باستخدام 30 عنصرًا Piezoelectric ودوائر مخصصة لتهيئة القدرة."
+      },
+      "tags": [
+        "Piezoelectric",
+        "Power Conditioning",
+        "Circuit Design",
+        "Energy Harvesting"
+      ],
+      "url": "",
+      "caseStudy": {
+        "problem": {
+          "en": "Mechanical pressure is intermittent and requires an electrical conditioning stage before the generated energy can be used.",
+          "ar": "الضغط الميكانيكي متقطع، ويحتاج إلى مرحلة تهيئة كهربائية قبل الاستفادة من الطاقة الناتجة."
+        },
+        "solution": {
+          "en": "Designed a floor-tile concept integrating 30 piezoelectric crystals with custom power-conditioning circuitry.",
+          "ar": "تصميم فكرة بلاطة أرضية تضم 30 بلورة Piezoelectric مع دائرة مخصصة لتهيئة القدرة الناتجة."
+        },
+        "role": {
+          "en": "Hardware research and circuit design.",
+          "ar": "البحث في الهاردوير وتصميم الدوائر."
+        },
+        "architecture": {
+          "en": "Piezoelectric transducers integrated with a power-conditioning stage.",
+          "ar": "عناصر تحويل Piezoelectric متصلة بمرحلة تهيئة للقدرة."
+        },
+        "result": {
+          "en": "A hardware research concept documented in the supplied CV.",
+          "ar": "فكرة بحثية في الهاردوير موثقة في السيرة الذاتية المرفقة."
+        }
+      }
+    },
+    {
+      "id": "avr-rov",
+      "categoryId": "hardware",
+      "status": "published",
+      "title": {
+        "en": "ATmega32 Development Board & ROV Assembly",
+        "ar": "لوحة تطوير ATmega32 وتجميع ROV"
+      },
+      "summary": {
+        "en": "A custom microcontroller development board and an underwater ROV manipulator assembly, combining PCB and 3D mechanical design.",
+        "ar": "لوحة تطوير مخصصة للمتحكم الدقيق وتجميع ذراع لمركبة ROV تحت الماء، مع الجمع بين تصميم PCB والتصميم الميكانيكي ثلاثي الأبعاد."
+      },
+      "tags": [
+        "ATmega32",
+        "KiCad",
+        "PCB Layout",
+        "Fusion 360",
+        "Blender",
+        "ROV"
+      ],
+      "url": "",
+      "caseStudy": {
+        "problem": {
+          "en": "Embedded development and underwater robotics require a suitable controller board and mechanical parts that fit the intended assembly.",
+          "ar": "يتطلب تطوير الأنظمة المدمجة والروبوتات تحت الماء لوحة تحكم مناسبة وأجزاء ميكانيكية متوافقة مع التجميع المطلوب."
+        },
+        "solution": {
+          "en": "Designed schematics and PCB routing for an ATmega32 development board and created 3D mechanical enclosures and parts for an underwater ROV manipulator.",
+          "ar": "تصميم المخططات ومسارات PCB للوحة تطوير ATmega32 وإنشاء أغلفة وأجزاء ميكانيكية ثلاثية الأبعاد لذراع ROV تحت الماء."
+        },
+        "role": {
+          "en": "Electronics design, PCB layout and 3D mechanical modeling.",
+          "ar": "تصميم الإلكترونيات وتخطيط PCB والنمذجة الميكانيكية ثلاثية الأبعاد."
+        },
+        "architecture": {
+          "en": "KiCad for schematics and PCB layout, with Fusion 360 and Blender for 3D mechanical modeling.",
+          "ar": "استخدام KiCad للمخططات وتخطيط PCB، وFusion 360 وBlender للنمذجة الميكانيكية ثلاثية الأبعاد."
+        },
+        "result": {
+          "en": "A combined electronics and mechanical design project.",
+          "ar": "مشروع يجمع بين التصميم الإلكتروني والميكانيكي."
+        }
+      }
+    },
+    {
+      "id": "hazo-stor-robotics",
+      "categoryId": "web",
+      "status": "published",
+      "title": {
+        "en": "Hazo Stor E-Commerce & Smart Robotics Suite",
+        "ar": "منصة Hazo Stor للتجارة الإلكترونية والروبوتات الذكية"
+      },
+      "summary": {
+        "en": "A combined 2025–2026 project track covering responsive e-commerce experiences and firmware for autonomous robotics and connected smart-home devices.",
+        "ar": "مسار مشروعات خلال 2025–2026 يجمع بين تجارب تجارة إلكترونية متجاوبة وبرمجة أنظمة روبوتية مستقلة وأجهزة منزل ذكي متصلة."
+      },
+      "tags": [
+        "E-Commerce",
+        "HTML/CSS/JavaScript",
+        "C/C++",
+        "Arduino",
+        "ESP32",
+        "Bluetooth",
+        "Wi-Fi"
+      ],
+      "url": "",
+      "caseStudy": {
+        "problem": {
+          "en": "Delivering a useful digital storefront alongside practical connected-device prototypes requires both application development and hardware-oriented problem solving.",
+          "ar": "يتطلب تقديم متجر رقمي عملي إلى جانب نماذج أجهزة متصلة الجمع بين تطوير التطبيقات وحل المشكلات المرتبطة بالهاردوير."
+        },
+        "solution": {
+          "en": "Developed responsive e-commerce experiences and worked on firmware for autonomous line-following and obstacle-avoiding robotics as well as Bluetooth/Wi-Fi smart-home devices.",
+          "ar": "تطوير واجهات تجارة إلكترونية متجاوبة والعمل على Firmware لروبوتات تتبع الخط وتجنب العوائق وأجهزة المنزل الذكي المتصلة عبر Bluetooth وWi-Fi."
+        },
+        "role": {
+          "en": "Web application and embedded firmware development.",
+          "ar": "تطوير تطبيقات الويب وبرمجيات الأنظمة المدمجة."
+        },
+        "architecture": {
+          "en": "A mixed software/hardware project track spanning storefront interfaces, microcontroller logic, sensing and wireless device control.",
+          "ar": "مجموعة مشروعات تجمع بين واجهات المتاجر والمنطق البرمجي للمتحكمات والاستشعار والتحكم اللاسلكي بالأجهزة."
+        },
+        "result": {
+          "en": "Combined e-commerce development with working embedded and smart-device prototypes.",
+          "ar": "الجمع بين تطوير التجارة الإلكترونية ونماذج عملية للأنظمة المدمجة والأجهزة الذكية."
+        }
+      }
+    },
+    {
+      "id": "classic-web-apps",
+      "categoryId": "web",
+      "status": "published",
+      "title": {
+        "en": "Full-Stack Web Applications",
+        "ar": "تطبيقات ويب متكاملة"
+      },
+      "summary": {
+        "en": "A collection of web applications including e-commerce, real-time chat, online examinations and a CV builder.",
+        "ar": "مجموعة تطبيقات ويب تشمل التجارة الإلكترونية والدردشة اللحظية والامتحانات الإلكترونية ومنشئ السير الذاتية."
+      },
+      "tags": [
+        "PHP",
+        "MySQL",
+        "HTML5",
+        "CSS3",
+        "JavaScript",
+        "Firebase"
+      ],
+      "url": "",
+      "caseStudy": {
+        "problem": {
+          "en": "Common business and education workflows need accessible web interfaces, persistent data and clear user journeys.",
+          "ar": "تحتاج مسارات العمل التجارية والتعليمية إلى واجهات ويب سهلة وقواعد بيانات ومسارات استخدام واضحة."
+        },
+        "solution": {
+          "en": "Built projects covering product catalogues and shopping flows, instant messaging, online exam delivery with automatic grading and result calculation, and customizable CV generation.",
+          "ar": "تنفيذ مشروعات تشمل عرض المنتجات ومسارات الشراء، والمراسلة الفورية، وتقديم الامتحانات مع التصحيح وحساب النتائج، وإنشاء سير ذاتية قابلة للتخصيص."
+        },
+        "role": {
+          "en": "Application planning, frontend development and backend/database implementation.",
+          "ar": "تخطيط التطبيقات وتطوير الواجهات وتنفيذ الخادم وقواعد البيانات."
+        },
+        "architecture": {
+          "en": "Web interfaces connected to relational data storage and application services, with Firebase used in real-time application workflows where appropriate.",
+          "ar": "واجهات ويب متصلة بتخزين بيانات علائقي وخدمات التطبيق، مع استخدام Firebase في تدفقات التطبيقات اللحظية عند الحاجة."
+        },
+        "result": {
+          "en": "A practical foundation in end-to-end web application development across commerce, communication and education.",
+          "ar": "خبرة عملية في تطوير تطبيقات الويب المتكاملة للتجارة والتواصل والتعليم."
+        }
+      }
+    }
+  ]
+}
