@@ -1,68 +1,72 @@
-# Ahmed Adel | Personal Portfolio & Content Studio
+# Ahmed4k4 Personal Portfolio — Next.js
 
-A bilingual (English/Arabic) portfolio for **Ahmed Adel Fekry Abdelkader** (`Ahmed4k4`), focused on full-stack web development, embedded systems, IoT, PCB work and engineering projects. React + Vite monorepo with a static public site and a separate content dashboard.
+A single Next.js application for the public bilingual portfolio and the protected admin content studio. One deployment and one domain serve both.
 
-## Workspace
+## Routes
 
-- `apps/site` — public portfolio with English and Arabic routes, RTL layout, project case studies and SEO prerendering.
-- `apps/dashboard` — private content studio for profile, skills, experience, education, services, projects and SEO.
-- `packages/core/content/site.json` — canonical bilingual content and no-backend fallback.
-- `supabase/migrations` — optional database schema and seed/update SQL.
+- `/` — redirects to `/en`
+- `/en` — English portfolio
+- `/ar` — Arabic portfolio with RTL layout
+- `/en/web`, `/en/embedded`, `/en/ai`, `/en/projects` and `/en/cv` — focused discipline, project and CV pages (matching `/ar/...` routes)
+- `/en/work/<project-id>` and `/ar/work/<project-id>` — project case studies
+- `/admin` — Supabase Auth protected content editor; excluded from indexing
+- `/sitemap.xml` and `/robots.txt` — generated SEO endpoints
+
+## Stack
+
+Next.js App Router 15.5, React 19, TypeScript, Supabase Auth + PostgreSQL + Row Level Security, JSON-LD, responsive CSS motion and optimized local WebP assets.
 
 ## Local development
 
-Requirements: Node.js 22+ and npm.
-
 ```bash
-npm ci
-npm run dev:site
+cp .env.example .env.local
+npm install
+npm run dev
 ```
 
-Run the dashboard in a second terminal with `npm run dev:admin`. Without Supabase environment variables, the public site reads `site.json`; the dashboard uses its local development adapter. Local mode is for editing and preview, not a shared production content store.
+Open `http://localhost:3000`. The public portfolio uses bundled `src/core/content/site.json` when Supabase is not configured. Set `NEXT_PUBLIC_SITE_URL` to the production domain before deploying.
 
-## Checks
+## Supabase setup
+
+1. Create a Supabase project.
+2. Run `supabase/migrations/` in numeric order: `0001_init.sql`, `0002_seed.sql`, `0003_lock_admin_bootstrap.sql`, `0004_lock_media_listing.sql`, then `0005_publish_curated_engineering_portfolio.sql`, then `0006_refresh_portfolio_catalogue.sql` to publish the current 21-project catalogue, 66 skills and 14-proposal roadmap. If 0005 is already applied on the live database, run 0006 in the Supabase SQL Editor.
+3. Create your own email/password user in Supabase Authentication and disable public sign-ups after setup.
+4. Copy the user UUID and provision it as an administrator:
+
+```sql
+insert into public.site_admins(user_id)
+values ('YOUR_AUTH_USER_UUID');
+```
+
+5. Configure `.env.local` and the hosting provider:
+
+```env
+NEXT_PUBLIC_SUPABASE_URL=https://YOUR_PROJECT.supabase.co
+NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=YOUR_SUPABASE_PUBLISHABLE_KEY
+NEXT_PUBLIC_SITE_URL=https://YOUR_FINAL_DOMAIN
+```
+
+Never expose a Supabase `service_role` key in browser code or in any `NEXT_PUBLIC_` variable. The public site reads published content; the admin editor uses Supabase Auth, an allowlisted `site_admins` record and RLS.
+
+## One-host deployment
+
+Deploy this folder as a single Next.js app. If the whole bundle is in one Git repository, set the hosting Root Directory to `personal-website`. The public site and `/admin` use the same domain and deployment.
+
+## Content and multi-page navigation
+
+`src/core/content/site.json` is the local source of truth. Migration `0006_refresh_portfolio_catalogue.sql` refreshes the published database content from the current canonical `site.json` after the initial migrations. Published content from Supabase is used when configured. The bilingual site now has dedicated `/en/web`, `/en/embedded`, `/en/ai`, `/en/projects` and `/en/cv` pages (and matching `/ar/...` routes). Individual project case studies remain at `/[lang]/work/<id>`.
+
+The CV Library serves the updated PDFs from `public/cv/`: comprehensive engineering CV, Web Developer CV and Embedded Systems CV. The comprehensive Word version is also downloadable. Project cards use the curated SVG illustrations copied to `public/projects/`.
+
+## Live GitHub metrics
+
+`/api/github-stats` reads the public GitHub profile and owned repositories, calculating public repository count, followers, stars, forks and open issues/PRs. Watchers are not displayed because GitHub reports that repository field as an alias of stars. The website caches GitHub responses for one hour. Recent public comment events are counted only from the latest activity events exposed by GitHub (up to 300); this is explicitly not presented as a lifetime comment total. An optional server-only `GITHUB_TOKEN` can be configured to raise the API rate limit.
+
+## Verification
 
 ```bash
-npm test
 npm run typecheck
 npm run build
 ```
 
-The site build generates language routes, project pages, JSON-LD, canonical/hreflang metadata, sitemap and robots files.
-
-## Optional Supabase setup
-
-1. Create a Supabase project.
-2. Copy `.env.example` to `.env` and supply only the public project URL and publishable/anon key. Never place a `service_role` key in the browser app or repository.
-3. Run migrations in order in the Supabase SQL Editor.
-4. Create the first dashboard admin user in Supabase Auth and add its user ID to `public.site_admins`.
-5. Set the public Supabase values in the site and dashboard deployment environments.
-
-`0002_seed.sql` seeds Ahmed's profile on a fresh database. For an existing database created from the original template, apply `0003_seo.sql` after `0001_init.sql` to replace the template's content.
-
-## Deployment
-
-### Firebase Hosting (for the current `.web.app` domain)
-
-1. Install the Firebase CLI once: `npm install -g firebase-tools`.
-2. Run `firebase login` and select the existing Firebase project that owns `ahmed-4k4.web.app` with `firebase use --add`.
-3. Build the public site: `npm ci` then `npm run build:site`.
-4. Publish the generated `apps/site/dist` directory: `firebase deploy --only hosting`.
-
-The repository includes `firebase.json`; it serves the pre-rendered English/Arabic pages and project routes from `apps/site/dist`. Keep the local `.firebaserc` file out of source control if it contains your personal project selection.
-
-### Vercel alternative
-
-The root `vercel.json` and `apps/site/vercel.json` are also retained for Vercel deployments. Use the monorepo root as the project root and configure the site build/output settings to build `apps/site`.
-
-Build-time URL: `SITE_URL=https://ahmed-4k4.web.app`. Optional Supabase environment values: `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`.
-
-Current public links: [ahmed-4k4.web.app](https://ahmed-4k4.web.app) and [GitHub Pages](https://ahmed4k4.github.io/CV-Ahmed-Adel/). This source package does not publish itself or modify the live domains automatically.
-
-### Dashboard
-
-Deploy `apps/dashboard` separately with output `apps/dashboard/dist`. Configure the same public Supabase values and `VITE_SITE_URL=https://ahmed-4k4.web.app`. Keep dashboard access private and protected by Supabase Auth and database policies.
-
-## Profile files
-
-The public site uses `apps/site/public/uploads/profile.webp` and `apps/site/public/uploads/resume.pdf`. Replace these when the portrait or CV is updated.
+The curated site includes 21 published entries (including itemised earlier web work and an AI API prototype) and 66 grouped skills, grouped into dedicated Web, Embedded/IoT, AI and all-project pages. Attendance/time tracking is represented as a major Archai Hub module. NetworkMonitor is marked in development with flow/data-attribution audit limitations. The older NFC hospital patient-profile interface is only a prototype. Fourteen roadmap projects are separate from completed work; the UAV/drone is not represented as a completed or flight-tested product.
