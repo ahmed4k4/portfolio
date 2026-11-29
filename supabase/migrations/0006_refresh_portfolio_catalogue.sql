@@ -50,7 +50,7 @@ values ('main', $portfolio_content$
       "en": "Ahmed Adel, Ahmed4k4, Computer Engineering, Full Stack Web Developer, Next.js, React, TypeScript, Supabase, Firebase, PostgreSQL, Secure LMS, POS Print Agent, Attendance Management, Customer Management, C, C++, Embedded Systems, Firmware, Arduino, AVR, ATmega32, ESP32, ESP32-S3, IoT, PCB Design, KiCad, Robotics, Smart Home, Fire Fighting Robot, Interactive Robot, PID, Motor Control, ROV, AI PC Builder, DEPI, ITI, Cairo Egypt, FastAPI, Scapy, SQLAlchemy, WebSockets, Framer Motion, React Three Fiber, Network Monitoring, Traffic Analysis",
       "ar": "أحمد عادل, Ahmed4k4, هندسة حاسبات, تطوير ويب, Next.js, React, TypeScript, Supabase, Firebase, PostgreSQL, منصة كورسات, نقاط بيع, طباعة حرارية, الحضور والانصراف, إدارة العملاء, C, C++, أنظمة مدمجة, Firmware, Arduino, AVR, ATmega32, ESP32, ESP32-S3, إنترنت الأشياء, تصميم PCB, KiCad, روبوتات, منزل ذكي, روبوت إطفاء, روبوت تفاعلي, تحكم PID, ROV, تجميع الكمبيوتر بالذكاء الاصطناعي, DEPI, ITI, القاهرة, مصر, FastAPI, Scapy, SQLAlchemy, WebSockets, Framer Motion, React Three Fiber, مراقبة الشبكات, تحليل تدفقات البيانات"
     },
-    "siteUrl": "https://ahmed-4k4.web.app",
+    "siteUrl": "https://ahmed4k4.vercel.app",
     "ogImage": "/og.png",
     "googleVerification": "",
     "bingVerification": ""
@@ -137,7 +137,7 @@ values ('main', $portfolio_content$
     },
     {
       "label": "Portfolio",
-      "url": "https://ahmed-4k4.web.app",
+      "url": "https://ahmed4k4.vercel.app",
       "group": "personal"
     },
     {

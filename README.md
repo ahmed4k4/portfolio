@@ -1,72 +1,89 @@
 # Ahmed4k4 Personal Portfolio — Next.js
 
-A single Next.js application for the public bilingual portfolio and the protected admin content studio. One deployment and one domain serve both.
+The bilingual personal portfolio and protected admin studio run from one Next.js deployment and one canonical domain: `https://ahmed4k4.vercel.app`.
 
 ## Routes
 
-- `/` — redirects to `/en`
-- `/en` — English portfolio
-- `/ar` — Arabic portfolio with RTL layout
-- `/en/web`, `/en/embedded`, `/en/ai`, `/en/projects` and `/en/cv` — focused discipline, project and CV pages (matching `/ar/...` routes)
-- `/en/work/<project-id>` and `/ar/work/<project-id>` — project case studies
-- `/admin` — Supabase Auth protected content editor; excluded from indexing
-- `/sitemap.xml` and `/robots.txt` — generated SEO endpoints
+- `/` → redirects to `/en`
+- `/en` and `/ar` → main portfolio (English LTR / Arabic RTL)
+- `/[lang]/web`, `/[lang]/embedded`, `/[lang]/ai` → specialty catalogues
+- `/[lang]/projects` → complete project index
+- `/[lang]/cv` → Comprehensive, Web and Embedded CV downloads (PDF + Word)
+- `/[lang]/work/<project-id>` → individual case studies
+- `/admin` → Supabase Auth protected content studio; noindex
+- `/sitemap.xml` and `/robots.txt` → generated SEO resources
+- `/api/github-stats` → live public account/repository metrics and recent public comment events
+- `/api/cv/<allowed-filename>` → forced CV file download with safe allowlist
 
 ## Stack
 
-Next.js App Router 15.5, React 19, TypeScript, Supabase Auth + PostgreSQL + Row Level Security, JSON-LD, responsive CSS motion and optimized local WebP assets.
+Next.js 15 App Router, React 19, TypeScript, Supabase Auth, PostgreSQL, Row Level Security, JSONB content records, Supabase Storage, local WebP artwork, responsive CSS motion and JSON-LD structured data.
 
 ## Local development
 
 ```bash
 cp .env.example .env.local
 npm install
+npm run typecheck
+npm run build
 npm run dev
 ```
 
-Open `http://localhost:3000`. The public portfolio uses bundled `src/core/content/site.json` when Supabase is not configured. Set `NEXT_PUBLIC_SITE_URL` to the production domain before deploying.
+Open `http://localhost:3000`. The bundled `src/core/content/site.json` provides a complete public fallback when Supabase is not configured. The production site URL is configured as `https://ahmed4k4.vercel.app`.
 
-## Supabase setup
+## Supabase migrations and administrator setup
 
-1. Create a Supabase project.
-2. Run `supabase/migrations/` in numeric order: `0001_init.sql`, `0002_seed.sql`, `0003_lock_admin_bootstrap.sql`, `0004_lock_media_listing.sql`, then `0005_publish_curated_engineering_portfolio.sql`, then `0006_refresh_portfolio_catalogue.sql` to publish the current 21-project catalogue, 66 skills and 14-proposal roadmap. If 0005 is already applied on the live database, run 0006 in the Supabase SQL Editor.
-3. Create your own email/password user in Supabase Authentication and disable public sign-ups after setup.
-4. Copy the user UUID and provision it as an administrator:
+For a new database, run these migrations in numeric order:
+
+1. `0001_init.sql`
+2. `0002_seed.sql`
+3. `0003_lock_admin_bootstrap.sql`
+4. `0004_lock_media_listing.sql`
+5. `0005_publish_curated_engineering_portfolio.sql`
+6. `0006_refresh_portfolio_catalogue.sql`
+7. `0007_portfolio_catalogue_and_media.sql`
+
+For an already deployed database on migrations `0001`–`0006`, run `0007_portfolio_catalogue_and_media.sql` in the matching Supabase SQL Editor. It refreshes project and skill JSONB records, canonical SEO links, CV references and media MIME/size settings, while preserving unrecognized project and skill IDs created in the CMS.
+
+Administrator provisioning is explicit by design. Sign in at `/admin`; the access screen displays the signed-in Auth UUID and a copyable SQL statement. Run that statement in the SQL Editor of the **same Supabase project** used by the deployment, then choose **Check access again**. Do not add a browser-side auto-claim function or expose service-role credentials.
 
 ```sql
-insert into public.site_admins(user_id)
-values ('YOUR_AUTH_USER_UUID');
+insert into public.site_admins (user_id)
+values ('YOUR_AUTH_USER_UUID'::uuid)
+on conflict (user_id) do nothing;
 ```
 
-5. Configure `.env.local` and the hosting provider:
+Configure:
 
 ```env
 NEXT_PUBLIC_SUPABASE_URL=https://YOUR_PROJECT.supabase.co
-NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=YOUR_SUPABASE_PUBLISHABLE_KEY
-NEXT_PUBLIC_SITE_URL=https://YOUR_FINAL_DOMAIN
+NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=YOUR_PUBLISHABLE_KEY
+NEXT_PUBLIC_SITE_URL=https://ahmed4k4.vercel.app
+GITHUB_TOKEN= # optional, server-only
 ```
 
-Never expose a Supabase `service_role` key in browser code or in any `NEXT_PUBLIC_` variable. The public site reads published content; the admin editor uses Supabase Auth, an allowlisted `site_admins` record and RLS.
+Never expose a Supabase `service_role` key in browser code or a `NEXT_PUBLIC_` variable.
 
-## One-host deployment
+## Content and media model
 
-Deploy this folder as a single Next.js app. If the whole bundle is in one Git repository, set the hosting Root Directory to `personal-website`. The public site and `/admin` use the same domain and deployment.
+`src/core/content/site.json` is the bundled local source. Supabase `site_published` and `site_drafts` store profile details, navigation, theme, SEO, links, skills, projects, stages, case-study text, image references and all six CV references inside JSONB content. Binary media is stored in the public `media` Supabase Storage bucket under `uploads/`; the database stores each media URL rather than embedding binary file contents in JSONB.
 
-## Content and multi-page navigation
+The initial project catalog contains 34 published entries and 84 skills. Every project includes three WebP concept assets (cover, architecture, workflow). These are explanatory visuals, not original device screenshots. The admin project gallery allows multiple images per project; PNG/JPEG/WebP uploads are converted in-browser to WebP (up to 1400 px wide, quality 0.82) and then saved to Storage. PDF and DOCX are supported for CV uploads.
 
-`src/core/content/site.json` is the local source of truth. Migration `0006_refresh_portfolio_catalogue.sql` refreshes the published database content from the current canonical `site.json` after the initial migrations. Published content from Supabase is used when configured. The bilingual site now has dedicated `/en/web`, `/en/embedded`, `/en/ai`, `/en/projects` and `/en/cv` pages (and matching `/ar/...` routes). Individual project case studies remain at `/[lang]/work/<id>`.
+## CV downloads
 
-The CV Library serves the updated PDFs from `public/cv/`: comprehensive engineering CV, Web Developer CV and Embedded Systems CV. The comprehensive Word version is also downloadable. Project cards use the curated SVG illustrations copied to `public/projects/`.
+All three versions are included in `public/cv/` and in the package-level `CV/` folder, each in PDF and DOCX. Local downloads go through `/api/cv/[name]`, which uses a strict six-file allowlist, correct MIME type, attachment headers and `nosniff`. When an administrator replaces a CV with a Supabase Storage file, the saved URL is used and the `download` parameter forces file download.
 
-## Live GitHub metrics
+## GitHub activity
 
-`/api/github-stats` reads the public GitHub profile and owned repositories, calculating public repository count, followers, stars, forks and open issues/PRs. Watchers are not displayed because GitHub reports that repository field as an alias of stars. The website caches GitHub responses for one hour. Recent public comment events are counted only from the latest activity events exposed by GitHub (up to 300); this is explicitly not presented as a lifetime comment total. An optional server-only `GITHUB_TOKEN` can be configured to raise the API rate limit.
+The site endpoint fetches repositories, stars, forks, followers and open issues/PRs. It also counts `IssueCommentEvent`, `PullRequestReviewCommentEvent` and `CommitCommentEvent` from up to 300 recent public events. The UI states that this is a recent event count, not lifetime comments. API responses are cached for one hour. Use a server-only `GITHUB_TOKEN` to improve rate limits.
 
-## Verification
+The sibling `github-profile/.github/workflows/update-stats.yml` updates SVG and JSON stats once per day (`04:23 UTC`) after the profile files are pushed to the user's public profile repository and Actions write access is enabled.
 
-```bash
-npm run typecheck
-npm run build
-```
+## SEO, accessibility and motion
 
-The curated site includes 21 published entries (including itemised earlier web work and an AI API prototype) and 66 grouped skills, grouped into dedicated Web, Embedded/IoT, AI and all-project pages. Attendance/time tracking is represented as a major Archai Hub module. NetworkMonitor is marked in development with flow/data-attribution audit limitations. The older NFC hospital patient-profile interface is only a prototype. Fourteen roadmap projects are separate from completed work; the UAV/drone is not represented as a completed or flight-tested product.
+The canonical host is set in metadata, hreflang alternates, project URLs, robots and sitemap. Sitemap entries include each published project and its WebP gallery images. The global Person JSON-LD connects the site with the GitHub/LinkedIn profiles. Admin/API routes are disallowed for crawlers. The native pointer remains enabled on every route; the custom reticle is decorative only. Motion respects `prefers-reduced-motion`, and images use lazy loading outside the main profile portrait.
+
+## Release validation
+
+The package report documents static validation and CV visual review. A full dependency-installed production build and real-device browser QA must be run after `npm install` in a network-enabled environment. The live Supabase migration, Auth UUID grant, Vercel deployment, Search Console submission and GitHub push are owner-side steps and have not been performed by this local package build.

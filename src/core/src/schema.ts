@@ -17,7 +17,9 @@ export const ContentSchema = z.object({
   projects: z.array(z.object({
     id, categoryId: id, status: z.enum(['draft', 'published']), stage: z.enum(['built', 'prototype', 'in-development']).default('built'), title: i18n, summary: i18n, tags: z.array(z.string()), url: z.string(),
     caseStudy: z.object({ problem: i18n, solution: i18n, role: i18n, architecture: i18n, result: i18n }),
+    gallery: z.array(z.string()).default([]),
   })),
+  cvFiles: z.object({ fullPdf: z.string().default('/cv/Ahmed-Adel-Fekry-Abdelkader-CV.pdf'), fullDocx: z.string().default('/cv/Ahmed-Adel-Fekry-Abdelkader-CV.docx'), webPdf: z.string().default('/cv/Ahmed-Adel-Web-Developer-CV.pdf'), webDocx: z.string().default('/cv/Ahmed-Adel-Web-Developer-CV.docx'), embeddedPdf: z.string().default('/cv/Ahmed-Adel-Embedded-Systems-CV.pdf'), embeddedDocx: z.string().default('/cv/Ahmed-Adel-Embedded-Systems-CV.docx') }).default({}),
   roadmap: z.array(z.object({ id, title: i18n, summary: i18n, level: i18n, stack: i18n, focus: i18n, deliverables: i18n })).default([]),
 })
 export type Content = z.infer<typeof ContentSchema>

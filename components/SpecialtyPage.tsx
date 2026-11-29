@@ -60,10 +60,16 @@ const PROJECT_ART: Record<string, string> = {
   'early-ecommerce-storefronts': '/projects/work-ecommerce-legacy.svg',
 }
 
-const CV_FILES = (lang: Lang) => [
-  { key: 'full', title: lang === 'ar' ? TEXT.ar.fullCv : TEXT.en.fullCv, desc: lang === 'ar' ? TEXT.ar.fullDesc : TEXT.en.fullDesc, file: '/cv/Ahmed-Adel-Fekry-Abdelkader-CV.pdf', type: 'COMPREHENSIVE / 3 PAGES' },
-  { key: 'web', title: lang === 'ar' ? TEXT.ar.webCv : TEXT.en.webCv, desc: lang === 'ar' ? TEXT.ar.webDesc : TEXT.en.webDesc, file: '/cv/Ahmed-Adel-Web-Developer-CV.pdf', type: 'WEB ENGINEERING / 2 PAGES' },
-  { key: 'embedded', title: lang === 'ar' ? TEXT.ar.embeddedCv : TEXT.en.embeddedCv, desc: lang === 'ar' ? TEXT.ar.embeddedDesc : TEXT.en.embeddedDesc, file: '/cv/Ahmed-Adel-Embedded-Systems-CV.pdf', type: 'EMBEDDED & IoT / 2 PAGES' },
+const cvDownload = (value: string) => {
+  if (value.startsWith('/cv/')) return `/api/cv/${encodeURIComponent(value.split('/').pop() || '')}`
+  try { const url = new URL(value); url.searchParams.set('download', decodeURIComponent(url.pathname.split('/').pop() || 'cv-file')); return url.toString() }
+  catch { return value }
+}
+
+const CV_FILES = (lang: Lang, files: Content['cvFiles']) => [
+  { key: 'full', title: lang === 'ar' ? TEXT.ar.fullCv : TEXT.en.fullCv, desc: lang === 'ar' ? TEXT.ar.fullDesc : TEXT.en.fullDesc, pdf: cvDownload(files.fullPdf), docx: cvDownload(files.fullDocx), type: 'COMPREHENSIVE ENGINEERING' },
+  { key: 'web', title: lang === 'ar' ? TEXT.ar.webCv : TEXT.en.webCv, desc: lang === 'ar' ? TEXT.ar.webDesc : TEXT.en.webDesc, pdf: cvDownload(files.webPdf), docx: cvDownload(files.webDocx), type: 'WEB / FULL-STACK' },
+  { key: 'embedded', title: lang === 'ar' ? TEXT.ar.embeddedCv : TEXT.en.embeddedCv, desc: lang === 'ar' ? TEXT.ar.embeddedDesc : TEXT.en.embeddedDesc, pdf: cvDownload(files.embeddedPdf), docx: cvDownload(files.embeddedDocx), type: 'EMBEDDED / IoT' },
 ]
 
 function Stage({ project, lang }: { project: Project; lang: Lang }) {
@@ -74,10 +80,11 @@ function Stage({ project, lang }: { project: Project; lang: Lang }) {
 
 function ProjectCard({ project, lang, index }: { project: Project; lang: Lang; index: number }) {
   const t = TEXT[lang]
+  const gallery = project.gallery?.length ? project.gallery : PROJECT_ART[project.id] ? [PROJECT_ART[project.id]] : []
   return (
     <article className="sp-project-card">
       <div className="sp-project-top"><span className="sp-index">{String(index + 1).padStart(2, '0')} / PROJECT</span><Stage project={project} lang={lang} /></div>
-      <div className="sp-project-art">{PROJECT_ART[project.id] ? <img src={PROJECT_ART[project.id]} alt={`${tr(project.title, lang)} engineering illustration`} loading="lazy" /> : <div className={`sp-art-fallback sp-art-${project.categoryId}`}><span>AHMED4K4 / {project.categoryId.toUpperCase()}</span><b>{tr(project.title, lang)}</b><i>ENGINEERING CASE STUDY</i></div>}</div>
+      <div className="sp-project-art">{gallery.length ? <div className="sp-gallery">{gallery.slice(0, 3).map((src, i) => <img key={src} src={src} alt={`${tr(project.title, lang)} ${i === 0 ? 'project visual' : i === 1 ? 'architecture diagram' : 'workflow diagram'}`} loading="lazy" />)}</div> : <div className={`sp-art-fallback sp-art-${project.categoryId}`}><span>AHMED4K4 / {project.categoryId.toUpperCase()}</span><b>{tr(project.title, lang)}</b><i>ENGINEERING CASE STUDY</i></div>}</div>
       <p className="sp-category">{project.categoryId.toUpperCase()}</p>
       <h2>{tr(project.title, lang)}</h2>
       <p className="sp-summary">{tr(project.summary, lang)}</p>
@@ -102,11 +109,11 @@ export default function SpecialtyPage({ lang, view, data }: { lang: Lang; view: 
   const dir = lang === 'ar' ? 'rtl' : 'ltr'
   const allProjects = data.projects.filter((p) => p.status === 'published')
   const projects = view === 'web'
-    ? allProjects.filter((p) => p.categoryId === 'web')
+    ? allProjects.filter((p) => p.categoryId === 'web' || p.tags.some((tag) => ['Web Integration', 'Web Product', 'Conversational UI'].includes(tag)))
     : view === 'embedded'
-      ? allProjects.filter((p) => ['embedded', 'hardware', 'robotics'].includes(p.categoryId))
+      ? allProjects.filter((p) => ['embedded', 'hardware', 'robotics'].includes(p.categoryId) || p.tags.includes('Embedded Integration'))
       : view === 'ai'
-        ? allProjects.filter((p) => p.categoryId === 'ai')
+        ? allProjects.filter((p) => p.categoryId === 'ai' || p.tags.some((tag) => ['AI Integration', 'Machine Learning', 'Computer Vision'].includes(tag)))
         : allProjects
   const titles = {
     web: [t.webTitle, t.webSub, 'WEB / FULL-STACK'],
@@ -165,17 +172,17 @@ export default function SpecialtyPage({ lang, view, data }: { lang: Lang; view: 
           <section className="sp-cv-section">
             <div className="sp-section-heading"><span>01 / CV VERSIONS</span><h2>{t.cvsTitle}</h2><p>{t.cvsText}</p></div>
             <div className="sp-cv-grid">
-              {CV_FILES(lang).map((cv, index) => (
+              {CV_FILES(lang, data.cvFiles).map((cv, index) => (
                 <article className="sp-cv-card" key={cv.key}>
                   <div className="sp-cv-art"><FileText size={42} strokeWidth={1.2} /><span>0{index + 1}</span></div>
                   <p className="sp-category">{cv.type}</p>
                   <h2>{cv.title}</h2>
                   <p>{cv.desc}</p>
-                  <a className="sp-link sp-link--primary" href={cv.file} download>{t.download} <Download size={17} /></a>
+                  <div className="sp-cv-downloads"><a className="sp-link sp-link--primary" href={cv.pdf} download>{t.download} <Download size={17} /></a><a className="sp-link" href={cv.docx} download>DOCX <Download size={15} /></a></div>
                 </article>
               ))}
             </div>
-            <div className="sp-word-note"><FileText size={18} /><span>{t.word}</span><a href="/cv/Ahmed-Adel-Fekry-Abdelkader-CV.docx" download>DOCX <Download size={14} /></a></div>
+            <p className="sp-word-note"><FileText size={18} /><span>{lang === 'ar' ? 'كل نسخة متاحة بصيغتي PDF وWord القابل للتعديل.' : 'Every CV version is available in PDF and editable Word format.'}</span></p>
           </section>
         ) : (
           <>

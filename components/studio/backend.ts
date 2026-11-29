@@ -31,7 +31,7 @@ export async function listFiles(): Promise<MediaFile[]> {
 }
 export async function uploadFile(blob: Blob, name: string): Promise<string> {
   if (!sb) { const r = await fetch(`/api/upload?name=${encodeURIComponent(name)}`, { method: 'POST', body: blob }); if (!r.ok) throw new Error(await r.text()); return ((await r.json()) as { url: string }).url }
-  const safe = name.replace(/[^\w.-]+/g, '_')
+  const safe = name.replace(/[^\w.-]+/g, '_').replace(/\.{2,}/g, '.')
   const { error } = await sb.storage.from('media').upload(`uploads/${safe}`, blob, { upsert: true, contentType: blob.type || undefined })
   if (error) throw new Error(error.message)
   return sb.storage.from('media').getPublicUrl(`uploads/${safe}`).data.publicUrl

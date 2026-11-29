@@ -9,6 +9,7 @@ const API = 'https://api.github.com'
 type GitHubProfile = { public_repos?: number; followers?: number }
 type GitHubRepo = { fork?: boolean; stargazers_count?: number; forks_count?: number; open_issues_count?: number }
 type GitHubEvent = { type?: string; created_at?: string }
+const COMMENT_EVENT_TYPES = ['IssueCommentEvent', 'PullRequestReviewCommentEvent', 'CommitCommentEvent'] as const
 
 async function github<T>(path: string): Promise<T> {
   const headers: Record<string, string> = {
@@ -37,6 +38,11 @@ export async function GET() {
     const successfulEventPages = eventsResult.filter((result): result is PromiseFulfilledResult<GitHubEvent[]> => result.status === 'fulfilled')
     const events = successfulEventPages.flatMap((result) => result.value)
     const commentsAvailable = successfulEventPages.length > 0
+    const recentCommentBreakdown = {
+      issueComments: events.filter((event) => event.type === 'IssueCommentEvent').length,
+      pullRequestReviewComments: events.filter((event) => event.type === 'PullRequestReviewCommentEvent').length,
+      commitComments: events.filter((event) => event.type === 'CommitCommentEvent').length,
+    }
     const payload = {
       username: USERNAME,
       publicRepositories: typeof profile.public_repos === 'number' ? profile.public_repos : null,
@@ -44,10 +50,11 @@ export async function GET() {
       stars: repos.reduce((sum, repo) => sum + (repo.stargazers_count || 0), 0),
       forks: repos.reduce((sum, repo) => sum + (repo.forks_count || 0), 0),
       openIssuesAndPullRequests: repos.reduce((sum, repo) => sum + (repo.open_issues_count || 0), 0),
-      recentCommentEvents: commentsAvailable ? events.filter((event) => event.type === 'IssueCommentEvent').length : null,
+      recentCommentEvents: commentsAvailable ? COMMENT_EVENT_TYPES.reduce((sum, type) => sum + events.filter((event) => event.type === type).length, 0) : null,
+      recentCommentBreakdown: commentsAvailable ? recentCommentBreakdown : null,
       eventsScanned: events.length,
       updatedAt: new Date().toISOString(),
-      commentsNote: 'Recent public IssueCommentEvent records from up to 300 events returned by GitHub. Not a lifetime comment total.',
+      commentsNote: 'Recent public issue, pull-request-review and commit comment events among up to 300 events returned by GitHub. Not a lifetime comment total.',
     }
     return NextResponse.json(payload, { headers: { 'Cache-Control': 'public, s-maxage=3600, stale-while-revalidate=86400' } })
   } catch (error) {

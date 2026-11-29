@@ -43,10 +43,10 @@
       "ar": "الموقع الهندسي لأحمد عادل فكري عبدالقادر: منصات ويب للأعمال والتعليم ونقاط البيع والعملاء والحضور وتتبع الوقت، وبرمجة C/C++ وArduino وAVR وESP32 وإنترنت الأشياء وتصميم PCB والروبوتات. القاهرة، مصر."
     },
     "keywords": {
-      "en": "Ahmed Adel, Ahmed4k4, Computer Engineering, Full Stack Web Developer, Next.js, React, TypeScript, Supabase, Firebase, PostgreSQL, Secure LMS, POS Print Agent, Attendance Management, Customer Management, C, C++, Embedded Systems, Firmware, Arduino, AVR, ATmega32, ESP32, ESP32-S3, IoT, PCB Design, KiCad, Robotics, Smart Home, Fire Fighting Robot, Interactive Robot, PID, Motor Control, ROV, AI PC Builder, DEPI, ITI, Cairo Egypt, FastAPI, Scapy, SQLAlchemy, WebSockets, Framer Motion, React Three Fiber, Network Monitoring, Traffic Analysis",
-      "ar": "أحمد عادل, Ahmed4k4, هندسة حاسبات, تطوير ويب, Next.js, React, TypeScript, Supabase, Firebase, PostgreSQL, منصة كورسات, نقاط بيع, طباعة حرارية, الحضور والانصراف, إدارة العملاء, C, C++, أنظمة مدمجة, Firmware, Arduino, AVR, ATmega32, ESP32, ESP32-S3, إنترنت الأشياء, تصميم PCB, KiCad, روبوتات, منزل ذكي, روبوت إطفاء, روبوت تفاعلي, تحكم PID, ROV, تجميع الكمبيوتر بالذكاء الاصطناعي, DEPI, ITI, القاهرة, مصر, FastAPI, Scapy, SQLAlchemy, WebSockets, Framer Motion, React Three Fiber, مراقبة الشبكات, تحليل تدفقات البيانات"
+      "en": "Ahmed Adel, Ahmed4k4, Computer Engineering, Full Stack Web Developer, Next.js, React, TypeScript, Supabase, Firebase, PostgreSQL, Secure LMS, POS Print Agent, Attendance Management, Customer Management, C, C++, Embedded Systems, Firmware, Arduino, AVR, ATmega32, ESP32, ESP32-S3, IoT, PCB Design, KiCad, Robotics, Smart Home, Fire Fighting Robot, Interactive Robot, PID, Motor Control, ROV, AI PC Builder, DEPI, ITI, Cairo Egypt, FastAPI, Scapy, SQLAlchemy, WebSockets, Framer Motion, React Three Fiber, Network Monitoring, Traffic Analysis, ESP32 OLED Voice Assistant, Miniature Production Line, Computer Vision, AI Chatbot, AI Workflow Automation, Machine Learning Dataset Experiments, Python Automation, Obstacle Avoidance Robot, Bluetooth Robot Car, Power Supply PCB, PN532 NFC Prototype, ESP32-S3 AI Voice Terminal, Assistive Vision and One-Ear Audio Guidance, Laptop-Assisted Computer Vision",
+      "ar": "أحمد عادل, Ahmed4k4, هندسة حاسبات, تطوير ويب, Next.js, React, TypeScript, Supabase, Firebase, PostgreSQL, منصة كورسات, نقاط بيع, طباعة حرارية, الحضور والانصراف, إدارة العملاء, C, C++, أنظمة مدمجة, Firmware, Arduino, AVR, ATmega32, ESP32, ESP32-S3, إنترنت الأشياء, تصميم PCB, KiCad, روبوتات, منزل ذكي, روبوت إطفاء, روبوت تفاعلي, تحكم PID, ROV, تجميع الكمبيوتر بالذكاء الاصطناعي, DEPI, ITI, القاهرة, مصر, FastAPI, Scapy, SQLAlchemy, WebSockets, Framer Motion, React Three Fiber, مراقبة الشبكات, تحليل تدفقات البيانات, مساعد صوتي ESP32 OLED, خط إنتاج مصغر, رؤية حاسوبية, Chatbot, أتمتة Workflows, تجارب تعلم آلي, سكريبتات Python, روبوت تجنب العوائق, سيارة Bluetooth, تصميم PCB لمصدر طاقة, PN532 NFC, وحدة صوتية ESP32-S3 بالذكاء الاصطناعي, مساعد الرؤية والتوجيه الصوتي, رؤية حاسوبية بمساعدة اللابتوب"
     },
-    "siteUrl": "https://ahmed-4k4.web.app",
+    "siteUrl": "https://ahmed4k4.vercel.app",
     "ogImage": "/og.png",
     "googleVerification": "",
     "bingVerification": ""
@@ -133,7 +133,7 @@
     },
     {
       "label": "Portfolio",
-      "url": "https://ahmed-4k4.web.app",
+      "url": "https://ahmed4k4.vercel.app",
       "group": "personal"
     },
     {
@@ -761,6 +761,168 @@
         "en": "",
         "ar": ""
       }
+    },
+    {
+      "id": "ai-automation-python-automation",
+      "group": "AI & Automation",
+      "name": "Python Automation",
+      "level": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "ai-automation-llm-api-integration",
+      "group": "AI & Automation",
+      "name": "LLM API Integration",
+      "level": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "ai-automation-prompt-engineering",
+      "group": "AI & Automation",
+      "name": "Prompt Engineering",
+      "level": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "ai-automation-workflow-orchestration",
+      "group": "AI & Automation",
+      "name": "Workflow Orchestration",
+      "level": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "ai-automation-dataset-preparation",
+      "group": "AI & Automation",
+      "name": "Dataset Preparation",
+      "level": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "ai-automation-model-training-experiments",
+      "group": "AI & Automation",
+      "name": "Model Training Experiments",
+      "level": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "ai-automation-computer-vision-fundamentals",
+      "group": "AI & Automation",
+      "name": "Computer Vision Fundamentals",
+      "level": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "ai-automation-opencv-concepts",
+      "group": "AI & Automation",
+      "name": "OpenCV Concepts",
+      "level": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "embedded-systems-oled-display-integration",
+      "group": "Embedded Systems",
+      "name": "OLED Display Integration",
+      "level": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "embedded-systems-voice-interface-prototyping",
+      "group": "Embedded Systems",
+      "name": "Voice Interface Prototyping",
+      "level": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "embedded-systems-i2c-peripherals",
+      "group": "Embedded Systems",
+      "name": "I2C Peripherals",
+      "level": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "embedded-systems-bluetooth-serial-control",
+      "group": "Embedded Systems",
+      "name": "Bluetooth Serial Control",
+      "level": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "embedded-systems-ultrasonic-distance-sensing",
+      "group": "Embedded Systems",
+      "name": "Ultrasonic Distance Sensing",
+      "level": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "embedded-systems-state-machine-design",
+      "group": "Embedded Systems",
+      "name": "State-Machine Design",
+      "level": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "robotics-control-autonomous-mobile-robotics",
+      "group": "Robotics & Control",
+      "name": "Autonomous Mobile Robotics",
+      "level": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "robotics-control-sensor-driven-navigation",
+      "group": "Robotics & Control",
+      "name": "Sensor-Driven Navigation",
+      "level": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "automation-hardware-production-sequence-control",
+      "group": "Automation & Hardware",
+      "name": "Production Sequence Control",
+      "level": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "hardware-design-power-supply-pcb-design",
+      "group": "Hardware Design",
+      "name": "Power-Supply PCB Design",
+      "level": {
+        "en": "",
+        "ar": ""
+      }
     }
   ],
   "experience": [
@@ -1037,7 +1199,12 @@
           "ar": "مساحة موحدة للتعاون وإدارة القوى العاملة مع فرض صلاحيات البيانات على مستوى قاعدة البيانات."
         }
       },
-      "stage": "in-development"
+      "stage": "in-development",
+      "gallery": [
+        "/projects/gallery/archai-hub-cover.webp",
+        "/projects/gallery/archai-hub-architecture.webp",
+        "/projects/gallery/archai-hub-workflow.webp"
+      ]
     },
     {
       "id": "archai-showcase",
@@ -1085,7 +1252,12 @@
           "ar": "تجربة مؤسسية ثنائية اللغة تجمع تصميم الحركة والسرد ثلاثي الأبعاد وهيكل خدمات ومشروعات قابلًا للتوسع."
         }
       },
-      "stage": "built"
+      "stage": "built",
+      "gallery": [
+        "/projects/gallery/archai-showcase-cover.webp",
+        "/projects/gallery/archai-showcase-architecture.webp",
+        "/projects/gallery/archai-showcase-workflow.webp"
+      ]
     },
     {
       "id": "secure-lms",
@@ -1132,7 +1304,12 @@
           "ar": "أساس قابل للتوسع لمنصة تعليمية مع حماية مسارات الوسائط وتجهيز بنية البيانات للدفع؛ معالجة المدفوعات مؤجلة لمرحلة لاحقة ولا يتم الادعاء بإطلاقها."
         }
       },
-      "stage": "in-development"
+      "stage": "in-development",
+      "gallery": [
+        "/projects/gallery/secure-lms-cover.webp",
+        "/projects/gallery/secure-lms-architecture.webp",
+        "/projects/gallery/secure-lms-workflow.webp"
+      ]
     },
     {
       "id": "archai-pos-print",
@@ -1179,7 +1356,12 @@
           "ar": "تصميم عملي لربط نظام نقاط البيع عبر المتصفح بالطابعة المحلية مع معالجة عزل الشبكة المحلية ومتطلبات تشكيل النص العربي."
         }
       },
-      "stage": "in-development"
+      "stage": "in-development",
+      "gallery": [
+        "/projects/gallery/archai-pos-print-cover.webp",
+        "/projects/gallery/archai-pos-print-architecture.webp",
+        "/projects/gallery/archai-pos-print-workflow.webp"
+      ]
     },
     {
       "id": "archai-nfc",
@@ -1226,7 +1408,12 @@
           "ar": "مسار منظم لجمع بيانات العملاء في الفروع مع عروض إدارة وتصدير منفصلة على مستوى العلامة التجارية والنظام."
         }
       },
-      "stage": "built"
+      "stage": "built",
+      "gallery": [
+        "/projects/gallery/archai-nfc-cover.webp",
+        "/projects/gallery/archai-nfc-architecture.webp",
+        "/projects/gallery/archai-nfc-workflow.webp"
+      ]
     },
     {
       "id": "pc-build-ai",
@@ -1271,7 +1458,12 @@
           "ar": "تجربة قابلة للتخصيص لتخطيط التجميعات؛ ويعتمد توفر القطع والعروض الحية على تحديث بيانات الموردين."
         }
       },
-      "stage": "in-development"
+      "stage": "in-development",
+      "gallery": [
+        "/projects/gallery/pc-build-ai-cover.webp",
+        "/projects/gallery/pc-build-ai-architecture.webp",
+        "/projects/gallery/pc-build-ai-workflow.webp"
+      ]
     },
     {
       "id": "python-ai-api",
@@ -1314,7 +1506,12 @@
           "en": "An exploratory AI/API project that demonstrates cross-disciplinary work between application development and AI integration.",
           "ar": "مشروع استكشافي يجمع بين تطوير التطبيقات وتكامل خدمات الذكاء الاصطناعي."
         }
-      }
+      },
+      "gallery": [
+        "/projects/gallery/python-ai-api-cover.webp",
+        "/projects/gallery/python-ai-api-architecture.webp",
+        "/projects/gallery/python-ai-api-workflow.webp"
+      ]
     },
     {
       "id": "network-monitor",
@@ -1364,7 +1561,12 @@
           "ar": "مشروع كبير قيد التطوير. ما زالت دقة تصنيف اتجاه الحركة وربط التدفقات ومستويات الثقة وبيانات SNI وتجميع الإحصاءات قيد المراجعة؛ لذلك لا يتم تقديمه كمنتج مراقبة إنتاجي تم التحقق من دقته بالكامل."
         }
       },
-      "stage": "in-development"
+      "stage": "in-development",
+      "gallery": [
+        "/projects/gallery/network-monitor-cover.webp",
+        "/projects/gallery/network-monitor-architecture.webp",
+        "/projects/gallery/network-monitor-workflow.webp"
+      ]
     },
     {
       "id": "hazo-stor-platform",
@@ -1408,7 +1610,12 @@
           "ar": "مشروع متجر إلكتروني مركز ضمن الأعمال الرئيسية لتطوير الويب."
         }
       },
-      "stage": "built"
+      "stage": "built",
+      "gallery": [
+        "/projects/gallery/hazo-stor-platform-cover.webp",
+        "/projects/gallery/hazo-stor-platform-architecture.webp",
+        "/projects/gallery/hazo-stor-platform-workflow.webp"
+      ]
     },
     {
       "id": "smart-home-platform",
@@ -1454,7 +1661,12 @@
           "ar": "نموذج منزل ذكي قابل للتقسيم يفصل التحكم المباشر عن التفاعل الصوتي والسلوك التلقائي."
         }
       },
-      "stage": "prototype"
+      "stage": "prototype",
+      "gallery": [
+        "/projects/gallery/smart-home-platform-cover.webp",
+        "/projects/gallery/smart-home-platform-architecture.webp",
+        "/projects/gallery/smart-home-platform-workflow.webp"
+      ]
     },
     {
       "id": "fire-fighting-robot",
@@ -1465,41 +1677,47 @@
         "ar": "عربة روبوت لمكافحة الحريق"
       },
       "summary": {
-        "en": "Mobile fire-response prototype combining differential-drive movement, flame-sensor feedback, motor-driver control and a separately controlled pump/extinguishing actuator.",
-        "ar": "نموذج روبوت متحرك للاستجابة للحريق يجمع الحركة التفاضلية وقراءة حساس اللهب والتحكم في المحركات ومخرج مستقل لمضخة أو آلية الإطفاء."
+        "en": "A mobile fire-response robotics prototype combining camera/laptop-assisted visual processing with a microcontroller-controlled vehicle, onboard sensing and an actuator-based extinguishing stage. The portfolio treats it as a prototype, not a validated safety appliance.",
+        "ar": "نموذج روبوت متحرك للاستجابة للحريق يجمع بين معالجة بصرية بمساعدة كاميرا ولابتوب، وتحكم بالمركبة عبر المتحكم الدقيق، وحساسات مدمجة ومرحلة إطفاء بمشغل. يُعرض كنموذج أولي وليس جهاز أمان تم التحقق منه."
       },
       "tags": [
-        "Arduino / ESP32",
-        "C/C++",
-        "Flame Sensor",
-        "H-Bridge",
-        "DC Motors",
-        "Pump Control"
+        "Arduino",
+        "ESP32",
+        "Python / Laptop AI",
+        "Camera Input",
+        "Fire Detection Sensors",
+        "Motor Driver",
+        "Actuator Control"
       ],
       "url": "",
       "caseStudy": {
         "problem": {
-          "en": "Fire response in risky or confined areas can expose people to danger.",
-          "ar": "قد يعرض التدخل في الأماكن الخطرة أو الضيقة الأشخاص للخطر."
+          "en": "A small robot must combine visual/context processing with reliable low-level motion and sensor control while keeping the extinguishing mechanism coordinated.",
+          "ar": "يحتاج الروبوت إلى الجمع بين المعالجة البصرية وفهم السياق والتحكم الموثوق في الحركة والحساسات مع تنسيق آلية الإطفاء."
         },
         "solution": {
-          "en": "Separated drive commands from the extinguishing output and used sensor feedback to support controlled movement toward a detected flame source.",
-          "ar": "فصل أوامر الحركة عن مخرج الإطفاء واستخدام قراءة الحساس لدعم حركة موجهة نحو مصدر اللهب المكتشف."
+          "en": "Explored a split-compute design: the laptop handles heavier camera/AI processing and high-level decisions, while Arduino/ESP32 retains direct sensor reading, motor control and actuator timing.",
+          "ar": "استكشاف بنية معالجة موزعة: يتولى اللابتوب معالجة الكاميرا والذكاء الاصطناعي والقرارات الأعلى مستوى، بينما يتولى Arduino/ESP32 قراءة الحساسات مباشرة والتحكم في المحركات وتوقيت المشغل."
         },
         "role": {
-          "en": "Firmware development, sensor integration and motor/actuator control.",
-          "ar": "تطوير Firmware وربط الحساسات والتحكم في المحركات والمشغلات."
+          "en": "System integration, laptop-to-microcontroller control planning, embedded movement logic and sensor/actuator coordination.",
+          "ar": "تكامل النظام وتخطيط الاتصال بين اللابتوب والمتحكم ومنطق الحركة المدمج وتنسيق الحساسات والمشغلات."
         },
         "architecture": {
-          "en": "Arduino/ESP32 controller, flame-sensor input, H-bridge motor driver, differential-drive DC motors and pump/actuator output.",
-          "ar": "متحكم Arduino أو ESP32 ومدخل حساس لهب ودرايفر محركات H-Bridge ومحركات DC بنظام حركة تفاضلي ومخرج للمضخة أو المشغل."
+          "en": "Camera → laptop vision/AI pipeline → command link → Arduino/ESP32 firmware → motor driver and extinguishing actuator; onboard sensors provide local feedback.",
+          "ar": "كاميرا ← مسار رؤية حاسوبية/AI على اللابتوب ← وصلة أوامر ← Firmware على Arduino/ESP32 ← درايفر المحركات ومشغل الإطفاء؛ وتوفر الحساسات المدمجة تغذية راجعة محلية."
         },
         "result": {
-          "en": "A robotics prototype for exploring remote and sensor-assisted fire-response behaviour.",
-          "ar": "نموذج روبوت لتجربة الاستجابة للحريق عن بُعد وبمساعدة الحساسات."
+          "en": "A multidisciplinary prototype direction connecting AI perception with embedded robotics; fire-response performance and safety require controlled testing before any real-world claim.",
+          "ar": "اتجاه نموذج متعدد التخصصات يربط إدراك AI بالروبوتات المدمجة؛ ويتطلب أداء الاستجابة للحريق وسلامة التشغيل اختبارات مضبوطة قبل أي ادعاء باستخدام واقعي."
         }
       },
-      "stage": "prototype"
+      "stage": "prototype",
+      "gallery": [
+        "/projects/gallery/fire-fighting-robot-cover.webp",
+        "/projects/gallery/fire-fighting-robot-architecture.webp",
+        "/projects/gallery/fire-fighting-robot-workflow.webp"
+      ]
     },
     {
       "id": "interactive-robot",
@@ -1544,53 +1762,62 @@
           "ar": "قاعدة قابلة للتطوير لتجارب الروبوتات التعليمية والتفاعلية والمساعدة."
         }
       },
-      "stage": "prototype"
+      "stage": "prototype",
+      "gallery": [
+        "/projects/gallery/interactive-robot-cover.webp",
+        "/projects/gallery/interactive-robot-architecture.webp",
+        "/projects/gallery/interactive-robot-workflow.webp"
+      ]
     },
     {
       "id": "line-follower-robot",
       "categoryId": "embedded",
       "status": "published",
       "title": {
-        "en": "Autonomous Mobile Robotics Suite",
-        "ar": "منظومة الروبوتات المتحركة ذاتية التحكم"
+        "en": "PID Black-Line Following Robot",
+        "ar": "روبوت تتبع الخط الأسود باستخدام PID"
       },
       "summary": {
-        "en": "Consolidated robotics track covering PID line following, ultrasonic obstacle avoidance and Bluetooth phone control, combining sensor feedback, motor control and wireless command modes.",
-        "ar": "منظومة روبوتات متحركة تجمع تتبع الخط باستخدام PID وتجنب العوائق بالموجات فوق الصوتية والتحكم عبر Bluetooth من الهاتف، مع دمج قراءة الحساسات والتحكم في المحركات والاتصال اللاسلكي."
+        "en": "An Arduino mobile-robot prototype that follows a dark track using reflective IR sensing and motor-speed correction. The project is documented as a learning prototype rather than a production navigation platform.",
+        "ar": "نموذج روبوت متحرك باستخدام Arduino يتتبع مسارًا داكنًا عبر حساسات IR عاكسة وتصحيح حركة المحركات. يُعرض كنموذج تعليمي وتجريبي وليس كنظام ملاحة إنتاجي."
       },
       "tags": [
         "Arduino",
         "C/C++",
-        "IR Reflectance Array",
+        "IR Reflectance Sensors",
         "PID Control",
-        "Ultrasonic Sensing",
-        "Bluetooth Serial",
-        "H-Bridge"
+        "Motor Driver",
+        "Embedded Control"
       ],
       "url": "",
       "caseStudy": {
         "problem": {
-          "en": "Mobile robots need reliable sensor feedback and clearly separated operating modes; open-loop motor commands are not sufficient for tracking or obstacle-aware movement.",
-          "ar": "تحتاج الروبوتات المتحركة إلى تغذية راجعة موثوقة وأنماط تشغيل واضحة؛ أوامر المحركات المفتوحة وحدها لا تكفي للتتبع أو تجنب العوائق."
+          "en": "The robot needs to detect the track reliably and correct its motion when the line moves away from the sensor array.",
+          "ar": "يحتاج الروبوت إلى اكتشاف المسار باستمرار وتصحيح حركته عندما ينحرف الخط عن مجموعة الحساسات."
         },
         "solution": {
-          "en": "Grouped related prototype work into three modes: reflectance-based line tracking with PID steering correction, ultrasonic distance checks for obstacle decisions and Bluetooth serial commands for manual phone operation.",
-          "ar": "تجميع الأعمال المتشابهة في ثلاثة أنماط: تتبع الخط بحساسات الانعكاس وتصحيح PID، وقياس المسافة بالموجات فوق الصوتية لاتخاذ قرارات تجنب العوائق، وأوامر Bluetooth للتحكم اليدوي من الهاتف."
+          "en": "Used reflective IR sensors as the input layer and firmware logic to adjust motor outputs in response to line position. PID-oriented tuning is treated as a control improvement path.",
+          "ar": "استخدام حساسات IR العاكسة كطبقة إدخال ومنطق Firmware لتعديل خرج المحركات حسب موضع الخط، مع التعامل مع ضبط PID كمسار لتحسين التحكم."
         },
         "role": {
-          "en": "Sensor calibration, embedded programming, motor-driver integration and control tuning.",
-          "ar": "معايرة الحساسات وبرمجة المتحكم وربط درايفرات المحركات وضبط التحكم."
+          "en": "Designed and implemented the microcontroller-side sensing and movement logic for the prototype.",
+          "ar": "تصميم وتنفيذ منطق قراءة الحساسات والتحكم في الحركة على المتحكم الدقيق."
         },
         "architecture": {
-          "en": "Arduino firmware, IR reflectance sensors, ultrasonic distance sensor, Bluetooth serial module, differential-drive chassis and H-bridge motor driver.",
-          "ar": "Firmware على Arduino وحساسات انعكاس IR وحساس مسافة Ultrasonic ووحدة Bluetooth Serial وهيكل حركة تفاضلية ودرايفر محركات H-Bridge."
+          "en": "IR sensor array → input conditioning/read logic → line-position decision → motor-driver PWM outputs.",
+          "ar": "مجموعة حساسات IR ← قراءة ومعالجة المدخلات ← تحديد موضع الخط ← إشارات PWM إلى درايفر المحركات."
         },
         "result": {
-          "en": "A reusable learning platform for feedback control, obstacle-aware movement and wireless robot operation.",
-          "ar": "منصة قابلة لإعادة الاستخدام لتعلم التحكم بالتغذية الراجعة والحركة الواعية بالعوائق وتشغيل الروبوت لاسلكيًا."
+          "en": "A practical autonomous-navigation learning build covering sensor feedback, motor control and iterative tuning.",
+          "ar": "نموذج عملي للتعلم في الملاحة الذاتية يعتمد على تغذية راجعة من الحساسات والتحكم في المحركات والضبط التجريبي."
         }
       },
-      "stage": "prototype"
+      "stage": "prototype",
+      "gallery": [
+        "/projects/gallery/line-follower-robot-cover.webp",
+        "/projects/gallery/line-follower-robot-architecture.webp",
+        "/projects/gallery/line-follower-robot-workflow.webp"
+      ]
     },
     {
       "id": "robotic-arm",
@@ -1634,7 +1861,12 @@
           "ar": "قاعدة لتطوير تسلسلات حركة وأعمال التقاط ووضع أكثر تقدمًا دون ادعاء دقة صناعية."
         }
       },
-      "stage": "prototype"
+      "stage": "prototype",
+      "gallery": [
+        "/projects/gallery/robotic-arm-cover.webp",
+        "/projects/gallery/robotic-arm-architecture.webp",
+        "/projects/gallery/robotic-arm-workflow.webp"
+      ]
     },
     {
       "id": "avr-rov",
@@ -1681,7 +1913,12 @@
           "ar": "مشروع هاردوير متعدد التخصصات يربط الإلكترونيات المدمجة بالتصميم الميكانيكي العملي."
         }
       },
-      "stage": "prototype"
+      "stage": "prototype",
+      "gallery": [
+        "/projects/gallery/avr-rov-cover.webp",
+        "/projects/gallery/avr-rov-architecture.webp",
+        "/projects/gallery/avr-rov-workflow.webp"
+      ]
     },
     {
       "id": "web-chat-application",
@@ -1725,7 +1962,12 @@
           "en": "A completed supporting web project that contributed to later experience with interactive application workflows.",
           "ar": "مشروع ويب مساند تم تنفيذه وأسهم في اكتساب خبرة مبكرة في مسارات التطبيقات التفاعلية."
         }
-      }
+      },
+      "gallery": [
+        "/projects/gallery/web-chat-application-cover.webp",
+        "/projects/gallery/web-chat-application-architecture.webp",
+        "/projects/gallery/web-chat-application-workflow.webp"
+      ]
     },
     {
       "id": "online-exam-quiz-platform",
@@ -1769,7 +2011,12 @@
           "en": "A completed supporting education-oriented web application.",
           "ar": "تطبيق ويب تعليمي مساند تم تنفيذه."
         }
-      }
+      },
+      "gallery": [
+        "/projects/gallery/online-exam-quiz-platform-cover.webp",
+        "/projects/gallery/online-exam-quiz-platform-architecture.webp",
+        "/projects/gallery/online-exam-quiz-platform-workflow.webp"
+      ]
     },
     {
       "id": "cv-portfolio-websites",
@@ -1813,7 +2060,12 @@
           "en": "Completed personal-branding web work that established the foundation for the current multi-page engineering portfolio.",
           "ar": "أعمال ويب مكتملة للهوية الشخصية شكّلت أساسًا لتطوير ملف الأعمال الهندسي متعدد الصفحات الحالي."
         }
-      }
+      },
+      "gallery": [
+        "/projects/gallery/cv-portfolio-websites-cover.webp",
+        "/projects/gallery/cv-portfolio-websites-architecture.webp",
+        "/projects/gallery/cv-portfolio-websites-workflow.webp"
+      ]
     },
     {
       "id": "quran-reading-audio-site",
@@ -1857,7 +2109,12 @@
           "en": "A completed content-oriented web project in the supporting portfolio.",
           "ar": "مشروع ويب مكتمل يركز على المحتوى ضمن الأعمال السابقة."
         }
-      }
+      },
+      "gallery": [
+        "/projects/gallery/quran-reading-audio-site-cover.webp",
+        "/projects/gallery/quran-reading-audio-site-architecture.webp",
+        "/projects/gallery/quran-reading-audio-site-workflow.webp"
+      ]
     },
     {
       "id": "restaurant-websites",
@@ -1901,7 +2158,12 @@
           "en": "The individual restaurant-site efforts are now listed as distinct supporting portfolio work, with clear scope and without describing them as enterprise-scale platforms.",
           "ar": "تم عرض أعمال مواقع المطاعم كمشروعات مساندة مستقلة داخل الملف، مع توضيح نطاقها دون وصفها كمنصات مؤسسية ضخمة."
         }
-      }
+      },
+      "gallery": [
+        "/projects/gallery/restaurant-websites-cover.webp",
+        "/projects/gallery/restaurant-websites-architecture.webp",
+        "/projects/gallery/restaurant-websites-workflow.webp"
+      ]
     },
     {
       "id": "early-ecommerce-storefronts",
@@ -1945,7 +2207,669 @@
           "en": "A set of completed supporting storefront experiments that precede the Hazo Stor platform.",
           "ar": "مجموعة من تجارب المتاجر المساندة التي سبقت منصة Hazo Stor."
         }
-      }
+      },
+      "gallery": [
+        "/projects/gallery/early-ecommerce-storefronts-cover.webp",
+        "/projects/gallery/early-ecommerce-storefronts-architecture.webp",
+        "/projects/gallery/early-ecommerce-storefronts-workflow.webp"
+      ]
+    },
+    {
+      "id": "esp32-oled-voice-assistant",
+      "categoryId": "embedded",
+      "status": "published",
+      "stage": "prototype",
+      "title": {
+        "en": "ESP32 Voice Assistant with OLED Status Interface",
+        "ar": "مساعد صوتي باستخدام ESP32 وشاشة OLED"
+      },
+      "summary": {
+        "en": "An ESP32-based voice-assistant prototype with a compact OLED interface for interaction state and system feedback. The project explores an embedded voice UX and device-side control path.",
+        "ar": "نموذج مساعد صوتي باستخدام ESP32 مع شاشة OLED صغيرة لعرض حالة التفاعل وردود النظام. يستكشف المشروع تجربة صوتية مدمجة ومسار التحكم في الجهاز."
+      },
+      "tags": [
+        "ESP32",
+        "OLED",
+        "Embedded C/C++",
+        "Voice Interface",
+        "I2C",
+        "Wi-Fi"
+      ],
+      "url": "#",
+      "caseStudy": {
+        "problem": {
+          "en": "Voice interaction on a small microcontroller is constrained by memory, latency and the need to communicate system state clearly.",
+          "ar": "التفاعل الصوتي على متحكم صغير محدود بالذاكرة وزمن الاستجابة والحاجة إلى عرض حالة النظام بوضوح."
+        },
+        "solution": {
+          "en": "Built an embedded interaction concept that combines voice-oriented input with OLED status screens and ESP32 control logic.",
+          "ar": "بناء مفهوم تفاعل مدمج يجمع إدخالًا صوتيًا مع شاشات حالة OLED ومنطق تحكم على ESP32."
+        },
+        "role": {
+          "en": "Firmware structure, display feedback and device-side interaction prototype.",
+          "ar": "هيكلة الـFirmware وعرض حالة النظام ونموذج التفاعل على الجهاز."
+        },
+        "architecture": {
+          "en": "ESP32 application → input/command handling → interaction state → OLED status output and connected actions.",
+          "ar": "تطبيق ESP32 ← معالجة الإدخال والأوامر ← حالة التفاعل ← عرض الحالة على OLED وتنفيذ الإجراءات المتصلة."
+        },
+        "result": {
+          "en": "A focused prototype exploring the foundations of a compact embedded voice assistant.",
+          "ar": "نموذج أولي يدرس أساسيات المساعد الصوتي المدمج صغير الحجم."
+        }
+      },
+      "gallery": [
+        "/projects/gallery/esp32-oled-voice-assistant-cover.webp",
+        "/projects/gallery/esp32-oled-voice-assistant-architecture.webp",
+        "/projects/gallery/esp32-oled-voice-assistant-workflow.webp"
+      ]
+    },
+    {
+      "id": "mini-production-line",
+      "categoryId": "embedded",
+      "status": "published",
+      "stage": "prototype",
+      "title": {
+        "en": "Miniature Production-Line Automation Model",
+        "ar": "نموذج خط إنتاج مصغّر آلي"
+      },
+      "summary": {
+        "en": "A bench-scale automation model using Arduino/ESP32 control to demonstrate coordinated stages, sensing and actuator sequencing in a miniature production-line scenario.",
+        "ar": "نموذج أتمتة مكتبي مصغّر باستخدام Arduino/ESP32 لعرض تنسيق مراحل التشغيل وقراءة الحساسات وتسلسل المشغلات في سيناريو خط إنتاج تعليمي."
+      },
+      "tags": [
+        "Arduino",
+        "ESP32",
+        "C/C++",
+        "Sensors",
+        "Actuators",
+        "Sequencing",
+        "Automation"
+      ],
+      "url": "#",
+      "caseStudy": {
+        "problem": {
+          "en": "A production-line demonstration must coordinate several stages and respond to sensor inputs without uncontrolled actuator overlap.",
+          "ar": "يتطلب نموذج خط الإنتاج تنسيق عدة مراحل والاستجابة لمدخلات الحساسات دون تداخل غير منضبط بين المشغلات."
+        },
+        "solution": {
+          "en": "Structured the demonstrator around sensor-triggered state transitions and timed actuator actions on a microcontroller.",
+          "ar": "تنظيم النموذج حول انتقالات حالات تعتمد على الحساسات وتشغيل المشغلات وفق تسلسل مضبوط على المتحكم الدقيق."
+        },
+        "role": {
+          "en": "Microcontroller logic, sensor/actuator integration and process-sequence implementation.",
+          "ar": "منطق المتحكم ودمج الحساسات والمشغلات وتنفيذ تسلسل العملية."
+        },
+        "architecture": {
+          "en": "Sensor inputs → stage controller/state machine → actuator outputs → next-stage trigger.",
+          "ar": "مدخلات الحساسات ← متحكم مراحل/آلة حالات ← مخارج المشغلات ← إشارة انتقال للمرحلة التالية."
+        },
+        "result": {
+          "en": "A practical miniature automation prototype demonstrating sequencing and control concepts.",
+          "ar": "نموذج أتمتة مصغّر يوضح مفاهيم تسلسل العمليات والتحكم."
+        }
+      },
+      "gallery": [
+        "/projects/gallery/mini-production-line-cover.webp",
+        "/projects/gallery/mini-production-line-architecture.webp",
+        "/projects/gallery/mini-production-line-workflow.webp"
+      ]
+    },
+    {
+      "id": "computer-vision-prototype",
+      "categoryId": "ai",
+      "status": "published",
+      "stage": "prototype",
+      "title": {
+        "en": "Computer Vision & Camera-Assisted Robotics Experiments",
+        "ar": "تجارب الرؤية الحاسوبية والروبوتات المعتمدة على الكاميرا"
+      },
+      "summary": {
+        "en": "Computer-vision experiments that connect camera input and laptop-assisted AI processing with practical robotics or embedded-control scenarios. The portfolio labels this as experimental work, not a deployed autonomous-vision product.",
+        "ar": "تجارب رؤية حاسوبية تربط مدخلات الكاميرا بمعالجة AI بمساعدة الكمبيوتر المحمول مع سيناريوهات روبوتات وتحكم مدمج. يُعرض العمل كتجارب وليس كمنتج رؤية ذاتية منشور."
+      },
+      "tags": [
+        "Python",
+        "OpenCV Concepts",
+        "Computer Vision",
+        "Camera Input",
+        "AI Inference",
+        "ESP32/Arduino Integration",
+        "Embedded Integration"
+      ],
+      "url": "#",
+      "caseStudy": {
+        "problem": {
+          "en": "Camera-based intelligence can be too demanding for a small controller, while robot motors and safety inputs still need deterministic control.",
+          "ar": "قد تتجاوز معالجة الكاميرا قدرات المتحكم الصغير، بينما تحتاج المحركات ومدخلات الأمان إلى تحكم حتمي وسريع."
+        },
+        "solution": {
+          "en": "Explored a split-compute approach: camera and heavier AI processing on a laptop, with the microcontroller retaining direct sensor and actuator control.",
+          "ar": "استكشاف تقسيم المعالجة: الكاميرا ومعالجة AI الأثقل على الكمبيوتر، مع إبقاء التحكم المباشر بالحساسات والمشغلات على المتحكم."
+        },
+        "role": {
+          "en": "Computer-vision experimentation, integration planning and embedded-side interface work.",
+          "ar": "تجارب الرؤية الحاسوبية وتخطيط التكامل والعمل على واجهة الربط مع الأنظمة المدمجة."
+        },
+        "architecture": {
+          "en": "Camera → laptop vision pipeline → decision/command interface → MCU firmware → actuator response.",
+          "ar": "كاميرا ← مسار رؤية حاسوبية على الكمبيوتر ← واجهة قرار/أوامر ← Firmware المتحكم ← استجابة المشغلات."
+        },
+        "result": {
+          "en": "An experimental bridge between AI perception and real-world embedded robotics.",
+          "ar": "تجارب تربط إدراك الذكاء الاصطناعي بالروبوتات والأنظمة المدمجة الفعلية."
+        }
+      },
+      "gallery": [
+        "/projects/gallery/computer-vision-prototype-cover.webp",
+        "/projects/gallery/computer-vision-prototype-architecture.webp",
+        "/projects/gallery/computer-vision-prototype-workflow.webp"
+      ]
+    },
+    {
+      "id": "ai-chatbot-assistant",
+      "categoryId": "ai",
+      "status": "published",
+      "stage": "prototype",
+      "title": {
+        "en": "AI Chatbot & Conversational Assistant",
+        "ar": "مساعد محادثة وChatbot بالذكاء الاصطناعي"
+      },
+      "summary": {
+        "en": "A conversational assistant prototype exploring prompt-driven responses, user-facing chat flows and API-connected AI features for web products.",
+        "ar": "نموذج مساعد محادثة يستكشف توليد الردود المعتمد على التعليمات وتدفقات واجهة الدردشة وتكامل خصائص AI عبر API داخل منتجات الويب."
+      },
+      "tags": [
+        "Python",
+        "JavaScript",
+        "REST API",
+        "LLM Integration",
+        "Chat UX",
+        "Prompt Design",
+        "Web Integration",
+        "Conversational UI"
+      ],
+      "url": "#",
+      "caseStudy": {
+        "problem": {
+          "en": "Adding an AI assistant to a product requires more than a chat box: requests, context, response states and failure handling must be structured.",
+          "ar": "إضافة مساعد AI إلى منتج تحتاج أكثر من مربع دردشة؛ يجب تنظيم الطلبات والسياق وحالات الرد ومعالجة الأخطاء."
+        },
+        "solution": {
+          "en": "Prototyped the conversational flow and API integration boundary so the assistant can be embedded in a web interface.",
+          "ar": "إنشاء نموذج لتدفق المحادثة وحدود تكامل API لإتاحة تضمين المساعد داخل واجهة ويب."
+        },
+        "role": {
+          "en": "Chat workflow, API integration and frontend interaction structure.",
+          "ar": "تدفق المحادثة وتكامل API وهيكلة التفاعل في الواجهة."
+        },
+        "architecture": {
+          "en": "Web chat UI → request validation/context → AI API → response handling → conversation display.",
+          "ar": "واجهة دردشة ويب ← التحقق من الطلب والسياق ← AI API ← معالجة الاستجابة ← عرض المحادثة."
+        },
+        "result": {
+          "en": "A prototype foundation for adding conversational AI to practical web workflows.",
+          "ar": "أساس تجريبي لإضافة المحادثة الذكية إلى تدفقات عمل ويب عملية."
+        }
+      },
+      "gallery": [
+        "/projects/gallery/ai-chatbot-assistant-cover.webp",
+        "/projects/gallery/ai-chatbot-assistant-architecture.webp",
+        "/projects/gallery/ai-chatbot-assistant-workflow.webp"
+      ]
+    },
+    {
+      "id": "ai-workflow-automation",
+      "categoryId": "ai",
+      "status": "published",
+      "stage": "prototype",
+      "title": {
+        "en": "AI Workflow & API Automation Experiments",
+        "ar": "تجارب أتمتة Workflows وتكاملات AI"
+      },
+      "summary": {
+        "en": "Workflow experiments that connect APIs, scripts and AI-assisted steps into repeatable multi-stage tasks, with an emphasis on data flow, validation and clear execution states.",
+        "ar": "تجارب Workflows تربط واجهات API والسكريبتات وخطوات مدعومة بالذكاء الاصطناعي في مهام متعددة المراحل قابلة للتكرار، مع التركيز على تدفق البيانات والتحقق وحالات التنفيذ."
+      },
+      "tags": [
+        "Python",
+        "JavaScript",
+        "REST APIs",
+        "Automation",
+        "Workflow Design",
+        "JSON",
+        "Web Integration",
+        "Web Product"
+      ],
+      "url": "#",
+      "caseStudy": {
+        "problem": {
+          "en": "Repetitive tasks often span multiple services and require consistent data validation, retry behavior and traceable results.",
+          "ar": "المهام المتكررة قد تمر على عدة خدمات وتحتاج إلى تحقق ثابت من البيانات وإعادة المحاولة وتتبع النتائج."
+        },
+        "solution": {
+          "en": "Built and tested script-based workflow concepts that sequence API calls and data-processing steps, while keeping each stage independently understandable.",
+          "ar": "بناء واختبار مفاهيم Workflows عبر السكريبتات لترتيب استدعاءات API وخطوات معالجة البيانات مع إبقاء كل مرحلة واضحة ومستقلة."
+        },
+        "role": {
+          "en": "Workflow breakdown, API orchestration experiments and automation scripts.",
+          "ar": "تقسيم تدفق العمل وتجارب تنسيق API وكتابة سكريبتات الأتمتة."
+        },
+        "architecture": {
+          "en": "Trigger → input validation → API/script steps → result transformation → completion/error state.",
+          "ar": "مشغّل ← التحقق من المدخلات ← خطوات API/سكريبت ← تحويل النتائج ← حالة نجاح/خطأ."
+        },
+        "result": {
+          "en": "A set of reusable automation experiments for reducing manual steps in digital workflows.",
+          "ar": "مجموعة تجارب أتمتة قابلة لإعادة الاستخدام لتقليل الخطوات اليدوية في تدفقات العمل."
+        }
+      },
+      "gallery": [
+        "/projects/gallery/ai-workflow-automation-cover.webp",
+        "/projects/gallery/ai-workflow-automation-architecture.webp",
+        "/projects/gallery/ai-workflow-automation-workflow.webp"
+      ]
+    },
+    {
+      "id": "ml-dataset-training",
+      "categoryId": "ai",
+      "status": "published",
+      "stage": "prototype",
+      "title": {
+        "en": "Machine-Learning Dataset Preparation & Model Training",
+        "ar": "إعداد بيانات وتجارب تدريب نماذج تعلم آلي"
+      },
+      "summary": {
+        "en": "Hands-on machine-learning experiments involving dataset preparation, training runs and evaluation-oriented iteration. Specific model families and benchmark scores are intentionally not claimed without reproducible records.",
+        "ar": "تجارب عملية في تعلم الآلة تشمل تجهيز مجموعات البيانات وتشغيل التدريب والتكرار بهدف التقييم. لا يتم ادعاء أنواع نماذج أو نتائج قياس محددة دون سجلات قابلة لإعادة الإنتاج."
+      },
+      "tags": [
+        "Python",
+        "Machine Learning",
+        "Dataset Preparation",
+        "Data Cleaning",
+        "Model Training",
+        "Evaluation"
+      ],
+      "url": "#",
+      "caseStudy": {
+        "problem": {
+          "en": "Model experimentation depends on the quality and structure of training data as well as repeatable experiments.",
+          "ar": "تعتمد تجارب النماذج على جودة وتنظيم بيانات التدريب وإمكانية تكرار التجربة."
+        },
+        "solution": {
+          "en": "Worked with datasets and model-training experiments, organizing the process into data preparation, training and review stages.",
+          "ar": "العمل على مجموعات بيانات وتجارب تدريب نماذج مع تنظيم العملية إلى مراحل تجهيز البيانات والتدريب والمراجعة."
+        },
+        "role": {
+          "en": "Data preparation, experimentation and Python-side training workflow.",
+          "ar": "تجهيز البيانات والتجارب وتدفق التدريب باستخدام Python."
+        },
+        "architecture": {
+          "en": "Dataset → cleaning/preprocessing → train/validation split → model training → evaluation review.",
+          "ar": "مجموعة البيانات ← التنظيف والمعالجة ← تقسيم تدريب/تحقق ← تدريب النموذج ← مراجعة التقييم."
+        },
+        "result": {
+          "en": "Practical exposure to the machine-learning workflow from raw data to model experiments.",
+          "ar": "خبرة عملية في دورة تعلم الآلة من البيانات الخام إلى تجارب النماذج."
+        }
+      },
+      "gallery": [
+        "/projects/gallery/ml-dataset-training-cover.webp",
+        "/projects/gallery/ml-dataset-training-architecture.webp",
+        "/projects/gallery/ml-dataset-training-workflow.webp"
+      ]
+    },
+    {
+      "id": "python-automation-toolkit",
+      "categoryId": "ai",
+      "status": "published",
+      "stage": "prototype",
+      "title": {
+        "en": "Python Automation & Utility Scripts",
+        "ar": "أدوات وسكريبتات أتمتة باستخدام Python"
+      },
+      "summary": {
+        "en": "A collection of Python scripts created to automate repetitive tasks, transform data and connect small utilities through lightweight programmatic workflows.",
+        "ar": "مجموعة سكريبتات Python لأتمتة المهام المتكررة وتحويل البيانات وربط أدوات صغيرة عبر تدفقات برمجية خفيفة."
+      },
+      "tags": [
+        "Python",
+        "Scripting",
+        "Data Processing",
+        "CLI Utilities",
+        "Automation",
+        "APIs"
+      ],
+      "url": "#",
+      "caseStudy": {
+        "problem": {
+          "en": "Manual repetitive tasks consume time and are prone to inconsistent handling of files and structured data.",
+          "ar": "المهام اليدوية المتكررة تستهلك الوقت وقد تؤدي إلى اختلاف التعامل مع الملفات والبيانات المنظمة."
+        },
+        "solution": {
+          "en": "Created small automation utilities and scripts that separate input, transformation and output steps for repeatable execution.",
+          "ar": "إنشاء أدوات وسكريبتات أتمتة تفصل خطوات الإدخال والتحويل والإخراج لتسهيل تكرار التنفيذ."
+        },
+        "role": {
+          "en": "Script design, task automation and utility implementation.",
+          "ar": "تصميم السكريبتات وأتمتة المهام وتنفيذ الأدوات المساعدة."
+        },
+        "architecture": {
+          "en": "Input files/data → validation → processing script → generated output/log.",
+          "ar": "ملفات/بيانات الإدخال ← التحقق ← سكريبت المعالجة ← مخرجات وسجل تنفيذ."
+        },
+        "result": {
+          "en": "A practical scripting toolkit representing iterative utility development and automation.",
+          "ar": "مجموعة أدوات عملية تعبّر عن تطوير أدوات صغيرة وتجارب أتمتة متكررة."
+        }
+      },
+      "gallery": [
+        "/projects/gallery/python-automation-toolkit-cover.webp",
+        "/projects/gallery/python-automation-toolkit-architecture.webp",
+        "/projects/gallery/python-automation-toolkit-workflow.webp"
+      ]
+    },
+    {
+      "id": "obstacle-avoidance-robot",
+      "categoryId": "robotics",
+      "status": "published",
+      "stage": "prototype",
+      "title": {
+        "en": "Autonomous Obstacle-Avoidance Robot Car",
+        "ar": "سيارة روبوتية لتجنب العوائق ذاتيًا"
+      },
+      "summary": {
+        "en": "A small autonomous robot-car prototype using distance sensing and embedded decision logic to detect obstacles and select a safe movement response.",
+        "ar": "نموذج سيارة روبوتية صغيرة يستخدم قياس المسافة ومنطقًا مدمجًا لاكتشاف العوائق واختيار استجابة حركة مناسبة."
+      },
+      "tags": [
+        "Arduino",
+        "C/C++",
+        "Ultrasonic Sensor",
+        "Motor Driver",
+        "PWM",
+        "Autonomous Robotics"
+      ],
+      "url": "#",
+      "caseStudy": {
+        "problem": {
+          "en": "The robot needs to detect nearby obstacles and make movement decisions without constant phone control.",
+          "ar": "يحتاج الروبوت إلى اكتشاف العوائق القريبة واتخاذ قرارات حركة دون تحكم مستمر من الهاتف."
+        },
+        "solution": {
+          "en": "Integrated distance sensing with microcontroller logic and motor-driver commands for basic obstacle-aware navigation.",
+          "ar": "دمج حساس المسافة مع منطق المتحكم وأوامر درايفر المحركات لتحقيق ملاحة أساسية تراعي العوائق."
+        },
+        "role": {
+          "en": "Sensor integration, movement logic and motor-control firmware.",
+          "ar": "دمج الحساسات ومنطق الحركة وFirmware التحكم في المحركات."
+        },
+        "architecture": {
+          "en": "Ultrasonic distance measurement → threshold/state decision → motor direction and speed outputs.",
+          "ar": "قياس المسافة بالموجات فوق الصوتية ← قرار الحالة والحدود ← اتجاه وسرعة المحركات."
+        },
+        "result": {
+          "en": "A compact robotics prototype demonstrating sensing-driven autonomous movement.",
+          "ar": "نموذج روبوتات صغير يوضح الحركة الذاتية المعتمدة على الحساسات."
+        }
+      },
+      "gallery": [
+        "/projects/gallery/obstacle-avoidance-robot-cover.webp",
+        "/projects/gallery/obstacle-avoidance-robot-architecture.webp",
+        "/projects/gallery/obstacle-avoidance-robot-workflow.webp"
+      ]
+    },
+    {
+      "id": "bluetooth-controlled-robot-car",
+      "categoryId": "robotics",
+      "status": "published",
+      "stage": "prototype",
+      "title": {
+        "en": "Bluetooth Smartphone-Controlled Robot Car",
+        "ar": "سيارة روبوتية يتم التحكم بها عبر Bluetooth"
+      },
+      "summary": {
+        "en": "A mobile robot prototype that receives movement commands from a smartphone over Bluetooth and translates them into microcontroller-controlled motor actions.",
+        "ar": "نموذج روبوت متحرك يستقبل أوامر الحركة من الهاتف عبر Bluetooth ويحوّلها إلى تحكم في المحركات بواسطة المتحكم الدقيق."
+      },
+      "tags": [
+        "Arduino",
+        "Bluetooth",
+        "C/C++",
+        "Motor Driver",
+        "PWM",
+        "Serial Communication"
+      ],
+      "url": "#",
+      "caseStudy": {
+        "problem": {
+          "en": "A phone-controlled car needs a simple command protocol and predictable motor response across direction and stop commands.",
+          "ar": "تحتاج السيارة المتحكم بها من الهاتف إلى بروتوكول أوامر بسيط واستجابة متوقعة لاتجاهات الحركة وأمر التوقف."
+        },
+        "solution": {
+          "en": "Connected Bluetooth command input to firmware movement states and motor-driver outputs.",
+          "ar": "ربط مدخل أوامر Bluetooth بحالات الحركة في Firmware ومخارج درايفر المحركات."
+        },
+        "role": {
+          "en": "Bluetooth communication, command parsing and motor-control implementation.",
+          "ar": "اتصال Bluetooth وتحليل الأوامر وتنفيذ التحكم في المحركات."
+        },
+        "architecture": {
+          "en": "Smartphone command → Bluetooth serial link → MCU parser → motor-driver outputs.",
+          "ar": "أمر الهاتف ← اتصال Bluetooth Serial ← محلل أوامر المتحكم ← مخارج درايفر المحركات."
+        },
+        "result": {
+          "en": "A hands-on wireless-control prototype covering serial communication and actuation.",
+          "ar": "نموذج عملي للتحكم اللاسلكي يغطي الاتصال التسلسلي وتشغيل المشغلات."
+        }
+      },
+      "gallery": [
+        "/projects/gallery/bluetooth-controlled-robot-car-cover.webp",
+        "/projects/gallery/bluetooth-controlled-robot-car-architecture.webp",
+        "/projects/gallery/bluetooth-controlled-robot-car-workflow.webp"
+      ]
+    },
+    {
+      "id": "amplifier-power-supply-pcb",
+      "categoryId": "hardware",
+      "status": "published",
+      "stage": "prototype",
+      "title": {
+        "en": "High-Power Audio Amplifier Power-Supply PCB Design",
+        "ar": "تصميم PCB لمصدر طاقة مضخم صوت عالي القدرة"
+      },
+      "summary": {
+        "en": "A PCB-oriented power-supply design project for a dual-channel high-power audio-amplifier application, supported by an exported design data file. It is presented as a hardware design effort, not as a certified or load-tested 3 kW supply.",
+        "ar": "مشروع تصميم PCB لمصدر طاقة مخصص لتطبيق مضخم صوت عالي القدرة بقناتين، ومدعوم بملف تصميم مُصدّر. يُعرض كعمل تصميم هاردوير وليس كمصدر طاقة معتمد أو مختبر تحت حمل 3 كيلووات."
+      },
+      "tags": [
+        "PCB Design",
+        "Power Electronics",
+        "Schematic Capture",
+        "Component Selection",
+        "Hardware Design",
+        "Engineering Documentation"
+      ],
+      "url": "#",
+      "caseStudy": {
+        "problem": {
+          "en": "High-power amplifier supplies require deliberate attention to topology, component ratings, thermal considerations and PCB layout constraints.",
+          "ar": "تتطلب مصادر طاقة مضخمات الصوت عالية القدرة دراسة طوبولوجيا الدائرة وتصنيفات المكونات والحرارة وقيود تخطيط PCB."
+        },
+        "solution": {
+          "en": "Developed a design-data project focused on the schematic/layout preparation and component-level organization of the supply concept.",
+          "ar": "تطوير ملف تصميم يركز على إعداد المخطط وتنظيم المكونات وتجهيز مفهوم تخطيط اللوحة."
+        },
+        "role": {
+          "en": "Hardware design data preparation and PCB-oriented engineering workflow.",
+          "ar": "إعداد بيانات التصميم الهندسي وسير عمل تصميم PCB."
+        },
+        "architecture": {
+          "en": "Schematic and component definition → PCB placement/routing workflow → exported design data for review.",
+          "ar": "المخطط وتعريف المكونات ← وضع المكونات ومسارات PCB ← ملف تصميم مُصدّر للمراجعة."
+        },
+        "result": {
+          "en": "A documented hardware-design project with clearly separated design intent from physical validation.",
+          "ar": "مشروع تصميم هاردوير موثق مع الفصل بين فكرة التصميم والتحقق العملي الفعلي."
+        }
+      },
+      "gallery": [
+        "/projects/gallery/amplifier-power-supply-pcb-cover.webp",
+        "/projects/gallery/amplifier-power-supply-pcb-architecture.webp",
+        "/projects/gallery/amplifier-power-supply-pcb-workflow.webp"
+      ]
+    },
+    {
+      "id": "pn532-nfc-patient-profile",
+      "categoryId": "embedded",
+      "status": "published",
+      "stage": "prototype",
+      "title": {
+        "en": "PN532 NFC Patient Profile & URL Writer Prototype",
+        "ar": "نموذج NFC لملف المريض وكتابة الروابط باستخدام PN532"
+      },
+      "summary": {
+        "en": "An early NFC prototype exploring card/tag URL writing and a patient-profile interface concept. It is not a deployed medical record system and must not be used for clinical data.",
+        "ar": "نموذج NFC مبكر يستكشف كتابة روابط على البطاقات/الوسوم ومفهوم واجهة ملف المريض. ليس نظام سجلات طبية منشورًا ولا يستخدم لتخزين بيانات سريرية."
+      },
+      "tags": [
+        "PN532",
+        "NFC",
+        "Arduino/ESP32 Concepts",
+        "NDEF",
+        "Web Interface",
+        "Prototype Integration"
+      ],
+      "url": "#",
+      "caseStudy": {
+        "problem": {
+          "en": "Tag-based access should open a relevant digital profile without exposing sensitive information directly on the tag.",
+          "ar": "يجب أن يفتح الوصول المعتمد على الوسم ملفًا رقميًا مناسبًا دون وضع بيانات حساسة مباشرة على الوسم."
+        },
+        "solution": {
+          "en": "Explored writing URL records to NFC tags and linking them to a web-based profile concept, keeping the physical tag as a pointer rather than a data store.",
+          "ar": "استكشاف كتابة سجلات URL على وسوم NFC وربطها بمفهوم ملف ويب مع إبقاء الوسم مؤشرًا للرابط بدل تخزين البيانات داخله."
+        },
+        "role": {
+          "en": "NFC tag programming and early interface/workflow prototyping.",
+          "ar": "برمجة وسوم NFC وبناء نموذج أولي للواجهة وتدفق العمل."
+        },
+        "architecture": {
+          "en": "PN532 reader/writer → NDEF URL record → browser → profile UI concept.",
+          "ar": "وحدة PN532 للقراءة والكتابة ← سجل URL بصيغة NDEF ← المتصفح ← مفهوم واجهة الملف."
+        },
+        "result": {
+          "en": "An early technology prototype demonstrating NFC-to-web interaction without claiming medical-system readiness.",
+          "ar": "نموذج تقني مبكر يوضح الربط بين NFC والويب دون ادعاء جاهزية نظام طبي."
+        }
+      },
+      "gallery": [
+        "/projects/gallery/pn532-nfc-patient-profile-cover.webp",
+        "/projects/gallery/pn532-nfc-patient-profile-architecture.webp",
+        "/projects/gallery/pn532-nfc-patient-profile-workflow.webp"
+      ]
+    },
+    {
+      "id": "esp32-s3-ai-voice-terminal",
+      "categoryId": "embedded",
+      "status": "published",
+      "stage": "prototype",
+      "title": {
+        "en": "ESP32-S3 Online AI Voice Terminal",
+        "ar": "وحدة صوتية متصلة بالذكاء الاصطناعي باستخدام ESP32-S3"
+      },
+      "summary": {
+        "en": "An embedded voice-terminal prototype track based on ESP32-S3, exploring microphone/audio input, Wi-Fi requests to online AI services, spoken responses and a compact visual status interface. The entry describes an engineering prototype direction, not a finished commercial device.",
+        "ar": "مسار نموذج أولي لوحدة صوتية مدمجة بالاعتماد على ESP32-S3، يستكشف التقاط الصوت والميكروفون، وطلبات Wi-Fi إلى خدمات AI عبر الإنترنت، والردود الصوتية وواجهة مرئية صغيرة للحالة. يصف العمل اتجاهًا هندسيًا للنموذج وليس جهازًا تجاريًا مكتملًا."
+      },
+      "tags": [
+        "ESP32-S3-N16R8",
+        "Embedded C/C++",
+        "Wi-Fi",
+        "Microphone / Audio I/O",
+        "Online AI APIs",
+        "OLED / TFT Status UI"
+      ],
+      "url": "",
+      "caseStudy": {
+        "problem": {
+          "en": "A compact microcontroller has limited compute and memory, so voice interaction needs a clear split between local device control and network-assisted AI processing.",
+          "ar": "يمتلك المتحكم الصغير موارد معالجة وذاكرة محدودة، لذلك يحتاج التفاعل الصوتي إلى فصل واضح بين التحكم المحلي بالجهاز ومعالجة AI عبر الشبكة."
+        },
+        "solution": {
+          "en": "Outlined a voice pipeline for audio capture, request/response handling, local command states, audio output and a small display for connection and interaction feedback.",
+          "ar": "تخطيط خط عمل صوتي يشمل التقاط الصوت ومعالجة الطلبات والردود وحالات الأوامر المحلية والإخراج الصوتي وشاشة صغيرة لعرض الاتصال وحالة التفاعل."
+        },
+        "role": {
+          "en": "Embedded architecture, firmware workflow planning and hardware/software integration.",
+          "ar": "تخطيط معمارية النظام المدمج وتدفق الـFirmware وتكامل الهاردوير والسوفتوير."
+        },
+        "architecture": {
+          "en": "ESP32-S3 → microphone/audio interface → Wi-Fi/API layer → response/audio output; local display reports connectivity and interaction state.",
+          "ar": "ESP32-S3 ← واجهة الميكروفون والصوت ← طبقة Wi-Fi وAPI ← تجهيز الرد والإخراج الصوتي؛ وتعرض الشاشة حالة الاتصال والتفاعل."
+        },
+        "result": {
+          "en": "A scoped embedded-AI voice terminal prototype direction with clear device/network boundaries and test requirements.",
+          "ar": "مسار نموذج أولي محدد لوحدة صوتية مدمجة بالذكاء الاصطناعي مع فصل واضح بين وظائف الجهاز والشبكة ومتطلبات الاختبار."
+        }
+      },
+      "gallery": [
+        "/projects/gallery/esp32-s3-ai-voice-terminal-cover.webp",
+        "/projects/gallery/esp32-s3-ai-voice-terminal-architecture.webp",
+        "/projects/gallery/esp32-s3-ai-voice-terminal-workflow.webp"
+      ]
+    },
+    {
+      "id": "assistive-vision-audio",
+      "categoryId": "ai",
+      "status": "published",
+      "stage": "prototype",
+      "title": {
+        "en": "Assistive Vision & One-Ear Audio Guidance Prototype",
+        "ar": "نموذج مساعد للرؤية والتوجيه الصوتي بسماعة أذن واحدة"
+      },
+      "summary": {
+        "en": "A human-centred assistive-technology prototype concept combining a camera, microphone, one-ear audio output and laptop-assisted AI processing to interpret selected visual context and provide concise spoken feedback. It is not a clinically or mobility-validated product.",
+        "ar": "مفهوم نموذج أولي لتقنية مساعدة يتمحور حول المستخدم، يجمع كاميرا وميكروفونًا ومخرجًا صوتيًا لأذن واحدة ومعالجة AI بمساعدة اللابتوب لفهم بعض عناصر المشهد وتقديم إرشادات منطوقة مختصرة. لم يتم التحقق منه طبيًا أو كوسيلة حركة مستقلة."
+      },
+      "tags": [
+        "Computer Vision",
+        "Camera / Microphone",
+        "Laptop AI Processing",
+        "Speech Output",
+        "One-Ear Headset",
+        "Human-Centred Design",
+        "Embedded Integration"
+      ],
+      "url": "",
+      "caseStudy": {
+        "problem": {
+          "en": "The device must communicate only concise and useful scene information while preserving awareness of surrounding sounds and avoiding unsafe reliance on unverified perception.",
+          "ar": "يجب أن يقدم الجهاز معلومات مختصرة ومفيدة عن المشهد مع الحفاظ على الانتباه للأصوات المحيطة وتجنب الاعتماد غير الآمن على إدراك لم يتم التحقق منه."
+        },
+        "solution": {
+          "en": "Designed a split architecture where camera/microphone inputs feed laptop-based AI processing, then selected results are converted into brief one-ear spoken prompts. The concept requires controlled tests and must remain supplementary to established mobility aids.",
+          "ar": "تصميم بنية موزعة تدخل إليها بيانات الكاميرا والميكروفون لمعالجتها بالذكاء الاصطناعي على اللابتوب، ثم تحويل النتائج المناسبة إلى إرشادات صوتية قصيرة في أذن واحدة. يحتاج المفهوم إلى اختبارات مضبوطة ويظل مساعدًا إضافيًا لا بديلًا عن وسائل الحركة المعتمدة."
+        },
+        "role": {
+          "en": "System concept, component selection, interaction design and laptop-to-audio workflow planning.",
+          "ar": "تصميم فكرة النظام واختيار المكونات وتصميم التفاعل وتخطيط تدفق المعالجة من اللابتوب إلى الصوت."
+        },
+        "architecture": {
+          "en": "Camera + microphone → laptop vision/AI pipeline → concise semantic response → speech synthesis/audio output → one-ear headset.",
+          "ar": "كاميرا وميكروفون ← مسار رؤية حاسوبية وAI على اللابتوب ← رد دلالي مختصر ← توليد الكلام والإخراج الصوتي ← سماعة أذن واحدة."
+        },
+        "result": {
+          "en": "A defined assistive-technology prototype concept with explicit safety boundaries and a need for user-centred validation.",
+          "ar": "مفهوم نموذج أولي لتقنية مساعدة بحدود أمان واضحة واحتياج لاختبارات تحقق متمحورة حول المستخدم."
+        }
+      },
+      "gallery": [
+        "/projects/gallery/assistive-vision-audio-cover.webp",
+        "/projects/gallery/assistive-vision-audio-architecture.webp",
+        "/projects/gallery/assistive-vision-audio-workflow.webp"
+      ]
     }
   ],
   "roadmap": [
@@ -2327,5 +3251,13 @@
         "ar": "نموذج كاميرا وصوت ومسار إدراك وطبقة تغذية راجعة صوتية وواجهة أوامر وملف استهلاك الطاقة وخطة اختبار الاستخدام ووثيقة حدود السلامة."
       }
     }
-  ]
+  ],
+  "cvFiles": {
+    "fullPdf": "/cv/Ahmed-Adel-Fekry-Abdelkader-CV.pdf",
+    "fullDocx": "/cv/Ahmed-Adel-Fekry-Abdelkader-CV.docx",
+    "webPdf": "/cv/Ahmed-Adel-Web-Developer-CV.pdf",
+    "webDocx": "/cv/Ahmed-Adel-Web-Developer-CV.docx",
+    "embeddedPdf": "/cv/Ahmed-Adel-Embedded-Systems-CV.pdf",
+    "embeddedDocx": "/cv/Ahmed-Adel-Embedded-Systems-CV.docx"
+  }
 }

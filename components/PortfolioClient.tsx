@@ -107,7 +107,7 @@ export default function App({ initialLang = 'en', initialProject }: { initialLan
     identity: { ...sourceContent.identity, cv: '/cv/Ahmed-Adel-Fekry-Abdelkader-CV.pdf' },
   }), [sourceContent])
   const brandName = useMemo(() => tr(c.identity.nickname, lang) || tr(c.identity.name, lang), [c, lang])
-  const siteOrigin = process.env.NEXT_PUBLIC_SITE_URL || c.seo.siteUrl || 'https://ahmed-4k4.web.app'
+  const siteOrigin = process.env.NEXT_PUBLIC_SITE_URL || c.seo.siteUrl || 'https://ahmed4k4.vercel.app'
   const go = (path: string) => {
     setWipe(true)
     setTimeout(() => { history.pushState(null, '', path); setRoute(parse()); scrollTo(0, 0) }, 260)
@@ -147,7 +147,7 @@ export default function App({ initialLang = 'en', initialProject }: { initialLan
 
   const published = useMemo(() => c.projects.filter((p) => p.status === 'published'), [c.projects])
   const project = route.project ? published.find((p) => p.id === route.project) : undefined
-  const shown = cat === 'all' ? published : published.filter((p) => p.categoryId === cat)
+  const shown = cat === 'all' ? published : published.filter((p) => p.categoryId === cat || (cat === 'web' && p.tags.some((tag) => ['Web Integration','Web Product','Conversational UI'].includes(tag))) || (cat === 'embedded' && p.tags.includes('Embedded Integration')) || (cat === 'ai' && p.tags.some((tag) => ['AI Integration','Machine Learning','Computer Vision'].includes(tag))))
 
   useEffect(() => {
     const h = document.documentElement
@@ -166,6 +166,7 @@ export default function App({ initialLang = 'en', initialProject }: { initialLan
       <h1 className="ph">{tr(p.title, lang)}</h1>
       <p className="lead">{tr(p.summary, lang)}</p>
       <p className="project-stage" data-stage={p.stage}>{stageName(p.stage)}</p>
+      {p.gallery?.length > 0 && <div className="cs-gallery">{p.gallery.slice(0, 3).map((src, i) => <figure key={src}><img src={src} alt={`${tr(p.title, lang)} ${i === 0 ? 'project visual' : i === 1 ? 'architecture diagram' : 'workflow diagram'}`} loading="lazy" /><figcaption>{lang === 'ar' ? ['تصور المشروع', 'المعمارية التقنية', 'تدفق العمل'][i] : ['Project visual', 'Architecture overview', 'Workflow map'][i]}</figcaption></figure>)}</div>}
       <p className="tag">{t.stack}: {p.tags.join(' · ')}</p>
       {field(t.role, p.caseStudy.role)}{field(t.problem, p.caseStudy.problem)}{field(t.solution, p.caseStudy.solution)}
       {field(t.architecture, p.caseStudy.architecture)}{field(t.result, p.caseStudy.result)}

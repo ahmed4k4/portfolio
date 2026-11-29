@@ -3,7 +3,7 @@ import { content } from '../src/core/src'
 import { fetchPublished } from '../lib/remote'
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const active = await fetchPublished() ?? content
-  const base = (process.env.NEXT_PUBLIC_SITE_URL || active.seo.siteUrl || 'https://ahmed-4k4.web.app').replace(/\/$/, '')
+  const base = (process.env.NEXT_PUBLIC_SITE_URL || active.seo.siteUrl || 'https://ahmed4k4.vercel.app').replace(/\/$/, '')
   const pages: MetadataRoute.Sitemap = []
   for (const lang of ['en', 'ar']) {
     pages.push({ url: `${base}/${lang}`, lastModified: new Date(), changeFrequency: 'weekly', priority: 1 })
@@ -14,8 +14,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const projects = active.projects.filter(project => project.status === 'published')
   for (const lang of ['en', 'ar']) {
     for (const project of projects) pages.push({
-      url: `${base}/${lang}/work/${project.id}`, lastModified: new Date(),
-      changeFrequency: 'monthly', priority: .7,
+      url: `${base}/${lang}/work/${project.id}`,
+      lastModified: new Date(),
+      changeFrequency: 'monthly',
+      priority: .7,
+      images: project.gallery.map((image) => new URL(image, base).toString()),
     })
   }
   return pages

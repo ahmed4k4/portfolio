@@ -1,13 +1,13 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
-import { LogOut, ArrowDown, ArrowUp, Briefcase, Copy, Eye, FolderKanban, GraduationCap, Images, LayoutDashboard, Layers, Link2, Menu, Monitor, Palette, Plus, Save, Search, Smartphone, Sparkles, Tags, Trash2, Trophy, Undo2, Upload, User } from 'lucide-react'
+import { LogOut, ArrowDown, ArrowUp, Briefcase, Copy, Eye, FolderKanban, GraduationCap, Images, FileText, LayoutDashboard, Layers, Link2, Menu, Monitor, Palette, Plus, Save, Search, Smartphone, Sparkles, Tags, Trash2, Trophy, Undo2, Upload, User } from 'lucide-react'
 import { ContentSchema, content, type Content } from '../../src/core/src'
 import { cloud, listFiles, loadContent, removeFile, saveContent, sb, uploadFile, type MediaFile } from './backend'
 
 type J = unknown
 type Obj = Record<string, J>
-const SITE = (process.env.NEXT_PUBLIC_SITE_URL || location.origin).replace(/\/$/, '')
+const SITE = (process.env.NEXT_PUBLIC_SITE_URL || 'https://ahmed4k4.vercel.app').replace(/\/$/, '')
 const uid = () => Math.random().toString(36).slice(2, 8)
-const HUMAN: Record<string, string> = { stage: 'Project stage', categoryId: 'Category', caseStudy: 'Case study', cv: 'CV / Resume file', nickname: 'Navbar display name', photo: 'Profile photo', url: 'URL', seo: 'SEO', mode: 'Default theme mode', blueprint: 'Blueprint details (ruler, title block, traces)', motion: 'Animation level', font: 'Display font', group: 'Link group' }
+const HUMAN: Record<string, string> = { fullPdf: 'Comprehensive CV · PDF', fullDocx: 'Comprehensive CV · Word', webPdf: 'Web CV · PDF', webDocx: 'Web CV · Word', embeddedPdf: 'Embedded CV · PDF', embeddedDocx: 'Embedded CV · Word', gallery: 'Project gallery · WebP images', stage: 'Project stage', categoryId: 'Category', caseStudy: 'Case study', cv: 'CV / Resume file', nickname: 'Navbar display name', photo: 'Profile photo', url: 'URL', seo: 'SEO', mode: 'Default theme mode', blueprint: 'Blueprint details (ruler, title block, traces)', motion: 'Animation level', font: 'Display font', group: 'Link group' }
 const label = (k: string) => HUMAN[k] ?? k.replace(/([A-Z])/g, ' $1').replace(/^./, (c) => c.toUpperCase())
 const OPTS: Record<string, string[]> = { status: ['draft', 'published'], stage: ['built', 'prototype', 'in-development'], group: ['personal', 'archai'], font: ['sans', 'serif', 'mono'], motion: ['full', 'reduced'], mode: ['system', 'dark', 'light'] }
 const isBi = (v: J): v is { en: string; ar: string } => !!v && typeof v === 'object' && !Array.isArray(v) && Object.keys(v).sort().join() === 'ar,en'
@@ -30,39 +30,63 @@ async function toWebp(file: File): Promise<Blob> {
 }
 async function upload(file: File): Promise<string> {
   let blob: Blob = file, name = file.name
+  const token = typeof crypto !== 'undefined' && 'randomUUID' in crypto ? crypto.randomUUID().slice(0, 8) : Math.random().toString(36).slice(2, 10)
   if (/^image\/(png|jpe?g|webp)$/.test(file.type)) { blob = await toWebp(file); name = name.replace(/\.[^.]+$/, '') + '.webp' }
-  return uploadFile(blob, name)
+  const safeName = name.replace(/[^\w.-]+/g, '-').replace(/-+/g, '-')
+  return uploadFile(blob, `${Date.now()}-${token}-${safeName}`)
 }
 const listMedia = (): Promise<MediaFile[]> => listFiles()
 const abs = (u: string) => (u.startsWith('/') ? SITE + u : u)
 
 function Media({ k, v, on }: { k: string; v: string; on: (v: string) => void }) {
   const [files, setFiles] = useState<MediaFile[]>([]); const [msg, setMsg] = useState(''); const input = useRef<HTMLInputElement>(null)
-  const isCv = k === 'cv'
+  const isCv = k === 'cv' || /^(full|web|embedded)(Pdf|Docx)$/.test(k)
+  const isDocx = /Docx$/.test(k)
   useEffect(() => { void listMedia().then(setFiles) }, [])
   const pick = async (f?: File) => {
     if (!f) return
     setMsg('Uploading…')
     try { const u = await upload(f); on(u); setMsg('Uploaded'); setFiles(await listMedia()) } catch (e) { setMsg(e instanceof Error ? e.message : 'Upload failed (dev server only)') }
   }
-  const matching = files.filter((f) => (isCv ? /\.pdf$/i.test(f.name) : !/\.pdf$/i.test(f.name)))
+  const matching = files.filter((f) => (isCv ? (isDocx ? /\.docx$/i.test(f.name) : /\.pdf$/i.test(f.name)) : /\.webp$/i.test(f.name)))
   return (
     <div className="field wide"><span className="lbl">{label(k)}</span>
       <div className="media">
         {!isCv && (v ? <img src={abs(v)} alt="" /> : <div className="ph">No image</div>)}
         {isCv && <a href={v ? abs(v) : undefined} target="_blank" rel="noreferrer" className="pdf">{v ? 'Open current file ↗' : 'No file'}</a>}
         <div className="grow">
-          <input value={v} placeholder={isCv ? '/uploads/resume.pdf' : '/uploads/photo.webp'} onChange={(e) => on(e.target.value)} />
+          <input value={v} placeholder={isCv ? (isDocx ? '/cv/resume.docx' : '/cv/resume.pdf') : '/uploads/image.webp'} onChange={(e) => on(e.target.value)} />
           <div className="row2">
-            <button type="button" onClick={() => input.current?.click()}><Upload size={15} /> Upload {isCv ? 'PDF' : 'image'}</button>
+            <button type="button" onClick={() => input.current?.click()}><Upload size={15} /> Upload {isCv ? (isDocx ? 'Word file' : 'PDF') : 'WebP image'}</button>
             <select value="" onChange={(e) => e.target.value && on(e.target.value)} aria-label="Choose from library"><option value="">Choose from library…</option>{matching.map((f) => <option key={f.name} value={f.url}>{f.name}</option>)}</select>
             <span className="hint">{msg}</span>
           </div>
-          <input ref={input} type="file" hidden accept={isCv ? 'application/pdf' : 'image/png,image/jpeg,image/webp'} onChange={(e) => void pick(e.target.files?.[0])} />
+          <input ref={input} type="file" hidden accept={isCv ? (isDocx ? '.docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document' : 'application/pdf') : 'image/png,image/jpeg,image/webp'} onChange={(e) => void pick(e.target.files?.[0])} />
         </div>
       </div>
     </div>
   )
+}
+
+
+function GalleryManager({ value, onChange }: { value: string[]; onChange: (next: string[]) => void }) {
+  const [msg, setMsg] = useState('')
+  const input = useRef<HTMLInputElement>(null)
+  const pick = async (files: FileList | null) => {
+    if (!files?.length) return
+    const next = [...value]
+    for (const file of Array.from(files)) {
+      try { setMsg(`Compressing ${file.name} to WebP…`); const url = await upload(file); next.push(url); onChange([...next]); setMsg(`${next.length} image(s) attached`) }
+      catch (error) { setMsg(error instanceof Error ? error.message : 'Upload failed') }
+    }
+    if (input.current) input.current.value = ''
+  }
+  return <div className="field wide"><span className="lbl">Project gallery <small>Upload multiple images; PNG/JPEG are converted to WebP before storage.</small></span>
+    <div className="gallery-manager">
+      {value.map((url, index) => <div className="gallery-item" key={`${url}-${index}`}><img src={abs(url)} alt={`Project image ${index + 1}`} loading="lazy"/><span>{index + 1}</span><button type="button" className="danger" aria-label="Remove image" onClick={() => onChange(value.filter((_, i) => i !== index))}><Trash2 size={14}/></button></div>)}
+      <button type="button" className="gallery-add" onClick={() => input.current?.click()}><Upload size={16}/> Add images</button>
+      <input ref={input} type="file" hidden multiple accept="image/png,image/jpeg,image/webp" onChange={(event) => void pick(event.target.files)}/>
+    </div><span className="hint">{msg || `${value.length} image(s) attached`}</span></div>
 }
 
 function Tags_({ k, v, on }: { k: string; v: string[]; on: (v: string[]) => void }) {
@@ -73,7 +97,7 @@ function Tags_({ k, v, on }: { k: string; v: string[]; on: (v: string[]) => void
 function Node({ k, v, on, cats, proto }: { k: string; v: J; on: (v: J) => void; cats: string[]; proto?: J }): ReactNode {
   if (k === 'id') return null
   if (typeof v === 'string') {
-    if (k === 'photo' || k === 'cv') return <Media k={k} v={v} on={on} />
+    if (k === 'photo' || k === 'cv' || /^(full|web|embedded)(Pdf|Docx)$/.test(k)) return <Media k={k} v={v} on={on} />
     if (OPTS[k] || k === 'categoryId') return <label className="field"><span className="lbl">{label(k)}</span><select value={v} onChange={(e) => on(e.target.value)}>{(k === 'categoryId' ? cats : OPTS[k]).map((o) => <option key={o}>{o}</option>)}</select></label>
     if (k === 'brand' || k === 'accent') return <label className="field"><span className="lbl">{label(k)}</span><span className="color"><input type="color" value={v} onChange={(e) => on(e.target.value)} /><input value={v} onChange={(e) => on(e.target.value)} spellCheck={false} /></span></label>
     if (v.length > 70 || /bio|summary|problem|solution|architecture|result|description/.test(k)) return <label className="field wide"><span className="lbl">{label(k)}</span><textarea rows={3} value={v} onChange={(e) => on(e.target.value)} /></label>
@@ -85,6 +109,7 @@ function Node({ k, v, on, cats, proto }: { k: string; v: J; on: (v: J) => void; 
     return <div className="field wide"><span className="lbl">{label(k)}</span><div className="bi"><div><em>EN</em><T value={v.en} onChange={(e: { target: { value: string } }) => on({ ...v, en: e.target.value })} /></div><div><em>AR</em><T dir="rtl" value={v.ar} onChange={(e: { target: { value: string } }) => on({ ...v, ar: e.target.value })} /></div></div></div>
   }
   if (Array.isArray(v)) {
+    if (k === 'gallery') return <GalleryManager value={v.filter((x): x is string => typeof x === 'string')} onChange={on} />
     if (v.every((x) => typeof x === 'string') && (k === 'tags' || v.length > 0)) return <Tags_ k={k} v={v as string[]} on={on} />
     const p = v[0] ?? proto ?? ''
     const move = (i: number, d: number) => { const n = [...v]; const j = i + d; if (j < 0 || j >= n.length) return; [n[i], n[j]] = [n[j], n[i]]; on(n) }
@@ -120,11 +145,11 @@ function MediaLib() {
   useEffect(() => { void refresh() }, [])
   return (
     <div className="card">
-      <div className="row2"><button type="button" className="primary" onClick={() => input.current?.click()}><Upload size={15} /> Upload files</button><span className="hint">{msg || 'Images are compressed to WebP (max 1400px). PDFs up to 15MB.'}</span></div>
-      <input ref={input} type="file" multiple hidden accept="image/png,image/jpeg,image/webp,application/pdf" onChange={async (e) => { for (const f of Array.from(e.target.files ?? [])) { try { setMsg(`Uploading ${f.name}…`); await upload(f); setMsg('Done') } catch (er) { setMsg(er instanceof Error ? er.message : 'Failed (dev server only)') } } await refresh() }} />
+      <div className="row2"><button type="button" className="primary" onClick={() => input.current?.click()}><Upload size={15} /> Upload files</button><span className="hint">{msg || 'Images are compressed to WebP (max 1400px). PDF/DOCX files up to 20MB.'}</span></div>
+      <input ref={input} type="file" multiple hidden accept="image/png,image/jpeg,image/webp,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document" onChange={async (e) => { for (const f of Array.from(e.target.files ?? [])) { try { setMsg(`Uploading ${f.name}…`); await upload(f); setMsg('Done') } catch (er) { setMsg(er instanceof Error ? er.message : 'Failed (dev server only)') } } await refresh() }} />
       {files.length === 0 && <p className="empty">No files yet.</p>}
       <div className="files">{files.map((f) => (
-        <div key={f.name} className="file">{/\.pdf$/i.test(f.name) ? <div className="ph">PDF</div> : <img src={abs(f.url)} alt="" loading="lazy" />}
+        <div key={f.name} className="file">{/\.(pdf|docx)$/i.test(f.name) ? <div className="ph">{f.name.toLowerCase().endsWith('.docx') ? 'DOCX' : 'PDF'}</div> : <img src={abs(f.url)} alt="" loading="lazy" />}
           <b title={f.name}>{f.name}</b><small>{f.url} · {(f.size / 1024).toFixed(0)} KB</small>
           <button type="button" className="danger" onClick={async () => { if (confirm(`Delete ${f.name}?`)) { await removeFile(f.name); await refresh() } }}><Trash2 size={14} /> Delete</button></div>
       ))}</div>
@@ -158,6 +183,7 @@ const SECTIONS: { id: string; label: string; icon: ReactNode; key?: keyof Conten
   { id: 'services', label: 'Services', icon: <Layers size={17} />, key: 'services', group: 'Content' },
   { id: 'achievements', label: 'Achievements', icon: <Trophy size={17} />, key: 'achievements', group: 'Content' },
   { id: 'categories', label: 'Categories', icon: <Tags size={17} />, key: 'categories', group: 'Content', hint: 'Project categories (used by the Work filters).' },
+  { id: 'cvFiles', label: 'CV Library & Downloads', icon: <FileText size={17} />, key: 'cvFiles', group: 'Assets', hint: 'Update PDF and Word files for all three CV versions. Files are stored in Supabase Storage when cloud mode is enabled.' },
   { id: 'projects', label: 'Projects & Case Studies', icon: <FolderKanban size={17} />, key: 'projects', group: 'Content', hint: 'Draft projects are hidden from the site. Stage distinguishes built work, prototypes and active development.' },
   { id: 'roadmap', label: 'Planned Engineering Projects', icon: <Sparkles size={17} />, key: 'roadmap', group: 'Content', hint: 'Advanced project proposals, kept separate from completed work.' },
   { id: 'media', label: 'Media Library', icon: <Images size={17} />, group: 'Assets' },
@@ -224,14 +250,24 @@ function Studio({ initial, onSignOut }: { initial: Content; onSignOut?: () => vo
 export default function App() {
   const [state, setState] = useState<'loading' | 'login' | 'noadmin' | 'ready' | 'config'>(cloud ? 'loading' : 'config')
   const [init, setInit] = useState<Content | null>(cloud ? null : content)
-  const [err, setErr] = useState(''); const [email, setEmail] = useState(''); const [pw, setPw] = useState(''); const [busy, setBusy] = useState(false)
+  const [err, setErr] = useState(''); const [adminUserId, setAdminUserId] = useState(''); const [email, setEmail] = useState(''); const [pw, setPw] = useState(''); const [busy, setBusy] = useState(false)
   const check = async () => {
     if (!sb) return
-    const { data } = await sb.auth.getSession()
-    if (!data.session) { setState('login'); return }
-    const a = await sb.from('site_admins').select('user_id').eq('user_id', data.session.user.id).maybeSingle()
-    if (!a.data) { setState('noadmin'); return }
-    setInit(await loadContent()); setState('ready')
+    setErr('')
+    try {
+      const { data, error: sessionError } = await sb.auth.getSession()
+      if (sessionError) throw sessionError
+      if (!data.session) { setAdminUserId(''); setState('login'); return }
+      const userId = data.session.user.id
+      setAdminUserId(userId)
+      const a = await sb.from('site_admins').select('user_id').eq('user_id', userId).maybeSingle()
+      if (a.error) { setErr(`Could not check site_admins: ${a.error.message}. Ensure migrations 0001, 0003 and 0007 have been applied.`); setState('noadmin'); return }
+      if (!a.data) { setState('noadmin'); return }
+      setInit(await loadContent()); setState('ready')
+    } catch (error) {
+      setErr(error instanceof Error ? error.message : 'Unable to verify the administrator session.')
+      setState('login')
+    }
   }
   useEffect(() => { if (cloud) void check() }, []) // eslint-disable-line react-hooks/exhaustive-deps
   if (state === 'ready' && init) return <Studio initial={init} onSignOut={sb ? () => { void sb?.auth.signOut().then(() => { setInit(null); setState('login') }) } : undefined} />
@@ -239,11 +275,16 @@ export default function App() {
   if (state === 'config') return (
     <div className="login"><div className="card"><h1>Studio setup required</h1><p>Configure the Supabase project URL and publishable key to enable secure sign-in and cloud content editing. The public portfolio remains available using its bundled content.</p></div></div>
   )
-  if (state === 'noadmin') return (
-    <div className="login"><div className="card"><h1>Admin access required</h1><p>This account is signed in but is not listed in <code>site_admins</code>. Add its Auth user UUID to that table from the Supabase SQL Editor.</p>
+  if (state === 'noadmin') {
+    const sql = adminUserId ? `insert into public.site_admins (user_id) values ('${adminUserId}'::uuid) on conflict (user_id) do nothing;` : ''
+    return <div className="login"><div className="card admin-help"><h1>Admin access required</h1><p>This account is authenticated, but its Auth UUID is not present in <code>public.site_admins</code>. Copy the exact SQL below and run it in Supabase → SQL Editor for the same project configured in this deployment. Then press Check access again.</p>
+      <label className="field"><span className="lbl">Signed-in Auth UUID</span><input readOnly value={adminUserId} /></label>
+      <pre className="admin-sql">{sql || '-- Sign in again to load your Auth user UUID.'}</pre>
+      <div className="row2"><button type="button" className="primary" disabled={!sql} onClick={() => { void navigator.clipboard.writeText(sql).then(() => setErr('SQL copied. Run it in the SQL Editor of this exact Supabase project.')).catch(() => setErr('Clipboard permission was denied. Select and copy the SQL above manually.')) }}> <Copy size={15}/> Copy SQL</button><button type="button" onClick={() => void check()}>Check access again</button><button type="button" onClick={() => void sb!.auth.signOut().then(() => { setAdminUserId(''); setState('login') })}>Sign out</button></div>
       {err && <div className="errs">{err}</div>}
-      <button type="button" onClick={() => void sb!.auth.signOut().then(() => setState('login'))}>Sign out</button></div></div>
-  )
+      <p className="hint">Do not add the UUID to a different Supabase project. The portfolio editor intentionally does not grant admin access from the browser.</p>
+    </div></div>
+  }
   return (
     <div className="login">
       <form onSubmit={async (e) => { e.preventDefault(); setBusy(true); setErr(''); const r = await sb!.auth.signInWithPassword({ email, password: pw }); setBusy(false); if (r.error) setErr(r.error.message); else void check() }}>
