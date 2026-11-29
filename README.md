@@ -12,7 +12,7 @@ The bilingual personal portfolio and protected admin studio run from one Next.js
 - `/[lang]/work/<project-id>` → individual case studies
 - `/admin` → Supabase Auth protected content studio; noindex
 - `/sitemap.xml` and `/robots.txt` → generated SEO resources
-- `/api/github-stats` → live public account/repository metrics and recent public comment events
+- `/api/github-stats` → GitHub metrics snapshot generated from public REST comment endpoints by GitHub Actions
 - `/api/cv/<allowed-filename>` → forced CV file download with safe allowlist
 
 ## Stack
@@ -42,8 +42,9 @@ For a new database, run these migrations in numeric order:
 5. `0005_publish_curated_engineering_portfolio.sql`
 6. `0006_refresh_portfolio_catalogue.sql`
 7. `0007_portfolio_catalogue_and_media.sql`
+8. `0008_secure_lms_drm_catalogue.sql`
 
-For an already deployed database on migrations `0001`–`0006`, run `0007_portfolio_catalogue_and_media.sql` in the matching Supabase SQL Editor. It refreshes project and skill JSONB records, canonical SEO links, CV references and media MIME/size settings, while preserving unrecognized project and skill IDs created in the CMS.
+For an already deployed database on migrations `0001`–`0006`, run `0007_portfolio_catalogue_and_media.sql`, then `0008_secure_lms_drm_catalogue.sql` in the matching Supabase SQL Editor. The latter corrects the LMS case study so it describes DRM-protected playback separately from Cloudflare R2 object storage.
 
 Administrator provisioning is explicit by design. Sign in at `/admin`; the access screen displays the signed-in Auth UUID and a copyable SQL statement. Run that statement in the SQL Editor of the **same Supabase project** used by the deployment, then choose **Check access again**. Do not add a browser-side auto-claim function or expose service-role credentials.
 
@@ -59,7 +60,7 @@ Configure:
 NEXT_PUBLIC_SUPABASE_URL=https://YOUR_PROJECT.supabase.co
 NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=YOUR_PUBLISHABLE_KEY
 NEXT_PUBLIC_SITE_URL=https://ahmed4k4.vercel.app
-GITHUB_TOKEN= # optional, server-only
+
 ```
 
 Never expose a Supabase `service_role` key in browser code or a `NEXT_PUBLIC_` variable.
@@ -76,13 +77,13 @@ All three versions are included in `public/cv/` and in the package-level `CV/` f
 
 ## GitHub activity
 
-The site endpoint fetches repositories, stars, forks, followers and open issues/PRs. It also counts `IssueCommentEvent`, `PullRequestReviewCommentEvent` and `CommitCommentEvent` from up to 300 recent public events. The UI states that this is a recent event count, not lifetime comments. API responses are cached for one hour. Use a server-only `GITHUB_TOKEN` to improve rate limits.
+The site endpoint reads the JSON snapshot from `https://raw.githubusercontent.com/ahmed4k4/ahmed4k4/main/assets/github-stats.json`. GitHub Actions generates that snapshot by scanning the public comment endpoints across repositories owned by `ahmed4k4`, counting only records whose author login matches the account. It includes issue/PR conversation comments, pull-request review comments and commit comments; it does not rely on the limited 300-event activity feed. The metric excludes comments on repositories owned by other accounts.
 
-The sibling `github-profile/.github/workflows/update-stats.yml` updates SVG and JSON stats once per day (`04:23 UTC`) after the profile files are pushed to the user's public profile repository and Actions write access is enabled.
+The workflow in `github-profile/.github/workflows/update-stats.yml` runs twice daily (`04:23` and `16:23 UTC`). Publish the contents of `github-profile/` at the root of the special `ahmed4k4/ahmed4k4` profile repository, enable Actions write access and run **Refresh profile statistics** once manually to create the first snapshot. The website revalidates its cached API response hourly.
 
 ## SEO, accessibility and motion
 
-The canonical host is set in metadata, hreflang alternates, project URLs, robots and sitemap. Sitemap entries include each published project and its WebP gallery images. The global Person JSON-LD connects the site with the GitHub/LinkedIn profiles. Admin/API routes are disallowed for crawlers. The native pointer remains enabled on every route; the custom reticle is decorative only. Motion respects `prefers-reduced-motion`, and images use lazy loading outside the main profile portrait.
+The canonical host is set in metadata, hreflang alternates, project URLs, robots and sitemap. Sitemap entries include each published project and its WebP gallery images. The global Person JSON-LD connects the site with the GitHub/LinkedIn profiles. Admin/API routes are disallowed for crawlers. The native pointer remains enabled on every route; the custom reticle is desktop-only. Motion respects `prefers-reduced-motion`; expensive cursor tracking, strong blur and hover transforms are disabled on touch/mobile. Specialty pages share the main site colour tokens, and responsive rules constrain content width to avoid horizontal overflow.
 
 ## Release validation
 

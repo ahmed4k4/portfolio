@@ -21,13 +21,13 @@ type GitHubStatsData = {
 const labels = {
   en: {
     eyebrow: 'LIVE PUBLIC GITHUB DATA', title: 'Open-source activity', description: 'Repository totals and engagement are fetched from the public GitHub API and refreshed automatically.',
-    repositories: 'Public repositories', followers: 'Followers', stars: 'Stars', forks: 'Forks', issues: 'Open issues / PRs', comments: 'Recent comment events', commentBreakdown: 'Issue / PR review / commit',
-    loading: 'Loading live GitHub metrics…', unavailable: 'Live GitHub metrics are temporarily unavailable.', updated: 'Last API refresh', profile: 'Open GitHub profile', commentNote: 'Comment events are counted from the latest public activity events returned by GitHub (up to 300); this is not a lifetime comment total.', retry: 'Refresh',
+    repositories: 'Public repositories', followers: 'Followers', stars: 'Stars', forks: 'Forks', issues: 'Open issues / PRs', comments: 'Comments authored', commentBreakdown: 'Issues / PR reviews / commits',
+    loading: 'Loading live GitHub metrics…', unavailable: 'Live GitHub metrics are temporarily unavailable.', updated: 'Last API refresh', profile: 'Open GitHub profile', commentNote: 'Counts comments authored by this account across its public repositories; repositories owned by other accounts are outside this metric.', retry: 'Refresh',
   },
   ar: {
     eyebrow: 'بيانات GitHub العامة المباشرة', title: 'نشاط المستودعات المفتوحة', description: 'يتم جلب إحصائيات المستودعات والتفاعل مباشرة من GitHub API وتحديثها تلقائيًا.',
-    repositories: 'المستودعات العامة', followers: 'المتابعون', stars: 'النجوم', forks: 'التفرعات', issues: 'المشكلات وطلبات الدمج المفتوحة', comments: 'أحداث التعليقات الحديثة', commentBreakdown: 'تعليقات Issues / مراجعات PR / تعليقات Commits',
-    loading: 'جارٍ تحميل إحصائيات GitHub…', unavailable: 'إحصائيات GitHub المباشرة غير متاحة مؤقتًا.', updated: 'آخر تحديث من API', profile: 'فتح حساب GitHub', commentNote: 'يتم عد أحداث التعليق من أحدث نشاط عام يعيده GitHub (حتى 300 حدث)، وليست حصيلة كل التعليقات منذ إنشاء الحساب.', retry: 'تحديث',
+    repositories: 'المستودعات العامة', followers: 'المتابعون', stars: 'النجوم', forks: 'التفرعات', issues: 'المشكلات وطلبات الدمج المفتوحة', comments: 'التعليقات التي كتبتها', commentBreakdown: 'Issues / مراجعات PR / Commits',
+    loading: 'جارٍ تحميل إحصائيات GitHub…', unavailable: 'إحصائيات GitHub المباشرة غير متاحة مؤقتًا.', updated: 'آخر تحديث من API', profile: 'فتح حساب GitHub', commentNote: 'يتم حساب التعليقات التي كتبها هذا الحساب داخل مستودعاته العامة، ولا يشمل ذلك المستودعات المملوكة لحسابات أخرى.', retry: 'تحديث',
   },
 }
 

@@ -1268,8 +1268,8 @@
         "ar": "منصة تعليم إلكتروني متعددة المدرسين"
       },
       "summary": {
-        "en": "Multi-instructor learning marketplace foundation with Super Admin, instructor and student roles; course/lesson management, assessments, assignments, Q&A, announcements, learner notes, certificates and private media access.",
-        "ar": "أساس منصة تعليم متعددة المدرسين بصلاحيات مدير النظام والمدرس والطالب؛ وإدارة الكورسات والدروس والتقييمات والواجبات والأسئلة والإعلانات وملاحظات الطالب والشهادات والوصول الخاص للوسائط."
+        "en": "DRM-protected multi-instructor learning marketplace with Super Admin, instructor and student roles; course/lesson management, assessments, assignments, Q&A, announcements, learner notes, certificates and controlled private video playback.",
+        "ar": "منصة تعليم متعددة المدرسين بحماية DRM للفيديو وتشغيل خاص ومتحكم به، مع صلاحيات مدير النظام والمدرس والطالب وإدارة الكورسات والدروس والاختبارات والواجبات والأسئلة والإعلانات وملاحظات الطالب والشهادات."
       },
       "tags": [
         "Next.js 15",
@@ -1279,29 +1279,31 @@
         "PostgreSQL",
         "RLS",
         "Cloudflare R2",
-        "Signed URLs"
+        "Signed URLs",
+        "DRM-protected playback",
+        "Private video delivery"
       ],
       "url": "https://github.com/ahmed4k4/secure-lms-marketplace",
       "caseStudy": {
         "problem": {
-          "en": "A learning marketplace needs clear roles, protected course content and a scalable way to store large video assets without making private lessons public.",
-          "ar": "تحتاج منصة الدورات إلى صلاحيات واضحة وحماية المحتوى التعليمي وطريقة قابلة للتوسع لتخزين الفيديوهات دون إتاحتها للعامة."
+          "en": "A learning marketplace needs role-based course operations and DRM-protected video playback so paid lessons are not exposed as ordinary public media.",
+          "ar": "تحتاج منصة التعليم إلى إدارة صلاحيات دقيقة وتشغيل فيديو محمي بتقنية DRM حتى لا تكون الدروس المدفوعة ملفات عامة قابلة للوصول المباشر."
         },
         "solution": {
-          "en": "Structured Super Admin, instructor and student workflows for courses, lessons, curriculum, quizzes, assignments, learner notes, lesson Q&A, announcements and certificate flows; public assets are separated from private lesson media.",
-          "ar": "تنظيم مسارات مدير النظام والمدرس والطالب للكورسات والدروس والمناهج والاختبارات والواجبات وملاحظات الطالب وأسئلة الدروس والإعلانات والشهادات، مع فصل الأصول العامة عن فيديوهات الدروس الخاصة."
+          "en": "Implemented course, lesson and learner workflows with DRM-protected video playback, private media delivery, signed access flows and separated public assets. Cloudflare R2 is used as private object storage; it is not described as the DRM engine.",
+          "ar": "تنفيذ مسارات الكورسات والدروس والطلاب مع تشغيل فيديو محمي بتقنية DRM وتوصيل خاص للوسائط ومسارات وصول موقعة وفصل الملفات العامة. تُستخدم Cloudflare R2 كتخزين خاص للملفات وليست هي محرك DRM."
         },
         "role": {
           "en": "Full-stack product development and security-focused implementation.",
           "ar": "تطوير المنتج من الواجهة إلى الخلفية مع التركيز على الأمان."
         },
         "architecture": {
-          "en": "Next.js 15 App Router, React 19, TypeScript, Supabase Auth/PostgreSQL, RLS, private Cloudflare R2 buckets and short-lived signed upload/playback URLs. R2 is object storage, not DRM or a transcoding service.",
-          "ar": "Next.js 15 وReact 19 وTypeScript وSupabase Auth/PostgreSQL وسياسات RLS وحاويات Cloudflare R2 خاصة وروابط رفع وتشغيل موقعة قصيرة العمر. R2 تخزين ملفات وليس DRM أو خدمة تحويل فيديو."
+          "en": "Next.js 15 App Router, React 19, TypeScript, Supabase Auth/PostgreSQL, RLS, private Cloudflare R2 storage, signed upload/access URLs and DRM-protected playback flow. R2 provides storage; DRM protection is a separate playback/security layer.",
+          "ar": "Next.js 15 وReact 19 وTypeScript وSupabase Auth/PostgreSQL وسياسات RLS وتخزين Cloudflare R2 خاص وروابط رفع ووصول موقعة ومسار تشغيل فيديو محمي بـDRM. التخزين منفصل عن طبقة حماية وتشغيل الفيديو."
         },
         "result": {
-          "en": "An extensible LMS foundation with protected media workflows and a payment-ready data model; payment processing is reserved for a later phase and is not claimed as launched.",
-          "ar": "أساس قابل للتوسع لمنصة تعليمية مع حماية مسارات الوسائط وتجهيز بنية البيانات للدفع؛ معالجة المدفوعات مؤجلة لمرحلة لاحقة ولا يتم الادعاء بإطلاقها."
+          "en": "An extensible LMS with DRM-protected lesson playback, private media workflows and a payment-ready data model; payment processing remains a later phase.",
+          "ar": "منصة تعليم قابلة للتوسع بتشغيل دروس محمي بـDRM ومسارات وسائط خاصة وبنية بيانات جاهزة للتوسع في الدفع؛ معالجة المدفوعات ما زالت مرحلة لاحقة."
         }
       },
       "stage": "in-development",

@@ -33,6 +33,8 @@ const Trace = () => (
 const S = { en: ['Projects', 'Technologies', 'Roles'], ar: ['مشاريع', 'تقنيات', 'أدوار'] }
 function Chrome() {
   useEffect(() => {
+    if (matchMedia('(pointer: coarse)').matches) return
+    if (matchMedia('(pointer: coarse)').matches) return
     const r = document.documentElement
     const dot = document.getElementById('cur'), glow = document.getElementById('glow'), prog = document.getElementById('prog')
     let ticking = false, moving = false, px = 0, py = 0
