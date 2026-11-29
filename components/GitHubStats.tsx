@@ -11,9 +11,8 @@ type GitHubStatsData = {
   stars: number | null
   forks: number | null
   openIssuesAndPullRequests: number | null
-  recentCommentEvents: number | null
-  recentCommentBreakdown: { issueComments: number; pullRequestReviewComments: number; commitComments: number } | null
-  eventsScanned: number
+  publicComments: number | null
+  commentBreakdown: { issues: number; pullRequests: number; pullRequestReviewComments: number; pullRequestReviews: number; discussionsAndReplies: number; commitComments: number } | null
   updatedAt: string
   commentsNote: string
 }
@@ -21,13 +20,13 @@ type GitHubStatsData = {
 const labels = {
   en: {
     eyebrow: 'LIVE PUBLIC GITHUB DATA', title: 'Open-source activity', description: 'Repository totals and engagement are fetched from the public GitHub API and refreshed automatically.',
-    repositories: 'Public repositories', followers: 'Followers', stars: 'Stars', forks: 'Forks', issues: 'Open issues / PRs', comments: 'Comments authored', commentBreakdown: 'Issues / PR reviews / commits',
-    loading: 'Loading live GitHub metrics…', unavailable: 'Live GitHub metrics are temporarily unavailable.', updated: 'Last API refresh', profile: 'Open GitHub profile', commentNote: 'Counts comments authored by this account across its public repositories; repositories owned by other accounts are outside this metric.', retry: 'Refresh',
+    repositories: 'Public repositories', followers: 'Followers', stars: 'Stars', forks: 'Forks', issues: 'Open issues / PRs', comments: 'Public comments authored', commentBreakdown: 'Issue comments / PR comments / inline review comments / review text / Discussion comments & replies / commit comments',
+    loading: 'Loading live GitHub metrics…', unavailable: 'GitHub metrics need one successful GraphQL refresh. Configure GH_STATS_TOKEN and run the profile workflow.', updated: 'Last API refresh', profile: 'Open GitHub profile', commentNote: 'All-time public comments authored by this account across public repositories, fetched from paginated GitHub GraphQL user connections and pull-request review contributions. This is not limited to the 300-event activity feed. The snapshot refreshes twice daily.', retry: 'Refresh',
   },
   ar: {
     eyebrow: 'بيانات GitHub العامة المباشرة', title: 'نشاط المستودعات المفتوحة', description: 'يتم جلب إحصائيات المستودعات والتفاعل مباشرة من GitHub API وتحديثها تلقائيًا.',
-    repositories: 'المستودعات العامة', followers: 'المتابعون', stars: 'النجوم', forks: 'التفرعات', issues: 'المشكلات وطلبات الدمج المفتوحة', comments: 'التعليقات التي كتبتها', commentBreakdown: 'Issues / مراجعات PR / Commits',
-    loading: 'جارٍ تحميل إحصائيات GitHub…', unavailable: 'إحصائيات GitHub المباشرة غير متاحة مؤقتًا.', updated: 'آخر تحديث من API', profile: 'فتح حساب GitHub', commentNote: 'يتم حساب التعليقات التي كتبها هذا الحساب داخل مستودعاته العامة، ولا يشمل ذلك المستودعات المملوكة لحسابات أخرى.', retry: 'تحديث',
+    repositories: 'المستودعات العامة', followers: 'المتابعون', stars: 'النجوم', forks: 'التفرعات', issues: 'المشكلات وطلبات الدمج المفتوحة', comments: 'التعليقات العامة التي كتبتها', commentBreakdown: 'تعليقات Issues / PR / مراجعات داخل الملفات / نصوص مراجعات PR / تعليقات Discussions والردود / تعليقات Commits',
+    loading: 'جارٍ تحميل إحصائيات GitHub…', unavailable: 'إحصائيات GitHub تحتاج إلى تشغيل GraphQL ناجح. أضف GH_STATS_TOKEN وشغّل Workflow تحديث الإحصائيات.', updated: 'آخر تحديث من API', profile: 'فتح حساب GitHub', commentNote: 'إجمالي التعليقات العامة التي كتبها الحساب عبر المستودعات العامة، باستخدام صفحات GitHub GraphQL وتعليقات ومراجعات Pull Requests، وليس آخر 300 حدث فقط. يتم تحديث البيانات مرتين يوميًا.', retry: 'تحديث',
   },
 }
 
@@ -60,7 +59,7 @@ export default function GitHubStats({ lang }: { lang: Lang }) {
     { label: t.stars, value: data.stars, icon: Star },
     { label: t.forks, value: data.forks, icon: GitFork },
     { label: t.issues, value: data.openIssuesAndPullRequests, icon: MessageSquare },
-    { label: t.comments, value: data.recentCommentEvents, icon: MessageSquare },
+    { label: t.comments, value: data.publicComments, icon: MessageSquare },
   ] : []
 
   return (
@@ -73,7 +72,7 @@ export default function GitHubStats({ lang }: { lang: Lang }) {
         <div className="gh-live-grid">
           {metrics.map(({ label, value, icon: Icon }) => <div className="gh-live-stat" key={label}><span><Icon size={16} /></span><b>{value === null ? '—' : value.toLocaleString(lang === 'ar' ? 'ar-EG' : 'en-US')}</b><small>{label}</small></div>)}
         </div>
-        <div className="gh-live-foot"><span>{t.updated}: {new Date(data.updatedAt).toLocaleString(lang === 'ar' ? 'ar-EG' : 'en-US')}</span><span>{data.recentCommentBreakdown ? `${t.commentBreakdown}: ${data.recentCommentBreakdown.issueComments} / ${data.recentCommentBreakdown.pullRequestReviewComments} / ${data.recentCommentBreakdown.commitComments}. ` : ''}{t.commentNote}</span></div>
+        <div className="gh-live-foot"><span>{t.updated}: {new Date(data.updatedAt).toLocaleString(lang === 'ar' ? 'ar-EG' : 'en-US')}</span><span>{data.commentBreakdown ? `${t.commentBreakdown}: ${data.commentBreakdown.issues} / ${data.commentBreakdown.pullRequests} / ${data.commentBreakdown.pullRequestReviewComments} / ${data.commentBreakdown.pullRequestReviews} / ${data.commentBreakdown.discussionsAndReplies} / ${data.commentBreakdown.commitComments}. ` : ''}{t.commentNote}</span></div>
       </>}
     </section>
   )

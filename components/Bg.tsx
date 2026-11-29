@@ -8,7 +8,8 @@ export default function Bg() {
   useEffect(() => {
     const cv = ref.current!
     const ctx = cv.getContext('2d')!
-    const still = matchMedia('(prefers-reduced-motion: reduce)').matches || document.documentElement.dataset.motion === 'reduced'
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches || document.documentElement.dataset.motion === 'reduced'
+    const compact = () => matchMedia('(max-width: 700px)').matches || matchMedia('(pointer: coarse)').matches
     let w = 0, h = 0, raf = 0, last = 0, scrolling = false, st = 0, rt = 0, ps: P[] = []
     const m = { x: -999, y: -999 }
     const colors = () => { const s = getComputedStyle(document.documentElement); return [s.getPropertyValue('--accent').trim() || '#2dd4d4', s.getPropertyValue('--brand').trim() || '#ff4d1a'] }
@@ -17,12 +18,11 @@ export default function Bg() {
     mo.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] })
     const size = () => {
       w = innerWidth; h = innerHeight; cv.width = w; cv.height = h
-      const compact = matchMedia('(max-width: 700px)').matches || matchMedia('(pointer: coarse)').matches
-      const n = compact ? 20 : Math.min(58, Math.max(28, Math.round((w * h) / 24000)))
+      const n = compact() ? 10 : Math.min(58, Math.max(28, Math.round((w * h) / 24000)))
       ps = Array.from({ length: n }, () => { const bx = (Math.random() - .5) * .55, by = (Math.random() - .5) * .55; return { x: Math.random() * w, y: Math.random() * h, vx: bx, vy: by, bx, by, r: Math.random() * 1.4 + .7 } })
     }
     const draw = (now: number) => {
-      if (!still) raf = requestAnimationFrame(draw)
+      if (!reduced && !compact()) raf = requestAnimationFrame(draw)
       if (document.hidden || scrolling || now - last < 32) return
       last = now
       for (const p of ps) {
@@ -50,10 +50,10 @@ export default function Bg() {
       ctx.strokeStyle = b; ctx.globalAlpha = .5; ctx.stroke(mouse)
       ctx.globalAlpha = .85; ctx.fillStyle = a; ctx.fill(dots); ctx.fillStyle = b; ctx.fill(hot)
     }
-    const move = (e: PointerEvent) => { m.x = e.clientX; m.y = e.clientY }
+    const move = (e: PointerEvent) => { if (!compact()) { m.x = e.clientX; m.y = e.clientY } }
     const leave = () => { m.x = m.y = -999 }
     const onScroll = () => { scrolling = true; clearTimeout(st); st = window.setTimeout(() => { scrolling = false }, 90) }
-    const resize = () => { clearTimeout(rt); rt = window.setTimeout(() => { size(); if (still) draw(performance.now()) }, 150) }
+    const resize = () => { clearTimeout(rt); rt = window.setTimeout(() => { cancelAnimationFrame(raf); size(); draw(performance.now()) }, 150) }
     size(); draw(performance.now())
     addEventListener('pointermove', move, { passive: true }); addEventListener('pointerleave', leave); addEventListener('scroll', onScroll, { passive: true }); addEventListener('resize', resize)
     return () => { mo.disconnect(); cancelAnimationFrame(raf); clearTimeout(st); clearTimeout(rt); removeEventListener('pointermove', move); removeEventListener('pointerleave', leave); removeEventListener('scroll', onScroll); removeEventListener('resize', resize) }

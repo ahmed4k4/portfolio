@@ -1,6 +1,7 @@
-import { ArrowLeft, ArrowRight, ArrowUpRight, Cpu, Download, FileText, Github, Layers3, Sparkles, TerminalSquare } from 'lucide-react'
+import { ArrowLeft, ArrowRight, ArrowUpRight, Download, FileText, Github } from 'lucide-react'
 import type { Content, Lang, Project } from '../src/core/src'
-import { tr } from '../src/core/src'
+import { tr, themeCss } from '../src/core/src'
+import SiteHeader from './SiteHeader'
 
 export type SpecialtyView = 'web' | 'embedded' | 'ai' | 'projects' | 'cv'
 
@@ -123,13 +124,6 @@ export default function SpecialtyPage({ lang, view, data }: { lang: Lang; view: 
     cv: [t.cvsTitle, t.cvsText, 'CV / DOWNLOAD CENTER'],
   } as const
   const [title, subtitle, overline] = titles[view]
-  const links = [
-    { key: 'web', path: '/web', icon: <Layers3 size={15} /> },
-    { key: 'embedded', path: '/embedded', icon: <Cpu size={15} /> },
-    { key: 'ai', path: '/ai', icon: <Sparkles size={15} /> },
-    { key: 'projects', path: '/projects', icon: <TerminalSquare size={15} /> },
-    { key: 'cv', path: '/cv', icon: <FileText size={15} /> },
-  ] as const
   const rAndD = view === 'ai'
     ? data.roadmap.filter((r) => ['edge-ai-rover', 'edge-vision-inspection', 'esp32-ai-voice-terminal', 'assistive-vision-audio-device'].includes(r.id))
     : view === 'embedded'
@@ -140,14 +134,8 @@ export default function SpecialtyPage({ lang, view, data }: { lang: Lang; view: 
 
   return (
     <div className="sp-shell" dir={dir}>
-      <header className="sp-header">
-        <a className="sp-brand" href={`/${lang}`}><img src={data.identity.photo || '/uploads/profile.webp'} alt={tr(data.identity.name, lang)} /><span><b>{tr(data.identity.nickname, lang)}</b><small>{lang === 'ar' ? 'هندسة البرمجيات والهاردوير' : 'SOFTWARE × HARDWARE'}</small></span></a>
-        <nav className="sp-nav" aria-label="Primary navigation">
-          <a href={`/${lang}`}>{t.home}</a>
-          {links.map((link) => <a key={link.key} className={view === link.key ? 'is-active' : ''} href={`/${lang}${link.path}`}>{link.icon}{t[link.key]}</a>)}
-        </nav>
-        <a className="sp-language" href={`/${lang === 'ar' ? 'en' : 'ar'}${view === 'cv' ? '/cv' : `/${view}`}`}>{lang === 'ar' ? 'EN' : 'عربي'}</a>
-      </header>
+      <style>{themeCss(data.theme)}</style>
+      <SiteHeader lang={lang} nickname={tr(data.identity.nickname, lang)} name={tr(data.identity.name, lang)} photo={data.identity.photo || '/uploads/profile.webp'} active={view} projectPath={`/${view}`} />
 
       <main className="sp-main">
         <section className="sp-hero">

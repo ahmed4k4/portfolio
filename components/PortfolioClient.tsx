@@ -1,7 +1,8 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type MouseEvent, type ReactNode } from 'react'
-import { ArrowUpRight, Download, Languages, MessageCircle, Mail, Moon, Sun } from 'lucide-react'
+import { ArrowUpRight, Download, MessageCircle, Mail } from 'lucide-react'
 import Bg from './Bg'
 import GitHubStats from './GitHubStats'
+import SiteHeader from './SiteHeader'
 import { fetchPublished } from '../lib/remote'
 import { Briefcase, GraduationCap, GROUP_ICON, LinkIcon, SERVICE_ICON, Sparkles } from './icons'
 import { content, ContentSchema, tr, themeCss, dirOf, type Content, type I18n, type Lang, type Project } from '../src/core/src'
@@ -10,7 +11,6 @@ const T = {
   en: { all: 'All', open: 'View case study', visit: 'Visit', back: '← Back', empty: 'No projects here yet.', cv: 'Download CV', mail: 'Email me', problem: 'Problem', solution: 'Solution', role: 'My role', architecture: 'Architecture', result: 'Result', stack: 'Stack', planned: 'Planned / R&D', focus: 'Engineering focus', deliverables: 'Target deliverables', level: 'Difficulty', built: 'Built', prototype: 'Prototype', development: 'In development' },
   ar: { all: 'الكل', open: 'عرض دراسة الحالة', visit: 'زيارة', back: '→ رجوع', empty: 'لا توجد مشاريع هنا بعد.', cv: 'تحميل السيرة الذاتية', mail: 'راسلني', problem: 'المشكلة', solution: 'الحل', role: 'دوري', architecture: 'المعمارية', result: 'النتيجة', stack: 'التقنيات', planned: 'مخطط / بحث وتطوير', focus: 'محاور التنفيذ', deliverables: 'المخرجات المستهدفة', level: 'مستوى التحدي', built: 'منفذ', prototype: 'نموذج أولي', development: 'قيد التطوير' },
 }
-const initialMode = (): 'dark' | 'light' => 'dark'
 const parse = () => {
   if (typeof window === 'undefined') return { lang: 'en' as Lang, project: undefined as string | undefined }
   const [l, w, id] = window.location.pathname.split('/').filter(Boolean)
@@ -33,7 +33,6 @@ const Trace = () => (
 const S = { en: ['Projects', 'Technologies', 'Roles'], ar: ['مشاريع', 'تقنيات', 'أدوار'] }
 function Chrome() {
   useEffect(() => {
-    if (matchMedia('(pointer: coarse)').matches) return
     if (matchMedia('(pointer: coarse)').matches) return
     const r = document.documentElement
     const dot = document.getElementById('cur'), glow = document.getElementById('glow'), prog = document.getElementById('prog')
@@ -95,11 +94,9 @@ export default function App({ initialLang = 'en', initialProject }: { initialLan
   const [route, setRoute] = useState(() => ({ lang: initialLang, project: initialProject }))
   const [cat, setCat] = useState('all')
   const [wipe, setWipe] = useState(false)
-  const [mode, setMode] = useState<'dark' | 'light'>(initialMode)
   const [away, setAway] = useState(false)
   const [sel, setSel] = useState('')
   const [active, setActive] = useState('')
-  useEffect(() => { try { const saved = localStorage.getItem('theme'); if (saved === 'dark' || saved === 'light') setMode(saved); else if (content.theme.mode === 'system') setMode(matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark') } catch { /* storage unavailable */ } }, [])
   const { lang } = route
   const t = T[lang]
   const [live, setLive] = useState<Content | null>(null)
@@ -124,8 +121,6 @@ export default function App({ initialLang = 'en', initialProject }: { initialLan
     if (new URLSearchParams(location.search).has('preview')) return
     void fetchPublished().then((r) => { if (r && JSON.stringify(r) !== JSON.stringify(content)) setLive(r) })
   }, [])
-  useLayoutEffect(() => { document.documentElement.dataset.theme = mode }, [mode])
-  const flip = () => { const n = mode === 'dark' ? 'light' : 'dark'; setMode(n); try { localStorage.setItem('theme', n) } catch { /* ignore */ } }
   useEffect(() => {
     const h = document.querySelector('.hero')
     if (!h) { setAway(true); return }
@@ -158,7 +153,6 @@ export default function App({ initialLang = 'en', initialProject }: { initialLan
     document.querySelector('meta[name=description]')?.setAttribute('content', project ? tr(project.summary, lang) : `${brandName}. ${tr(c.seo.description, lang)}`)
   }, [lang, project, c, brandName])
 
-  const sw = () => go(`/${lang === 'en' ? 'ar' : 'en'}${project ? `/work/${project.id}` : ''}`)
   const field = (label: string, v: I18n) => (tr(v, lang) ? <div className="cs"><h2>{label}</h2><p>{tr(v, lang)}</p></div> : null)
   const stageName = (stage: Project['stage']) => stage === 'built' ? t.built : stage === 'prototype' ? t.prototype : t.development
 
@@ -242,20 +236,7 @@ export default function App({ initialLang = 'en', initialProject }: { initialLan
     <style>{themeCss(c.theme)}</style>
     <div className="grain" aria-hidden="true" />
     {c.identity.photo && <a className={`fab${away ? ' on' : ''}`} href="#top" aria-label="Back to top" tabIndex={away ? 0 : -1} onClick={(e) => { e.preventDefault(); scrollTo({ top: 0, behavior: 'smooth' }) }}><img src={c.identity.photo} alt="" width={64} height={64} /></a>}<Chrome /><div className="ruler" aria-hidden="true" /><div className="reg" aria-hidden="true" /><div className={`wipe${wipe ? ' on' : ''}`} aria-hidden="true" />
-    <header className="bar">
-      <a href={`/${lang}`} onClick={(e) => { e.preventDefault(); go(`/${lang}`) }}><strong>{tr(c.identity.nickname, lang) || tr(c.identity.name, lang)}</strong></a>
-      <nav aria-label="Primary navigation">
-        <a href={`/${lang}`}>{lang === 'en' ? 'Overview' : 'الرئيسية'}</a>
-        <a href={`/${lang}/web`}>{lang === 'en' ? 'Web' : 'الويب'}</a>
-        <a href={`/${lang}/embedded`}>{lang === 'en' ? 'Embedded & IoT' : 'Embedded وIoT'}</a>
-        <a href={`/${lang}/ai`}>{lang === 'en' ? 'AI & Automation' : 'الذكاء الاصطناعي'}</a>
-        <a href={`/${lang}/projects`}>{lang === 'en' ? 'Projects' : 'المشاريع'}</a>
-        <a href={`/${lang}/cv`}>CV</a>
-        <a href={`/${lang}#contact`}>{lang === 'en' ? 'Contact' : 'تواصل'}</a>
-      </nav>
-      <button onClick={flip} aria-label={mode === 'dark' ? 'Light theme' : 'Dark theme'}>{mode === 'dark' ? <Sun size={14} /> : <Moon size={14} />}</button>
-      <button onClick={sw} aria-label="Switch language"><Languages size={14} /> {lang === 'en' ? 'العربية' : 'English'}</button>
-    </header>
+    <SiteHeader lang={lang} nickname={tr(c.identity.nickname, lang)} name={tr(c.identity.name, lang)} photo={c.identity.photo} active="overview" projectPath={project ? `/work/${project.id}` : ''} />
     {project ? caseStudy(project) : route.project ? <main className="wrap"><p>404</p></main> : (
       <main className="wrap">
         <section className="hero">

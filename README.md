@@ -77,9 +77,9 @@ All three versions are included in `public/cv/` and in the package-level `CV/` f
 
 ## GitHub activity
 
-The site endpoint reads the JSON snapshot from `https://raw.githubusercontent.com/ahmed4k4/ahmed4k4/main/assets/github-stats.json`. GitHub Actions generates that snapshot by scanning the public comment endpoints across repositories owned by `ahmed4k4`, counting only records whose author login matches the account. It includes issue/PR conversation comments, pull-request review comments and commit comments; it does not rely on the limited 300-event activity feed. The metric excludes comments on repositories owned by other accounts.
+The site endpoint reads the latest JSON snapshot from `https://raw.githubusercontent.com/ahmed4k4/ahmed4k4/main/assets/github-stats.json` without browser/Next.js caching. GitHub Actions rebuilds it twice daily. The comments total is generated from paginated GitHub GraphQL user comment connections (public Issue/PR comments, Discussion comments/replies and commit comments) and paginated pull-request review contributions (inline review comments and text reviews), across all public repositories, not just repositories owned by the account and not just the last 300 events.
 
-The workflow in `github-profile/.github/workflows/update-stats.yml` runs twice daily (`04:23` and `16:23 UTC`). Publish the contents of `github-profile/` at the root of the special `ahmed4k4/ahmed4k4` profile repository, enable Actions write access and run **Refresh profile statistics** once manually to create the first snapshot. The website revalidates its cached API response hourly.
+The workflow in `github-profile/.github/workflows/update-stats.yml` runs twice daily (`04:23` and `16:23 UTC`). Publish the contents of `github-profile/` at the root of the special `ahmed4k4/ahmed4k4` profile repository, enable Actions write access and run **Refresh profile statistics** once manually to create the first snapshot. The website GitHub metrics route is dynamic and fetches the current raw JSON snapshot without Next.js caching. The source JSON changes after each successful scheduled GitHub Actions run; the old snapshot format is intentionally rejected so a stale zero is never displayed as the new all-time total.
 
 ## SEO, accessibility and motion
 
