@@ -71,25 +71,25 @@ export default function HomeView({ lang, data: c }: { lang: Lang; data: Content 
       })}</div>
     ),
     experience: () => (
-      <ol className="timeline">{c.experience.map((e) => (
+      <div className="sec-scene"><ol className="timeline">{c.experience.map((e) => (
         <li className="card rv" key={e.id}><span className="when"><Briefcase size={14} strokeWidth={1.75} aria-hidden="true" />{tr(e.period, lang)}</span>
           <h3>{tr(e.role, lang)} <small>{e.company}</small></h3><p>{tr(e.summary, lang)}</p></li>
-      ))}</ol>
+      ))}</ol><Scene3D variant="layers" kind="cv" lang={lang} size="sm" className="hide-lite" reveal="zoom" /></div>
     ),
     work: () => <WorkSection lang={lang} projects={cards} categories={categories} />,
     roadmap: () => (
-      <div className="grid grid-cards">{c.roadmap.map((r) => (
+      <div className="sec-scene"><div className="grid grid-cards">{c.roadmap.map((r) => (
         <article className="card roadmap rv" key={r.id}>
           <span className="stage" data-stage="planned">{lang === 'ar' ? 'مخطط / بحث وتطوير' : 'Planned / R&D'}</span>
           <h3>{tr(r.title, lang)}</h3><p>{tr(r.summary, lang)}</p>
           <dl><div><dt>{lang === 'ar' ? 'مستوى التحدي' : 'Difficulty'}</dt><dd>{tr(r.level, lang)}</dd></div><div><dt>{t.stack}</dt><dd>{tr(r.stack, lang)}</dd></div></dl>
         </article>
-      ))}</div>
+      ))}</div><Scene3D variant="layers" kind="ai" lang={lang} size="sm" className="hide-lite" reveal="zoom" /></div>
     ),
     services: () => (
-      <div className="grid grid-cards">{c.services.map((v) => { const Icon = SERVICE_ICON[v.id] ?? Sparkles; return (
+      <div className="sec-scene"><div className="grid grid-cards">{c.services.map((v) => { const Icon = SERVICE_ICON[v.id] ?? Sparkles; return (
         <div className="card service rv" key={v.id}><span className="icon-box"><Icon size={22} strokeWidth={1.5} aria-hidden="true" /></span><h3>{tr(v.title, lang)}</h3><p>{tr(v.summary, lang)}</p></div>
-      ) })}</div>
+      ) })}</div><Scene3D variant="layers" kind="web" lang={lang} size="sm" className="hide-lite" reveal="zoom" /></div>
     ),
     education: () => (
       <div className="grid grid-cards">{c.education.map((e) => (

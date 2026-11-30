@@ -1,12 +1,37 @@
 {
-  "_note": "Last numbers confirmed on the live site. Only used when GitHub cannot be reached; null means unknown (tile is hidden). The profile workflow and the live API replace these automatically.",
-  "publicRepositories": null,
-  "followers": null,
-  "stars": null,
-  "forks": null,
-  "pullRequests": null,
-  "issues": null,
+  "_note": "Last numbers confirmed on the live site (1 Dec 2026). Used only when GitHub cannot be reached; null = unknown (tile hidden). The live API and the profile workflow replace these automatically.",
+  "publicRepositories": 33,
+  "followers": 3,
+  "stars": 0,
+  "forks": 0,
+  "pullRequests": 4,
+  "issues": 0,
   "commitsTotal": 184,
-  "publicComments": null,
-  "updated": "2026-11-29T00:00:00.000Z"
+  "updated": "2026-12-01T00:00:00.000Z",
+  "languages": [
+    [
+      "TypeScript",
+      37
+    ],
+    [
+      "HTML",
+      23
+    ],
+    [
+      "JavaScript",
+      13
+    ],
+    [
+      "Python",
+      13
+    ],
+    [
+      "C",
+      7
+    ],
+    [
+      "CSS",
+      7
+    ]
+  ]
 }

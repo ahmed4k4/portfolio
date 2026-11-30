@@ -6,7 +6,7 @@ import PageShell from './PageShell'
 import ProjectCard from './ProjectCard'
 import { toCard } from '../lib/cards'
 import GitHubStats from './GitHubStats'
-import Scene3D, { type SceneVariant } from './Scene3D'
+import Scene3D, { type SceneVariant, type LayerKind } from './Scene3D'
 import { SocialRow } from './SocialLinks'
 import { ui } from '../lib/ui'
 
@@ -47,6 +47,7 @@ const TEXT = {
   },
 } as const
 
+const LAYER: Record<SpecialtyView, LayerKind> = { web: 'web', embedded: 'embedded', ai: 'ai', projects: 'projects', cv: 'cv' }
 const SCENE: Record<SpecialtyView, SceneVariant> = { web: 'cube', embedded: 'stack', ai: 'orbit', projects: 'city', cv: 'sheets' }
 
 const cvDownload = (value: string) => {
@@ -150,7 +151,8 @@ export default function SpecialtyPage({ lang, view, data }: { lang: Lang; view: 
           </>
         )}
 
-        <section className="section cta-band rv">
+        <section className="section cta-band sec-scene rv">
+          <Scene3D variant="layers" kind={LAYER[view]} lang={lang} size="sm" className="hide-lite" reveal="zoom" />
           <h2>{lang === 'ar' ? 'نبني أنظمة متكاملة من الواجهة إلى الهاردوير.' : 'Complete systems, from the interface to the hardware.'}</h2>
           <div className="cta-row">
             <a className="btn btn-primary" href={`mailto:${data.identity.email}`}>{common.email}</a>

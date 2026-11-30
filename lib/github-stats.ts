@@ -28,8 +28,6 @@ export type GitHubStatsPayload = {
   issues: number | null
   commitsLastYear: number | null
   commitsTotal: number | null
-  publicComments: number | null
-  commentsScope: 'all-time' | 'threads' | 'recent' | 'unavailable'
   languages: { name: string; count: number }[]
   repos: GitHubRepo[]
   source: 'live' | 'snapshot' | 'public-api' | 'last-known'
@@ -60,7 +58,6 @@ const LIVE_QUERY = `query($login:String!){user(login:$login){
   followers{totalCount}
   repositories(ownerAffiliations:OWNER,privacy:PUBLIC,first:100,orderBy:{field:PUSHED_AT,direction:DESC}){
     totalCount nodes{isFork name description url pushedAt stargazerCount forkCount primaryLanguage{name}}}
-  issueComments{totalCount} commitComments{totalCount} repositoryDiscussionComments{totalCount}
   pullRequests{totalCount} issues{totalCount}
   contributionsCollection{totalCommitContributions}
 }}`
@@ -68,7 +65,6 @@ const LIVE_QUERY = `query($login:String!){user(login:$login){
 type LiveUser = {
   followers: { totalCount: number }
   repositories: { totalCount: number; nodes: { isFork: boolean; name: string; description: string | null; url: string; pushedAt: string; stargazerCount: number; forkCount: number; primaryLanguage: { name: string } | null }[] }
-  issueComments: { totalCount: number }; commitComments: { totalCount: number }; repositoryDiscussionComments: { totalCount: number }
   pullRequests: { totalCount: number }; issues: { totalCount: number }
   contributionsCollection: { totalCommitContributions: number }
 }
@@ -102,8 +98,6 @@ async function fromLive(): Promise<GitHubStatsPayload> {
     issues: u.issues.totalCount,
     commitsLastYear: u.contributionsCollection.totalCommitContributions,
     commitsTotal: null, // GraphQL has no all-time commit total; the merge below fills it from search/snapshot
-    publicComments: u.issueComments.totalCount + u.commitComments.totalCount + u.repositoryDiscussionComments.totalCount,
-    commentsScope: 'all-time',
     languages: languagesOf(nodes),
     repos: nodes.slice(0, 6).map((n) => ({ name: n.name, description: n.description, url: n.url, language: n.primaryLanguage?.name ?? null, stars: n.stargazerCount, pushedAt: n.pushedAt })),
     source: 'live',
@@ -113,10 +107,9 @@ async function fromLive(): Promise<GitHubStatsPayload> {
 
 type Snapshot = {
   username?: string; public_repositories?: number; followers?: number; stars?: number; forks?: number
-  comments_total?: number | null; pull_requests_opened?: number | null; issues_opened?: number | null; commits_last_year?: number | null; commits_total?: number | null
+  pull_requests_opened?: number | null; issues_opened?: number | null; commits_last_year?: number | null; commits_total?: number | null
   languages?: Record<string, number>; updated?: string
   recent_repositories?: { name: string; description: string | null; url: string; language: string | null; stars: number; pushed_at: string }[]
-  comment_breakdown?: { source?: string }
 }
 
 async function fromSnapshot(): Promise<GitHubStatsPayload> {
@@ -125,14 +118,10 @@ async function fromSnapshot(): Promise<GitHubStatsPayload> {
   const s = await res.json() as Snapshot
   if (s.username !== GITHUB_USER) throw new Error('Snapshot belongs to another account')
   const parsed = s.updated ? new Date(s.updated.replace(' UTC', 'Z').replace(' ', 'T')) : new Date()
-  const source = s.comment_breakdown?.source
-  const total = num(s.comments_total)
   return {
     username: GITHUB_USER,
     publicRepositories: num(s.public_repositories), followers: num(s.followers), stars: num(s.stars), forks: num(s.forks),
     pullRequests: num(s.pull_requests_opened), issues: num(s.issues_opened), commitsLastYear: num(s.commits_last_year), commitsTotal: num(s.commits_total),
-    publicComments: total,
-    commentsScope: total === null || source === 'unavailable' ? 'unavailable' : source === 'recent-events' ? 'recent' : source === 'search-threads' ? 'threads' : 'all-time',
     languages: Object.entries(s.languages || {}).map(([name, count]) => ({ name, count })).sort((a, b) => b.count - a.count).slice(0, 6),
     repos: (s.recent_repositories || []).slice(0, 6).map((r) => ({ name: r.name, description: r.description, url: r.url, language: r.language, stars: r.stars, pushedAt: r.pushed_at })),
     source: 'snapshot',
@@ -148,18 +137,16 @@ async function fromPublicApi(): Promise<GitHubStatsPayload> {
   const langs = new Map<string, number>()
   own.forEach((r) => r.language && langs.set(r.language, (langs.get(r.language) || 0) + 1))
   // Search totals: each isolated, so one 403 never blanks the others.
-  const [pr, issues, commits, threads] = await Promise.all([
+  const [pr, issues, commits] = await Promise.all([
     searchTotal('issues', `author:${GITHUB_USER}+type:pr+is:public`),
     searchTotal('issues', `author:${GITHUB_USER}+type:issue+is:public`),
     searchTotal('commits', `author:${GITHUB_USER}`),
-    searchTotal('issues', `commenter:${GITHUB_USER}+is:public`),
   ])
   return {
     username: GITHUB_USER,
     publicRepositories: profile.public_repos, followers: profile.followers,
     stars: own.reduce((a, r) => a + r.stargazers_count, 0), forks: own.reduce((a, r) => a + r.forks_count, 0),
     pullRequests: pr, issues, commitsLastYear: null, commitsTotal: commits,
-    publicComments: threads, commentsScope: threads === null ? 'unavailable' : 'threads',
     languages: [...langs].map(([name, count]) => ({ name, count })).sort((a, b) => b.count - a.count).slice(0, 6),
     repos: own.slice(0, 6).map((r) => ({ name: r.name, description: r.description, url: r.html_url, language: r.language, stars: r.stargazers_count, pushedAt: r.pushed_at })),
     source: 'public-api', updatedAt: new Date().toISOString(),
@@ -168,25 +155,22 @@ async function fromPublicApi(): Promise<GitHubStatsPayload> {
 
 /** Numbers that were confirmed on the live site. Only non-null entries are used. */
 function lastKnown(): GitHubStatsPayload {
-  const f = fallback as Record<string, number | null | string | undefined>
-  const total = num(f.publicComments)
+  const f = fallback as unknown as Record<string, number | null | string | [string, number][] | undefined>
   return {
     username: GITHUB_USER,
     publicRepositories: num(f.publicRepositories), followers: num(f.followers), stars: num(f.stars), forks: num(f.forks),
     pullRequests: num(f.pullRequests), issues: num(f.issues), commitsLastYear: null, commitsTotal: num(f.commitsTotal),
-    publicComments: total, commentsScope: total === null ? 'unavailable' : 'threads',
-    languages: [], repos: [], source: 'last-known', updatedAt: typeof f.updated === 'string' ? f.updated : new Date().toISOString(),
+    languages: Array.isArray(f.languages) ? f.languages.map(([name, count]) => ({ name, count })) : [], repos: [], source: 'last-known', updatedAt: typeof f.updated === 'string' ? f.updated : new Date().toISOString(),
   }
 }
 
-const NUMERIC = ['publicRepositories', 'followers', 'stars', 'forks', 'pullRequests', 'issues', 'commitsLastYear', 'commitsTotal', 'publicComments'] as const
+const NUMERIC = ['publicRepositories', 'followers', 'stars', 'forks', 'pullRequests', 'issues', 'commitsLastYear', 'commitsTotal'] as const
 const complete = (p: GitHubStatsPayload) => NUMERIC.every((k) => k === 'commitsLastYear' || p[k] !== null)
 
 /** Fill every missing number in `base` from `extra`, never overwriting a real value. */
 function fill(base: GitHubStatsPayload, extra: GitHubStatsPayload): GitHubStatsPayload {
   const out = { ...base }
   for (const k of NUMERIC) if (out[k] === null && extra[k] !== null) out[k] = extra[k]
-  if (base.publicComments === null && out.publicComments !== null) out.commentsScope = extra.commentsScope
   if (!out.languages.length) out.languages = extra.languages
   if (!out.repos.length) out.repos = extra.repos
   return out

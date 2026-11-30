@@ -78,3 +78,18 @@ export function ScrollFX() {
   }, [])
   return null
 }
+
+/** Pauses CSS animations of 3D scenes that are off-screen and flags lightweight mode on weak / touch devices. */
+export function PerfGuard() {
+  useEffect(() => {
+    const root = document.documentElement
+    const nav = navigator as Navigator & { deviceMemory?: number; connection?: { saveData?: boolean } }
+    const weak = (nav.deviceMemory !== undefined && nav.deviceMemory <= 2) || (nav.hardwareConcurrency !== undefined && nav.hardwareConcurrency <= 2) || nav.connection?.saveData === true
+    if (weak || window.matchMedia('(max-width: 900px)').matches) root.classList.add('lite')
+    if (!('IntersectionObserver' in window)) return
+    const io = new IntersectionObserver((entries) => entries.forEach((e) => e.target.classList.toggle('is-off', !e.isIntersecting)), { rootMargin: '80px' })
+    document.querySelectorAll('[data-scene], .fx-back').forEach((n) => io.observe(n))
+    return () => io.disconnect()
+  }, [])
+  return null
+}

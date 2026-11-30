@@ -112,3 +112,41 @@ html[dir="rtl"].js .rv[data-rv="end"].is-in { animation-name: slidestart; }
 .social-row { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1.1rem; }
 .social-btn { display: inline-flex; align-items: center; gap: .5rem; min-height: 40px; padding: .35rem .9rem; border: 1px solid var(--line); border-radius: 999px; color: var(--text); font-size: .88rem; font-weight: 600; text-decoration: none; transition: border-color .2s, color .2s, transform .2s, background-color .2s; }
 .social-btn:hover { border-color: var(--signal); color: var(--signal); background: color-mix(in srgb, var(--signal) 8%, transparent); transform: translateY(-2px); }
+
+/* ---------- GitHub stats grid: balanced 4x2 (2-col on phones), no orphan row ---------- */
+.gh-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .75rem; border: 0; background: none; overflow: visible; }
+.gh-grid > div { position: relative; padding: 1.1rem 1.1rem 1rem; border: 1px solid var(--line-soft); border-radius: 14px; overflow: hidden; transition: transform .25s, border-color .25s, box-shadow .25s; }
+.gh-grid > div::before { content: ""; position: absolute; inset-inline: 0; top: 0; height: 2px; background: linear-gradient(90deg, var(--signal), transparent); opacity: .35; transition: opacity .25s; }
+.gh-grid > div.is-hot::before { opacity: 1; }
+.gh-grid > div.is-hot b { color: var(--signal); }
+.gh-grid > div:hover { transform: translateY(-3px); border-color: var(--signal); box-shadow: 0 10px 28px -14px color-mix(in srgb, var(--signal) 60%, transparent); }
+.gh-grid > div:hover::before { opacity: 1; }
+@media (max-width: 900px) { .gh-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6rem; } .gh-grid > div { padding: .9rem; } .gh-grid > div:hover { transform: none; } }
+
+/* ---------- layered scene boxes ---------- */
+.iso-layer .b-fill { background: color-mix(in srgb, currentColor 22%, transparent); }
+.iso-layer .b-dash { border-style: dashed; }
+.iso-layer .b-dot { border-radius: 50%; }
+.iso-layer .b-dotfill { border-radius: 50%; background: color-mix(in srgb, currentColor 30%, transparent); }
+.iso-layer:not(.iso-hw) { color: var(--signal); }
+
+/* ---------- animated background (CSS only, GPU transforms) ---------- */
+.fx-back { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+.fx-back i { position: absolute; width: 38vmax; height: 38vmax; border-radius: 50%; filter: blur(70px); opacity: .16; background: radial-gradient(circle, var(--signal), transparent 65%); animation: fxdrift 26s ease-in-out infinite alternate; translate: calc(var(--px, 0) * 24px) calc(var(--sp, 0) * -60px); will-change: transform; }
+.fx-back i:nth-child(1) { inset: -12% auto auto -10%; }
+.fx-back i:nth-child(2) { inset: 30% -14% auto auto; background: radial-gradient(circle, var(--copper), transparent 65%); animation-duration: 32s; animation-delay: -8s; }
+.fx-back i:nth-child(3) { inset: auto auto -16% 20%; animation-duration: 38s; animation-delay: -14s; }
+.fx-back i:nth-child(4) { inset: 8% auto auto 45%; width: 22vmax; height: 22vmax; background: radial-gradient(circle, var(--copper), transparent 65%); animation-duration: 29s; opacity: .1; }
+@keyframes fxdrift { to { transform: translate3d(8vmax, 6vmax, 0) scale(1.18); } }
+.is-off, .is-off *, .is-off::before { animation-play-state: paused !important; }
+.lite .fx-back i { filter: none; opacity: .1; animation: none; }
+.lite .fx-back i:nth-child(n+3) { display: none; }
+.lite .scene *, .lite .scene { animation-duration: 14s; }
+@media (prefers-reduced-motion: reduce) { .fx-back i { animation: none; } }
+
+/* scene beside a section's content (desktop only; hidden on phones / lite devices) */
+.sec-scene { display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: 2rem; align-items: center; }
+.sec-scene > .scene { --sc-h: 280px; --k: .8; }
+.cta-band.sec-scene { grid-template-columns: 280px minmax(0, 1fr); }
+@media (max-width: 900px) { .sec-scene, .cta-band.sec-scene { display: block; } .hide-lite { display: none; } }
+.lite .hide-lite { display: none; }

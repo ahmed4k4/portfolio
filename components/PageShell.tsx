@@ -3,7 +3,7 @@ import type { Content, Lang } from '../src/core/src'
 import { themeCss, tr } from '../src/core/src'
 import SiteHeader, { type NavView } from './SiteHeader'
 import SiteFooter from './SiteFooter'
-import { RevealOnScroll, ScrollFX } from './Motion'
+import { RevealOnScroll, ScrollFX, PerfGuard } from './Motion'
 import { socialLinks } from './SocialLinks'
 import { BackgroundFX, PointerEffects } from './Interactive'
 
@@ -21,6 +21,8 @@ export default function PageShell({ lang, data, active, otherPath = '', children
       <BackgroundFX />
       <PointerEffects />
       <ScrollFX />
+      <PerfGuard />
+      <div className="fx-back" aria-hidden="true"><i /><i /><i /><i /></div>
       <main className="main" id="main">{children}</main>
       <SiteFooter lang={lang} data={data} />
     </div>

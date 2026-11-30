@@ -4,10 +4,6 @@ import type { Lang } from '../src/core/src'
 import { fmtNumber, locale, ui } from '../lib/ui'
 import { useGitHubStats } from './useGitHubStats'
 import { CountUp } from './Motion'
-import type { GitHubStatsPayload } from '../lib/github-stats'
-
-const commentsLabel = (t: ReturnType<typeof ui>['gh'], scope?: GitHubStatsPayload['commentsScope']) =>
-  scope === 'recent' ? t.commentsRecent : scope === 'threads' ? t.commentsThreads : t.commentsAll
 
 const LANG_COLORS = ['var(--signal)', 'var(--copper)', '#7ee0a8', '#a99bff', '#ff8aa1', '#e6d36f']
 
@@ -15,14 +11,11 @@ const LANG_COLORS = ['var(--signal)', 'var(--copper)', '#7ee0a8', '#a99bff', '#f
 export function GitHubHeroMetrics({ lang, projects }: { lang: Lang; projects: number }) {
   const t = ui(lang).gh
   const { data } = useGitHubStats()
-  const comments = data?.publicComments ?? null
   const all = [
     { label: lang === 'ar' ? 'دراسات حالة في الموقع' : 'Portfolio case studies', value: projects as number | null, static: true },
     { label: lang === 'ar' ? 'مستودعات GitHub' : 'GitHub repositories', value: data?.publicRepositories ?? null, static: false },
     { label: data?.commitsTotal != null ? t.commitsAll : t.commits, value: data?.commitsTotal ?? data?.commitsLastYear ?? null, static: false },
-    comments !== null
-      ? { label: commentsLabel(t, data?.commentsScope), value: comments, static: false }
-      : { label: t.followers, value: data?.followers ?? null, static: false },
+    { label: t.followers, value: data?.followers ?? null, static: false },
   ]
   // While loading every live tile counts up from 0; once loaded, a tile whose value is unknown is hidden, never shown as a dash.
   const items = data ? all.filter((item) => item.static || item.value !== null) : all
@@ -39,17 +32,16 @@ export default function GitHubStats({ lang, showRepos = true }: { lang: Lang; sh
   const t = ui(lang).gh
   const { data, loading, failed, reload } = useGitHubStats()
   const tiles = data ? [
-    { label: t.repos, value: data.publicRepositories },
+    { label: data.commitsTotal !== null ? t.commitsAll : t.commits, value: data.commitsTotal ?? data.commitsLastYear, hot: true },
+    { label: t.repos, value: data.publicRepositories, hot: true },
+    { label: t.prs, value: data.pullRequests, hot: true },
+    { label: t.followers, value: data.followers },
     { label: t.stars, value: data.stars },
     { label: t.forks, value: data.forks },
-    { label: t.followers, value: data.followers },
-    { label: t.prs, value: data.pullRequests },
     { label: t.issues, value: data.issues },
-    { label: data.commitsTotal !== null ? t.commitsAll : t.commits, value: data.commitsTotal ?? data.commitsLastYear },
-    { label: commentsLabel(t, data.commentsScope), value: data.publicComments },
+    { label: t.langCount, value: data.languages.length || null },
   ].filter((tile) => tile.value !== null) : []
   const total = data?.languages.reduce((sum, l) => sum + l.count, 0) || 1
-  const scope = data ? (data.commentsScope === 'all-time' ? t.scopeAll : data.commentsScope === 'threads' ? t.scopeThreads : data.commentsScope === 'recent' ? t.scopeRecent : t.scopeNone) : ''
   const source = data ? (data.source === 'live' ? t.sourceLive : data.source === 'snapshot' ? t.sourceSnapshot : data.source === 'last-known' ? t.sourceLast : t.sourcePublic) : ''
 
   return (
@@ -61,7 +53,7 @@ export default function GitHubStats({ lang, showRepos = true }: { lang: Lang; sh
       {loading && !data ? <p className="gh-state" role="status">{t.loading}</p> : failed && !data ? (
         <div className="gh-state" role="alert"><span>{t.failed}</span><button className="btn btn-ghost" type="button" onClick={reload}><RefreshCw size={14} aria-hidden="true" />{t.retry}</button></div>
       ) : data && <>
-        <div className="gh-grid">{tiles.map((tile) => <div key={tile.label}><b><CountUp value={tile.value} format={(n) => fmtNumber(n, lang)} /></b><span>{tile.label}</span></div>)}</div>
+        <div className="gh-grid">{tiles.map((tile) => <div key={tile.label} className={tile.hot ? 'is-hot' : undefined}><b><CountUp value={tile.value} format={(n) => fmtNumber(n, lang)} /></b><span>{tile.label}</span></div>)}</div>
         {data.languages.length > 0 && <div className="gh-langs">
           <h3>{t.languages}</h3>
           <div className="lang-bar" aria-hidden="true">{data.languages.map((l, i) => <i key={l.name} style={{ flexGrow: l.count / total, background: LANG_COLORS[i % LANG_COLORS.length] }} />)}</div>
@@ -71,7 +63,7 @@ export default function GitHubStats({ lang, showRepos = true }: { lang: Lang; sh
           <h3>{t.latest}</h3>
           <ul>{data.repos.map((r) => <li key={r.name}><a href={r.url} target="_blank" rel="noreferrer"><b>{r.name}</b><span>{r.description || '—'}</span><small>{r.language && <em>{r.language}</em>}<Star size={12} aria-hidden="true" />{r.stars}</small></a></li>)}</ul>
         </div>}
-        <p className="gh-foot">{t.updated}: {new Date(data.updatedAt).toLocaleString(locale(lang))} · {source}<br />{scope} {t.publicOnly}</p>
+        <p className="gh-foot">{t.updated}: {new Date(data.updatedAt).toLocaleString(locale(lang))} · {source}<br />{t.publicOnly}</p>
       </>}
     </section>
   )
