@@ -7,7 +7,7 @@ type J = unknown
 type Obj = Record<string, J>
 const SITE = (process.env.NEXT_PUBLIC_SITE_URL || 'https://ahmed4k4.vercel.app').replace(/\/$/, '')
 const uid = () => Math.random().toString(36).slice(2, 8)
-const HUMAN: Record<string, string> = { fullPdf: 'Comprehensive CV · PDF', fullDocx: 'Comprehensive CV · Word', webPdf: 'Web CV · PDF', webDocx: 'Web CV · Word', embeddedPdf: 'Embedded CV · PDF', embeddedDocx: 'Embedded CV · Word', gallery: 'Project gallery · WebP images', stage: 'Project stage', categoryId: 'Category', caseStudy: 'Case study', cv: 'CV / Resume file', nickname: 'Navbar display name', photo: 'Profile photo', url: 'URL', seo: 'SEO', mode: 'Default theme mode', blueprint: 'Blueprint details (ruler, title block, traces)', motion: 'Animation level', font: 'Display font', group: 'Link group' }
+const HUMAN: Record<string, string> = { bg: 'Background (dominant)', surface: 'Cards & panels', text: 'Text', brand: 'Primary color', accent: 'Secondary color', fullPdf: 'Comprehensive CV · PDF', fullDocx: 'Comprehensive CV · Word', webPdf: 'Web CV · PDF', webDocx: 'Web CV · Word', embeddedPdf: 'Embedded CV · PDF', embeddedDocx: 'Embedded CV · Word', gallery: 'Project gallery · WebP images', stage: 'Project stage', categoryId: 'Category', caseStudy: 'Case study', cv: 'CV / Resume file', nickname: 'Navbar display name', photo: 'Profile photo', url: 'URL', seo: 'SEO', mode: 'Default theme mode', blueprint: 'Blueprint details (ruler, title block, traces)', motion: 'Animation level', font: 'Display font', group: 'Link group' }
 const label = (k: string) => HUMAN[k] ?? k.replace(/([A-Z])/g, ' $1').replace(/^./, (c) => c.toUpperCase())
 const OPTS: Record<string, string[]> = { status: ['draft', 'published'], stage: ['built', 'prototype', 'in-development'], group: ['personal', 'archai'], font: ['sans', 'serif', 'mono'], motion: ['full', 'reduced'], mode: ['system', 'dark', 'light'] }
 const isBi = (v: J): v is { en: string; ar: string } => !!v && typeof v === 'object' && !Array.isArray(v) && Object.keys(v).sort().join() === 'ar,en'
@@ -20,7 +20,7 @@ const titleOf = (o: J): string => {
   for (const k of ['title', 'name', 'label', 'role', 'company']) { const v = r[k]; if (typeof v === 'string' && v) return v; if (isBi(v) && v.en) return v.en }
   return typeof r.id === 'string' ? r.id : 'Item'
 }
-const PRESETS: [string, string, string][] = [['Signal', '#ff4d1a', '#2dd4d4'], ['Violet', '#7c5cff', '#22d3ee'], ['Lime', '#9be15d', '#00b3a4'], ['Rose', '#ff3d81', '#ffb703']]
+const PRESETS: [string, string, string, string, string, string][] = [['Brass & Graphite', '#E8B04A', '#5AA9A0', '#0F1115', '#171A20', '#E9E7E1'], ['Forest Ink', '#7FD1A0', '#E2B857', '#0C1512', '#13211B', '#E6EEE9'], ['Slate Blue', '#6F9BFF', '#F2A65A', '#0E1320', '#161D2E', '#E8ECF6'], ['Oxide', '#E5714C', '#8FB8C9', '#14100F', '#1E1816', '#F0E9E4']]
 
 async function toWebp(file: File): Promise<Blob> {
   const bmp = await createImageBitmap(file); const k = Math.min(1, 1400 / bmp.width)
@@ -99,7 +99,7 @@ function Node({ k, v, on, cats, proto }: { k: string; v: J; on: (v: J) => void; 
   if (typeof v === 'string') {
     if (k === 'photo' || k === 'cv' || /^(full|web|embedded)(Pdf|Docx)$/.test(k)) return <Media k={k} v={v} on={on} />
     if (OPTS[k] || k === 'categoryId') return <label className="field"><span className="lbl">{label(k)}</span><select value={v} onChange={(e) => on(e.target.value)}>{(k === 'categoryId' ? cats : OPTS[k]).map((o) => <option key={o}>{o}</option>)}</select></label>
-    if (k === 'brand' || k === 'accent') return <label className="field"><span className="lbl">{label(k)}</span><span className="color"><input type="color" value={v} onChange={(e) => on(e.target.value)} /><input value={v} onChange={(e) => on(e.target.value)} spellCheck={false} /></span></label>
+    if (['brand', 'accent', 'bg', 'surface', 'text'].includes(k)) return <label className="field"><span className="lbl">{label(k)}</span><span className="color"><input type="color" value={v} onChange={(e) => on(e.target.value)} /><input value={v} onChange={(e) => on(e.target.value)} spellCheck={false} /></span></label>
     if (v.length > 70 || /bio|summary|problem|solution|architecture|result|description/.test(k)) return <label className="field wide"><span className="lbl">{label(k)}</span><textarea rows={3} value={v} onChange={(e) => on(e.target.value)} /></label>
     return <label className="field"><span className="lbl">{label(k)}</span><input value={v} onChange={(e) => on(e.target.value)} /></label>
   }
@@ -173,7 +173,7 @@ function Preview({ d }: { d: Content }) {
 const SECTIONS: { id: string; label: string; icon: ReactNode; key?: keyof Content; group: string; hint?: string }[] = [
   { id: 'overview', label: 'Overview', icon: <LayoutDashboard size={17} />, group: '' },
   { id: 'identity', label: 'Profile & About', icon: <User size={17} />, key: 'identity', group: 'Site', hint: 'Navbar display name (nickname), name, role, bio, photo, CV and contact email.' },
-  { id: 'theme', label: 'Theme Studio', icon: <Palette size={17} />, key: 'theme', group: 'Site', hint: 'Colors, default mode, display font, motion level and blueprint details.' },
+  { id: 'theme', label: 'Theme Studio', icon: <Palette size={17} />, key: 'theme', group: 'Site', hint: 'Five site colors (background, surface, text, primary, secondary), default mode, font and motion level.' },
   { id: 'seo', label: 'SEO', icon: <Search size={17} />, key: 'seo', group: 'Site', hint: 'Page title and description used by search engines.' },
   { id: 'nav', label: 'Sections & Navigation', icon: <Menu size={17} />, key: 'nav', group: 'Site', hint: 'Order, rename and show/hide the sections of the site.' },
   { id: 'links', label: 'Links & Social', icon: <Link2 size={17} />, key: 'links', group: 'Site', hint: 'Shown in the footer, split between you and Archai.' },
@@ -237,7 +237,7 @@ function Studio({ initial, onSignOut }: { initial: Content; onSignOut?: () => vo
               </div>
             )}
             {tab === 'media' && <MediaLib />}
-            {tab === 'theme' && <div className="card"><div className="row2"><span className="lbl">Quick palettes</span>{PRESETS.map(([n, b, ac]) => <button type="button" key={n} onClick={() => setD((x) => ({ ...x, theme: { ...x.theme, brand: b, accent: ac } }))}><i className="sw" style={{ background: b }} /><i className="sw" style={{ background: ac }} />{n}</button>)}</div></div>}
+            {tab === 'theme' && <div className="card"><div className="row2"><span className="lbl">Quick palettes</span>{PRESETS.map(([n, b, ac, bg, sf, tx]) => <button type="button" key={n} onClick={() => setD((x) => ({ ...x, theme: { ...x.theme, brand: b, accent: ac, bg, surface: sf, text: tx } }))}><i className="sw" style={{ background: bg }} /><i className="sw" style={{ background: b }} /><i className="sw" style={{ background: ac }} />{n}</button>)}</div></div>}
             {sec.key && <div className="card"><div className="grid"><Node k={sec.key} v={d[sec.key]} cats={cats} proto={(content as unknown as Record<string, J>)[sec.key] instanceof Array ? ((content as unknown as Record<string, J[]>)[sec.key][0]) : undefined} on={(v) => setD((s) => ({ ...s, [sec.key as string]: v }) as Content)} /></div></div>}
           </div>
           {split && <Preview d={d} />}

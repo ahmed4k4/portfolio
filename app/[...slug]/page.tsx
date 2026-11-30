@@ -1,10 +1,13 @@
 import type { Metadata } from 'next'
+import { notFound } from 'next/navigation'
 import { content, tr } from '../../src/core/src'
 import { fetchPublished } from '../../lib/remote'
 import ClientOnlyPortfolio from '../../components/ClientOnlyPortfolio'
+import HomeView from '../../components/HomeView'
 import SpecialtyPage, { type SpecialtyView } from '../../components/SpecialtyPage'
+import CaseStudyPage from '../../components/CaseStudyPage'
 
-type Props = { params: Promise<{ slug: string[] }> }
+type Props = { params: Promise<{ slug: string[] }>; searchParams?: Promise<Record<string, string | string[] | undefined>> }
 const siteBase = () => process.env.NEXT_PUBLIC_SITE_URL || content.seo.siteUrl || 'https://ahmed4k4.vercel.app'
 
 const specialtyViews: SpecialtyView[] = ['web', 'embedded', 'ai', 'projects', 'cv']
@@ -48,14 +51,20 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   }
 }
 
-export default async function Page({ params }: Props) {
+export default async function Page({ params, searchParams }: Props) {
   const { slug } = await params
-  const initialLang = slug[0] === 'ar' ? 'ar' : 'en'
-  const view = specialtyViews.includes(slug[1] as SpecialtyView) ? slug[1] as SpecialtyView : undefined
-  if (view) {
-    const active = await fetchPublished() ?? content
-    return <SpecialtyPage lang={initialLang} view={view} data={active} />
+  if (slug[0] !== 'en' && slug[0] !== 'ar') notFound()
+  const lang = slug[0] === 'ar' ? 'ar' : 'en'
+  const active = await fetchPublished() ?? content
+  if (slug.length === 1) {
+    const preview = searchParams ? 'preview' in await searchParams : false
+    return preview ? <ClientOnlyPortfolio initialLang={lang} initial={active} /> : <HomeView lang={lang} data={active} />
   }
-  const initialProject = slug[1] === 'work' ? slug[2] : undefined
-  return <ClientOnlyPortfolio initialLang={initialLang} initialProject={initialProject}/>
+  const view = specialtyViews.includes(slug[1] as SpecialtyView) ? slug[1] as SpecialtyView : undefined
+  if (view && slug.length === 2) return <SpecialtyPage lang={lang} view={view} data={active} />
+  if (slug[1] === 'work' && slug.length === 3) {
+    const project = active.projects.find((p) => p.id === slug[2] && p.status === 'published')
+    if (project) return <CaseStudyPage lang={lang} data={active} project={project} />
+  }
+  notFound()
 }

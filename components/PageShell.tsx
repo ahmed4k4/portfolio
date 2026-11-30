@@ -1,0 +1,23 @@
+import type { ReactNode } from 'react'
+import type { Content, Lang } from '../src/core/src'
+import { themeCss, tr } from '../src/core/src'
+import SiteHeader, { type NavView } from './SiteHeader'
+import SiteFooter from './SiteFooter'
+import { RevealOnScroll } from './Motion'
+
+/** The one layout every route uses: theme tokens, sticky header, main column and footer. */
+export default function PageShell({ lang, data, active, otherPath = '', children }: {
+  lang: Lang; data: Content; active: NavView; otherPath?: string; children: ReactNode
+}) {
+  return (
+    <div className="shell" id="top">
+      <style>{themeCss(data.theme)}</style>
+      <a className="skip-link" href="#main">{lang === 'ar' ? 'تخطي إلى المحتوى' : 'Skip to content'}</a>
+      <SiteHeader lang={lang} nickname={tr(data.identity.nickname, lang)} name={tr(data.identity.name, lang)} photo={data.identity.photo || '/uploads/profile.webp'} active={active} otherPath={otherPath} />
+      <div className="progress" aria-hidden="true" />
+      <RevealOnScroll />
+      <main className="main" id="main">{children}</main>
+      <SiteFooter lang={lang} data={data} />
+    </div>
+  )
+}

@@ -1,7 +1,12 @@
-import { ArrowLeft, ArrowRight, ArrowUpRight, Download, FileText, Github } from 'lucide-react'
-import type { Content, Lang, Project } from '../src/core/src'
-import { tr, themeCss } from '../src/core/src'
-import SiteHeader from './SiteHeader'
+import Link from 'next/link'
+import { ArrowUpRight, Download, FileText, Github } from 'lucide-react'
+import type { Content, Lang } from '../src/core/src'
+import { tr } from '../src/core/src'
+import PageShell from './PageShell'
+import ProjectCard from './ProjectCard'
+import { toCard } from '../lib/cards'
+import GitHubStats from './GitHubStats'
+import { ui } from '../lib/ui'
 
 export type SpecialtyView = 'web' | 'embedded' | 'ai' | 'projects' | 'cv'
 
@@ -40,152 +45,96 @@ const TEXT = {
   },
 } as const
 
-const PROJECT_ART: Record<string, string> = {
-  'archai-hub': '/projects/work-archai-hub.svg',
-  'secure-lms': '/projects/work-lms.svg',
-  'archai-pos-print': '/projects/work-pos.svg',
-  'archai-nfc': '/projects/work-nfc.svg',
-  'pc-build-ai': '/projects/work-pc-builder.svg',
-  'network-monitor': '/projects/work-network-monitor.svg',
-  'smart-home-platform': '/projects/work-smart-home.svg',
-  'fire-fighting-robot': '/projects/work-fire-fighting.svg',
-  'interactive-robot': '/projects/work-robotics.svg',
-  'line-follower-robot': '/projects/work-robotics.svg',
-  'robotic-arm': '/projects/work-robotics.svg',
-  'python-ai-api': '/projects/work-python-ai-api.svg',
-  'web-chat-application': '/projects/work-chat.svg',
-  'online-exam-quiz-platform': '/projects/work-exam.svg',
-  'cv-portfolio-websites': '/projects/work-cv-portfolio.svg',
-  'quran-reading-audio-site': '/projects/work-quran-site.svg',
-  'restaurant-websites': '/projects/work-restaurant.svg',
-  'early-ecommerce-storefronts': '/projects/work-ecommerce-legacy.svg',
-}
-
 const cvDownload = (value: string) => {
   if (value.startsWith('/cv/')) return `/api/cv/${encodeURIComponent(value.split('/').pop() || '')}`
   try { const url = new URL(value); url.searchParams.set('download', decodeURIComponent(url.pathname.split('/').pop() || 'cv-file')); return url.toString() }
   catch { return value }
 }
 
-const CV_FILES = (lang: Lang, files: Content['cvFiles']) => [
-  { key: 'full', title: lang === 'ar' ? TEXT.ar.fullCv : TEXT.en.fullCv, desc: lang === 'ar' ? TEXT.ar.fullDesc : TEXT.en.fullDesc, pdf: cvDownload(files.fullPdf), docx: cvDownload(files.fullDocx), type: 'COMPREHENSIVE ENGINEERING' },
-  { key: 'web', title: lang === 'ar' ? TEXT.ar.webCv : TEXT.en.webCv, desc: lang === 'ar' ? TEXT.ar.webDesc : TEXT.en.webDesc, pdf: cvDownload(files.webPdf), docx: cvDownload(files.webDocx), type: 'WEB / FULL-STACK' },
-  { key: 'embedded', title: lang === 'ar' ? TEXT.ar.embeddedCv : TEXT.en.embeddedCv, desc: lang === 'ar' ? TEXT.ar.embeddedDesc : TEXT.en.embeddedDesc, pdf: cvDownload(files.embeddedPdf), docx: cvDownload(files.embeddedDocx), type: 'EMBEDDED / IoT' },
-]
-
-function Stage({ project, lang }: { project: Project; lang: Lang }) {
-  const t = TEXT[lang]
-  const label = project.stage === 'built' ? t.built : project.stage === 'prototype' ? t.prototype : t.development
-  return <span className={`sp-stage sp-stage--${project.stage}`}>{label}</span>
-}
-
-function ProjectCard({ project, lang, index }: { project: Project; lang: Lang; index: number }) {
-  const t = TEXT[lang]
-  const gallery = project.gallery?.length ? project.gallery : PROJECT_ART[project.id] ? [PROJECT_ART[project.id]] : []
-  return (
-    <article className="sp-project-card">
-      <div className="sp-project-top"><span className="sp-index">{String(index + 1).padStart(2, '0')} / PROJECT</span><Stage project={project} lang={lang} /></div>
-      <div className="sp-project-art">{gallery.length ? <div className="sp-gallery">{gallery.slice(0, 3).map((src, i) => <img key={src} src={src} alt={`${tr(project.title, lang)} ${i === 0 ? 'project visual' : i === 1 ? 'architecture diagram' : 'workflow diagram'}`} loading="lazy" />)}</div> : <div className={`sp-art-fallback sp-art-${project.categoryId}`}><span>AHMED4K4 / {project.categoryId.toUpperCase()}</span><b>{tr(project.title, lang)}</b><i>ENGINEERING CASE STUDY</i></div>}</div>
-      <p className="sp-category">{project.categoryId.toUpperCase()}</p>
-      <h2>{tr(project.title, lang)}</h2>
-      <p className="sp-summary">{tr(project.summary, lang)}</p>
-      <div className="sp-project-detail">
-        <div><b>{t.problem}</b><p>{tr(project.caseStudy.problem, lang)}</p></div>
-        <div><b>{t.solution}</b><p>{tr(project.caseStudy.solution, lang)}</p></div>
-        <div><b>{t.role}</b><p>{tr(project.caseStudy.role, lang)}</p></div>
-        <div><b>{t.architecture}</b><p>{tr(project.caseStudy.architecture, lang)}</p></div>
-        <div><b>{t.result}</b><p>{tr(project.caseStudy.result, lang)}</p></div>
-      </div>
-      <div className="sp-tags" aria-label={t.stack}>{project.tags.map((tag) => <span key={tag}>{tag}</span>)}</div>
-      <div className="sp-actions">
-        <a className="sp-link sp-link--primary" href={`/${lang}/work/${project.id}`}>{t.caseStudy} <ArrowUpRight size={16} /></a>
-        {project.url && project.url !== '#' ? <a className="sp-link" href={project.url} target="_blank" rel="noreferrer">{t.repository} <Github size={15} /></a> : <span className="sp-muted-link">{t.noRepo}</span>}
-      </div>
-    </article>
-  )
+const CV_FILES = (lang: Lang, files: Content['cvFiles']) => {
+  const x = TEXT[lang]
+  return [
+    { key: 'full', title: x.fullCv, desc: x.fullDesc, pdf: cvDownload(files.fullPdf), docx: cvDownload(files.fullDocx), type: lang === 'ar' ? 'شاملة' : 'Comprehensive' },
+    { key: 'web', title: x.webCv, desc: x.webDesc, pdf: cvDownload(files.webPdf), docx: cvDownload(files.webDocx), type: 'Web / Full-Stack' },
+    { key: 'embedded', title: x.embeddedCv, desc: x.embeddedDesc, pdf: cvDownload(files.embeddedPdf), docx: cvDownload(files.embeddedDocx), type: 'Embedded / IoT' },
+  ]
 }
 
 export default function SpecialtyPage({ lang, view, data }: { lang: Lang; view: SpecialtyView; data: Content }) {
   const t = TEXT[lang]
-  const dir = lang === 'ar' ? 'rtl' : 'ltr'
-  const allProjects = data.projects.filter((p) => p.status === 'published')
+  const common = ui(lang)
+  const all = data.projects.filter((p) => p.status === 'published')
   const projects = view === 'web'
-    ? allProjects.filter((p) => p.categoryId === 'web' || p.tags.some((tag) => ['Web Integration', 'Web Product', 'Conversational UI'].includes(tag)))
+    ? all.filter((p) => p.categoryId === 'web' || p.tags.some((tag) => ['Web Integration', 'Web Product', 'Conversational UI'].includes(tag)))
     : view === 'embedded'
-      ? allProjects.filter((p) => ['embedded', 'hardware', 'robotics'].includes(p.categoryId) || p.tags.includes('Embedded Integration'))
+      ? all.filter((p) => ['embedded', 'hardware', 'robotics'].includes(p.categoryId) || p.tags.includes('Embedded Integration'))
       : view === 'ai'
-        ? allProjects.filter((p) => p.categoryId === 'ai' || p.tags.some((tag) => ['AI Integration', 'Machine Learning', 'Computer Vision'].includes(tag)))
-        : allProjects
-  const titles = {
-    web: [t.webTitle, t.webSub, 'WEB / FULL-STACK'],
-    embedded: [t.embeddedTitle, t.embeddedSub, 'EMBEDDED / IoT / ROBOTICS'],
-    ai: [t.aiTitle, t.aiSub, 'AI / AUTOMATION / EDGE'],
-    projects: [t.projectsTitle, t.projectsSub, 'SELECTED ENGINEERING WORK'],
-    cv: [t.cvsTitle, t.cvsText, 'CV / DOWNLOAD CENTER'],
-  } as const
-  const [title, subtitle, overline] = titles[view]
+        ? all.filter((p) => p.categoryId === 'ai' || p.tags.some((tag) => ['AI Integration', 'Machine Learning', 'Computer Vision'].includes(tag)))
+        : all
+  const heading = {
+    web: [t.webTitle, t.webSub], embedded: [t.embeddedTitle, t.embeddedSub], ai: [t.aiTitle, t.aiSub], projects: [t.projectsTitle, t.projectsSub], cv: [t.cvsTitle, t.cvsText],
+  }[view]
   const rAndD = view === 'ai'
     ? data.roadmap.filter((r) => ['edge-ai-rover', 'edge-vision-inspection', 'esp32-ai-voice-terminal', 'assistive-vision-audio-device'].includes(r.id))
     : view === 'embedded'
       ? data.roadmap.filter((r) => ['uav-autopilot', 'iiot-maintenance', 'smart-energy', 'warehouse-agv', 'mini-scada', 'can-logger', 'offline-attendance-terminal', 'smart-greenhouse', 'logic-analyzer', 'ros2-fleet'].includes(r.id))
       : []
-  const technologies = [...new Set(projects.flatMap((p) => p.tags))]
-  const projectsHref = `/${lang}/projects`
+  const technologies = new Set(projects.flatMap((p) => p.tags)).size
+  const categoryName = (id: string) => { const k = data.categories.find((x) => x.id === id); return k ? tr(k.name, lang) : id }
 
   return (
-    <div className="sp-shell" dir={dir}>
-      <style>{themeCss(data.theme)}</style>
-      <SiteHeader lang={lang} nickname={tr(data.identity.nickname, lang)} name={tr(data.identity.name, lang)} photo={data.identity.photo || '/uploads/profile.webp'} active={view} projectPath={`/${view}`} />
-
-      <main className="sp-main">
-        <section className="sp-hero">
-          <div className="sp-hero-copy">
-            <p className="sp-eyebrow"><i />{t.eyebrow} / {overline}</p>
-            <h1>{title}</h1>
-            <p className="sp-hero-sub">{subtitle}</p>
-            {view === 'ai' && <p className="sp-ai-note">{t.aiNote}</p>}
-            <div className="sp-hero-actions">
-              <a className="sp-button sp-button--solid" href={view === 'projects' ? `/${lang}/cv` : projectsHref}>{view === 'projects' ? t.cv : t.allWork} <ArrowUpRight size={17} /></a>
-              <a className="sp-button" href="https://github.com/ahmed4k4" target="_blank" rel="noreferrer">{t.github} <Github size={16} /></a>
-            </div>
+    <PageShell lang={lang} data={data} active={view} otherPath={`/${view}`}>
+      <div className="page">
+        <header className="page-head">
+          <h1>{heading[0]}</h1>
+          <p className="lead measure">{heading[1]}</p>
+          {view === 'ai' && <p className="note">{t.aiNote}</p>}
+          {view !== 'cv' && (
+            <dl className="facts">
+              <div><dt>{t.project}</dt><dd>{projects.length}</dd></div>
+              <div><dt>{t.technologies}</dt><dd>{technologies}</dd></div>
+              <div><dt>{lang === 'ar' ? 'مهارة تقنية' : 'Technical skills'}</dt><dd>{data.skills.length}</dd></div>
+            </dl>
+          )}
+          <div className="cta-row">
+            <Link className="btn btn-primary" href={view === 'projects' ? `/${lang}/cv` : `/${lang}/projects`}>{view === 'projects' ? t.cv : t.allWork}<ArrowUpRight size={16} aria-hidden="true" /></Link>
+            <a className="btn btn-ghost" href="https://github.com/ahmed4k4" target="_blank" rel="noreferrer"><Github size={16} aria-hidden="true" />{t.github}</a>
           </div>
-          <div className="sp-hero-metrics">
-            <div><b>{projects.length}</b><span>{t.project}</span></div>
-            <div><b>{technologies.length}</b><span>{t.technologies}</span></div>
-            <div><b>{data.skills.length}</b><span>{lang === 'ar' ? 'مهارة تقنية' : 'Technical skills'}</span></div>
-          </div>
-        </section>
+        </header>
 
         {view === 'cv' ? (
-          <section className="sp-cv-section">
-            <div className="sp-section-heading"><span>01 / CV VERSIONS</span><h2>{t.cvsTitle}</h2><p>{t.cvsText}</p></div>
-            <div className="sp-cv-grid">
-              {CV_FILES(lang, data.cvFiles).map((cv, index) => (
-                <article className="sp-cv-card" key={cv.key}>
-                  <div className="sp-cv-art"><FileText size={42} strokeWidth={1.2} /><span>0{index + 1}</span></div>
-                  <p className="sp-category">{cv.type}</p>
-                  <h2>{cv.title}</h2>
-                  <p>{cv.desc}</p>
-                  <div className="sp-cv-downloads"><a className="sp-link sp-link--primary" href={cv.pdf} download>{t.download} <Download size={17} /></a><a className="sp-link" href={cv.docx} download>DOCX <Download size={15} /></a></div>
-                </article>
-              ))}
-            </div>
-            <p className="sp-word-note"><FileText size={18} /><span>{lang === 'ar' ? 'كل نسخة متاحة بصيغتي PDF وWord القابل للتعديل.' : 'Every CV version is available in PDF and editable Word format.'}</span></p>
+          <section className="section" aria-label={t.cvsTitle}>
+            <div className="grid grid-cards">{CV_FILES(lang, data.cvFiles).map((cv) => (
+              <article className="card cv-card rv" key={cv.key}>
+                <span className="icon-box"><FileText size={22} strokeWidth={1.5} aria-hidden="true" /></span>
+                <p className="muted">{cv.type}</p><h2>{cv.title}</h2><p>{cv.desc}</p>
+                <div className="cta-row">
+                  <a className="btn btn-primary" href={cv.pdf} download>{t.download}<Download size={16} aria-hidden="true" /></a>
+                  <a className="btn btn-ghost" href={cv.docx} download>DOCX<Download size={15} aria-hidden="true" /></a>
+                </div>
+              </article>
+            ))}</div>
+            <p className="note">{lang === 'ar' ? 'كل نسخة متاحة بصيغتي PDF وWord القابل للتعديل، ومكتوبة بتنسيق متوافق مع أنظمة ATS.' : 'Every version is available as PDF and editable Word, formatted to be ATS-friendly.'}</p>
           </section>
         ) : (
           <>
-            <section className="sp-project-section">
-              <div className="sp-section-heading"><span>01 / {view === 'ai' ? 'AI PROJECTS' : view === 'web' ? 'WEB SYSTEMS' : view === 'embedded' ? 'FIRMWARE & HARDWARE' : 'PROJECT INDEX'}</span><h2>{view === 'web' ? t.webTitle : view === 'embedded' ? t.embeddedTitle : view === 'ai' ? t.aiTitle : t.projectsTitle}</h2><p>{lang === 'ar' ? `يتم عرض ${projects.length} مشروعًا من سجل الأعمال الحالي، مع توضيح مرحلة كل مشروع والتقنيات المستخدمة.` : `${projects.length} entries from the current portfolio catalogue, with each project's delivery stage and technology stack clearly identified.`}</p></div>
-              <div className="sp-project-grid">{projects.map((project, index) => <ProjectCard key={project.id} project={project} lang={lang} index={index} />)}</div>
+            {view === 'projects' && <section className="section"><GitHubStats lang={lang} /></section>}
+            <section className="section" aria-label={heading[0]}>
+              <p className="muted section-count">{lang === 'ar' ? `${projects.length} مشروعًا من سجل الأعمال الحالي.` : `${projects.length} projects from the current catalogue.`}</p>
+              <div className="grid grid-projects">{projects.map((p, i) => <ProjectCard key={p.id} project={toCard(p, lang)} lang={lang} categoryName={categoryName(p.categoryId)} priority={i < 2} />)}</div>
             </section>
             {rAndD.length > 0 && (
-              <section className="sp-rnd-section">
-                <div className="sp-section-heading"><span>02 / RESEARCH & DEVELOPMENT</span><h2>{t.researchTitle}</h2><p>{t.researchText}</p></div>
-                <div className="sp-rnd-grid">{rAndD.map((item, index) => (
-                  <article className="sp-rnd-card" key={item.id}>
-                    <div className="sp-project-top"><span className="sp-index">R&D / {String(index + 1).padStart(2, '0')}</span><span className="sp-stage sp-stage--planned">{t.research}</span></div>
+              <section className="section">
+                <div className="section-head"><h2>{t.researchTitle}</h2><p>{t.researchText}</p></div>
+                <div className="grid grid-cards">{rAndD.map((item) => (
+                  <article className="card roadmap rv" key={item.id}>
+                    <span className="stage" data-stage="planned">{t.research}</span>
                     <h3>{tr(item.title, lang)}</h3><p>{tr(item.summary, lang)}</p>
-                    <dl><div><dt>{lang === 'ar' ? 'مستوى التحدي' : 'Engineering level'}</dt><dd>{tr(item.level, lang)}</dd></div><div><dt>{t.stack}</dt><dd>{tr(item.stack, lang)}</dd></div><div><dt>{lang === 'ar' ? 'محاور التطوير' : 'Engineering focus'}</dt><dd>{tr(item.focus, lang)}</dd></div><div><dt>{lang === 'ar' ? 'المخرجات المستهدفة' : 'Target deliverables'}</dt><dd>{tr(item.deliverables, lang)}</dd></div></dl>
+                    <dl>
+                      <div><dt>{lang === 'ar' ? 'مستوى التحدي' : 'Engineering level'}</dt><dd>{tr(item.level, lang)}</dd></div>
+                      <div><dt>{t.stack}</dt><dd>{tr(item.stack, lang)}</dd></div>
+                      <div><dt>{lang === 'ar' ? 'محاور التطوير' : 'Engineering focus'}</dt><dd>{tr(item.focus, lang)}</dd></div>
+                    </dl>
                   </article>
                 ))}</div>
               </section>
@@ -193,12 +142,14 @@ export default function SpecialtyPage({ lang, view, data }: { lang: Lang; view: 
           </>
         )}
 
-        <section className="sp-bottom-cta">
-          <div><span>AHMED4K4 / ENGINEERING</span><h2>{lang === 'ar' ? 'نبني أنظمة متكاملة من الواجهة إلى الهاردوير.' : 'Engineering complete systems — from interface to hardware.'}</h2></div>
-          <div className="sp-bottom-links"><a href={`/${lang}/cv`}>{t.cv} <ArrowUpRight size={16} /></a><a href={`/${lang}/projects`}>{t.allWork} <ArrowUpRight size={16} /></a><a href={`mailto:${data.identity.email}`}>{t.contact} <ArrowUpRight size={16} /></a></div>
+        <section className="section cta-band rv">
+          <h2>{lang === 'ar' ? 'نبني أنظمة متكاملة من الواجهة إلى الهاردوير.' : 'Complete systems, from the interface to the hardware.'}</h2>
+          <div className="cta-row">
+            <a className="btn btn-primary" href={`mailto:${data.identity.email}`}>{common.email}</a>
+            <Link className="btn btn-ghost" href={`/${lang}/cv`}>{t.cv}</Link>
+          </div>
         </section>
-      </main>
-      <footer className="sp-footer"><span>© {new Date().getFullYear()} {tr(data.identity.name, lang)} · Ahmed4k4</span><span>{t.location}</span><a href={`/${lang}`}>{t.back} {lang === 'ar' ? <ArrowLeft size={14} /> : <ArrowRight size={14} />}</a></footer>
-    </div>
+      </div>
+    </PageShell>
   )
 }

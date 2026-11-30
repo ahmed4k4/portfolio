@@ -1,6 +1,9 @@
 'use client'
-import PortfolioClient from './PortfolioClient'
-import type { Lang } from '../src/core/src'
-export default function ClientOnlyPortfolio({ initialLang, initialProject }: { initialLang: Lang; initialProject?: string }) {
-  return <PortfolioClient initialLang={initialLang} initialProject={initialProject}/>
+import dynamic from 'next/dynamic'
+import type { Content, Lang } from '../src/core/src'
+
+// Loaded only inside the admin Studio preview, so normal visitors never download the site content bundle.
+const PreviewHome = dynamic(() => import('./PortfolioClient'), { ssr: false })
+export default function ClientOnlyPortfolio({ initialLang, initial }: { initialLang: Lang; initial?: Content }) {
+  return <PreviewHome initialLang={initialLang} initial={initial} />
 }
