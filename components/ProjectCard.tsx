@@ -9,7 +9,7 @@ export default function ProjectCard({ project, lang, categoryName, priority = fa
   const t = ui(lang)
   const hasRepo = project.url && project.url !== '#'
   return (
-    <article className="card project rv">
+    <article className="card project tilt rv">
       <Link className="project-cover" href={`/${lang}/work/${project.id}`} tabIndex={-1} aria-hidden="true">
         {project.cover ? <img src={project.cover} alt="" loading={priority ? 'eager' : 'lazy'} decoding="async" width={640} height={360} /> : <span>{project.title}</span>}
       </Link>

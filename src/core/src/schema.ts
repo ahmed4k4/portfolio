@@ -4,7 +4,7 @@ const id = z.string().min(1)
 const color = z.string().regex(/^#[0-9a-fA-F]{6}$/, 'must be #RRGGBB')
 export const ContentSchema = z.object({
   identity: z.object({ nickname: i18n.default({ en: '', ar: '' }), name: i18n, role: i18n, tagline: i18n, bio: i18n, photo: z.string(), email: z.string(), cv: z.string(), handle: z.string().default('') }),
-  theme: z.object({ brand: color, accent: color, bg: color.default('#0F1115'), surface: color.default('#171A20'), text: color.default('#E9E7E1'), font: z.enum(['sans', 'serif', 'mono']), motion: z.enum(['full', 'reduced']), blueprint: z.boolean(), mode: z.enum(['system', 'dark', 'light']) }),
+  theme: z.object({ brand: color, accent: color, bg: color.default('#07111D'), surface: color.default('#0D1B2C'), text: color.default('#EDF6FF'), font: z.enum(['sans', 'serif', 'mono']), motion: z.enum(['full', 'reduced']), blueprint: z.boolean(), mode: z.enum(['system', 'dark', 'light']) }),
   seo: z.object({ title: i18n, description: i18n, keywords: i18n.default({ en: '', ar: '' }), siteUrl: z.string().default(''), ogImage: z.string().default('/og.png'), googleVerification: z.string().default(''), bingVerification: z.string().default('') }),
   nav: z.array(z.object({ id, label: i18n, visible: z.boolean() })),
   links: z.array(z.object({ label: z.string(), url: z.string(), group: z.enum(['personal', 'archai']) })),

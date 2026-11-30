@@ -20,7 +20,7 @@ export const metadata: Metadata = {
 }
 export const viewport: Viewport = {
   width: 'device-width', initialScale: 1,
-  themeColor: [{ media: '(prefers-color-scheme: dark)', color: '#0f1115' }, { media: '(prefers-color-scheme: light)', color: '#f7f6f2' }],
+  themeColor: [{ media: '(prefers-color-scheme: dark)', color: '#07111d' }, { media: '(prefers-color-scheme: light)', color: '#f7f6f2' }],
 }
 
 // Runs before first paint so language direction and theme are right on every route (no flash, no wrong RTL/LTR).

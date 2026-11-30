@@ -16,10 +16,10 @@ export function GitHubHeroMetrics({ lang, projects }: { lang: Lang; projects: nu
   const t = ui(lang).gh
   const { data } = useGitHubStats()
   const items = [
-    { label: lang === 'ar' ? 'مشروع في الملف' : 'Portfolio projects', value: projects as number | null, static: true },
-    { label: t.repos, value: data?.publicRepositories ?? null, static: false },
+    { label: lang === 'ar' ? 'دراسات حالة في الموقع' : 'Portfolio case studies', value: projects as number | null, static: true },
+    { label: lang === 'ar' ? 'مستودعات GitHub' : 'GitHub repositories', value: data?.publicRepositories ?? null, static: false },
+    { label: data?.commitsTotal != null ? t.commitsAll : t.commits, value: data?.commitsTotal ?? data?.commitsLastYear ?? null, static: false },
     { label: commentsLabel(t, data?.commentsScope), value: data?.publicComments ?? null, static: false },
-    { label: t.followers, value: data?.followers ?? null, static: false },
   ]
   return (
     <div className="readout rv" role="group" aria-label={t.title}>
@@ -40,7 +40,7 @@ export default function GitHubStats({ lang, showRepos = true }: { lang: Lang; sh
     { label: t.followers, value: data.followers },
     { label: t.prs, value: data.pullRequests },
     { label: t.issues, value: data.issues },
-    { label: t.commits, value: data.commitsLastYear },
+    { label: data.commitsTotal !== null ? t.commitsAll : t.commits, value: data.commitsTotal ?? data.commitsLastYear },
     { label: commentsLabel(t, data.commentsScope), value: data.publicComments },
   ] : []
   const total = data?.languages.reduce((sum, l) => sum + l.count, 0) || 1
@@ -66,7 +66,7 @@ export default function GitHubStats({ lang, showRepos = true }: { lang: Lang; sh
           <h3>{t.latest}</h3>
           <ul>{data.repos.map((r) => <li key={r.name}><a href={r.url} target="_blank" rel="noreferrer"><b>{r.name}</b><span>{r.description || '—'}</span><small>{r.language && <em>{r.language}</em>}<Star size={12} aria-hidden="true" />{r.stars}</small></a></li>)}</ul>
         </div>}
-        <p className="gh-foot">{t.updated}: {new Date(data.updatedAt).toLocaleString(locale(lang))} · {source}<br />{scope}</p>
+        <p className="gh-foot">{t.updated}: {new Date(data.updatedAt).toLocaleString(locale(lang))} · {source}<br />{scope} {t.publicOnly}</p>
       </>}
     </section>
   )

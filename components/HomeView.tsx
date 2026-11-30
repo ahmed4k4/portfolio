@@ -4,13 +4,14 @@ import { Download, Mail, MessageCircle } from 'lucide-react'
 import PageShell from './PageShell'
 import WorkSection from './WorkSection'
 import GitHubStats, { GitHubHeroMetrics } from './GitHubStats'
+import { HeroChip } from './Ambient'
 import { toCard } from '../lib/cards'
 import { ui } from '../lib/ui'
 import { Briefcase, GraduationCap, GROUP_ICON, SERVICE_ICON, Sparkles } from './icons'
 import { tr, type Content, type Lang } from '../src/core/src'
 
-const Section = ({ id, title, children }: { id: string; title: string; children: ReactNode }) => (
-  <section id={id} className="section"><div className="section-head rv"><h2>{title}</h2></div>{children}</section>
+const Section = ({ id, title, n, children }: { id: string; title: string; n: number; children: ReactNode }) => (
+  <section id={id} className="section"><div className="section-head rv"><span className="section-no" aria-hidden="true">{String(n).padStart(2, '0')}</span><h2>{title}</h2></div>{children}</section>
 )
 
 /** Decorative circuit traces behind the hero. Static SVG; the pulse is a short CSS dash animation (desktop only). */
@@ -20,6 +21,32 @@ const Traces = () => (
     <g className="traces-pulse"><path d="M0 130H260L310 80H620L670 130H1200" /><path d="M0 300H180L230 350H520L570 300H900L950 250H1200" /><path d="M0 430H420L470 480H800L850 430H1200" /></g>
   </svg>
 )
+
+const STACK = {
+  en: { title: 'Software and hardware, in one stack', text: 'I build the whole path a product takes: the interface people use, the firmware that runs on the device, and the electronics underneath.', layers: [['Interface', 'Next.js · React · TypeScript', 'Dashboards, bilingual web apps, admin tools'], ['Firmware', 'C/C++ · ESP32 · AVR', 'Drivers, protocols, real-time control'], ['Hardware', 'Sensors · Motors · PCB', 'Prototypes, wiring, schematic and board design']] },
+  ar: { title: 'برمجيات وهاردوير في منظومة واحدة', text: 'أبني المسار كاملًا: الواجهة التي يستخدمها الناس، والـfirmware الذي يعمل على الجهاز، والإلكترونيات التي تحته.', layers: [['الواجهة', 'Next.js · React · TypeScript', 'لوحات تحكم وتطبيقات ويب ثنائية اللغة'], ['Firmware', 'C/C++ · ESP32 · AVR', 'درايفرات وبروتوكولات وتحكم لحظي'], ['الهاردوير', 'حساسات · موتورات · PCB', 'نماذج أولية وتوصيلات وتصميم دوائر']] },
+} as const
+
+/** Interactive isometric stack (pure CSS 3D). Rotates with the mouse on desktop, floats gently otherwise. */
+function StackSection({ lang }: { lang: Lang }) {
+  const s = STACK[lang]
+  return (
+    <section className="page section stack" aria-labelledby="stack-title">
+      <div className="stack-copy rv">
+        <h2 id="stack-title">{s.title}</h2>
+        <p className="lead">{s.text}</p>
+        <ul>{s.layers.map(([name, tech, text]) => <li key={name}><b>{name}</b><span>{tech}</span><small>{text}</small></li>)}</ul>
+      </div>
+      <div className="iso rv" aria-hidden="true">
+        <div className="iso-scene">
+          <div className="iso-layer iso-hw"><i /><i /><i /><i /><em>{s.layers[2][0]}</em></div>
+          <div className="iso-layer iso-fw"><i /><i /><i /><i /><em>{s.layers[1][0]}</em></div>
+          <div className="iso-layer iso-ui"><i /><i /><i /><em>{s.layers[0][0]}</em></div>
+        </div>
+      </div>
+    </section>
+  )
+}
 
 /** Server-rendered overview. Only the filter, the live GitHub numbers and the reveal observer ship JS. */
 export default function HomeView({ lang, data: c }: { lang: Lang; data: Content }) {
@@ -100,19 +127,21 @@ export default function HomeView({ lang, data: c }: { lang: Lang; data: Content 
             </div>
           </div>
           {c.identity.photo && (
-            <figure className="portrait">
+            <figure className="portrait tilt">
               <img src={c.identity.photo} alt={tr(c.identity.name, lang)} width={900} height={1193} fetchPriority="high" decoding="async" />
               {chips.map((x, i) => <span key={x} className={`float-chip float-chip-${i + 1}`} aria-hidden="true">{x}</span>)}
+              <HeroChip />
             </figure>
           )}
           <GitHubHeroMetrics lang={lang} projects={published.length} />
         </section>
       </div>
       <div className="marquee" aria-hidden="true"><div className="marquee-track">{[...marquee, ...marquee].map((n, i) => <span key={i}>{n}</span>)}</div></div>
+      <StackSection lang={lang} />
       <div className="page">
-        {items.map((n) => (
+        {items.map((n, i) => (
           <div key={n.id}>
-            <Section id={n.id} title={tr(n.label, lang)}>{blocks[n.id]()}</Section>
+            <Section id={n.id} n={i + 1} title={tr(n.label, lang)}>{blocks[n.id]()}</Section>
             {n.id === 'work' && <section className="section" id="github"><GitHubStats lang={lang} /></section>}
           </div>
         ))}

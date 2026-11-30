@@ -4,6 +4,8 @@ import { themeCss, tr } from '../src/core/src'
 import SiteHeader, { type NavView } from './SiteHeader'
 import SiteFooter from './SiteFooter'
 import { RevealOnScroll } from './Motion'
+import { BackgroundFX, PointerEffects } from './Interactive'
+import { Ambient } from './Ambient'
 
 /** The one layout every route uses: theme tokens, sticky header, main column and footer. */
 export default function PageShell({ lang, data, active, otherPath = '', children }: {
@@ -16,6 +18,9 @@ export default function PageShell({ lang, data, active, otherPath = '', children
       <SiteHeader lang={lang} nickname={tr(data.identity.nickname, lang)} name={tr(data.identity.name, lang)} photo={data.identity.photo || '/uploads/profile.webp'} active={active} otherPath={otherPath} />
       <div className="progress" aria-hidden="true" />
       <RevealOnScroll />
+      <BackgroundFX />
+      <PointerEffects />
+      <Ambient />
       <main className="main" id="main">{children}</main>
       <SiteFooter lang={lang} data={data} />
     </div>

@@ -26,15 +26,15 @@
     "handle": "Ahmed4k4"
   },
   "theme": {
-    "brand": "#E8B04A",
-    "accent": "#5AA9A0",
+    "brand": "#36C9F2",
+    "accent": "#FFAA4C",
     "font": "sans",
     "motion": "full",
-    "blueprint": false,
+    "blueprint": true,
     "mode": "dark",
-    "bg": "#0F1115",
-    "surface": "#171A20",
-    "text": "#E9E7E1"
+    "bg": "#07111D",
+    "surface": "#0D1B2C",
+    "text": "#EDF6FF"
   },
   "seo": {
     "title": {

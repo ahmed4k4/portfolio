@@ -20,7 +20,7 @@ const titleOf = (o: J): string => {
   for (const k of ['title', 'name', 'label', 'role', 'company']) { const v = r[k]; if (typeof v === 'string' && v) return v; if (isBi(v) && v.en) return v.en }
   return typeof r.id === 'string' ? r.id : 'Item'
 }
-const PRESETS: [string, string, string, string, string, string][] = [['Brass & Graphite', '#E8B04A', '#5AA9A0', '#0F1115', '#171A20', '#E9E7E1'], ['Forest Ink', '#7FD1A0', '#E2B857', '#0C1512', '#13211B', '#E6EEE9'], ['Slate Blue', '#6F9BFF', '#F2A65A', '#0E1320', '#161D2E', '#E8ECF6'], ['Oxide', '#E5714C', '#8FB8C9', '#14100F', '#1E1816', '#F0E9E4']]
+const PRESETS: [string, string, string, string, string, string][] = [['Blueprint (original)', '#36C9F2', '#FFAA4C', '#07111D', '#0D1B2C', '#EDF6FF'], ['Brass & Graphite', '#E8B04A', '#5AA9A0', '#0F1115', '#171A20', '#E9E7E1'], ['Forest Ink', '#7FD1A0', '#E2B857', '#0C1512', '#13211B', '#E6EEE9'], ['Slate Blue', '#6F9BFF', '#F2A65A', '#0E1320', '#161D2E', '#E8ECF6'], ['Oxide', '#E5714C', '#8FB8C9', '#14100F', '#1E1816', '#F0E9E4']]
 
 async function toWebp(file: File): Promise<Blob> {
   const bmp = await createImageBitmap(file); const k = Math.min(1, 1400 / bmp.width)
