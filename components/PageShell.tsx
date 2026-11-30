@@ -3,9 +3,9 @@ import type { Content, Lang } from '../src/core/src'
 import { themeCss, tr } from '../src/core/src'
 import SiteHeader, { type NavView } from './SiteHeader'
 import SiteFooter from './SiteFooter'
-import { RevealOnScroll } from './Motion'
+import { RevealOnScroll, ScrollFX } from './Motion'
+import { socialLinks } from './SocialLinks'
 import { BackgroundFX, PointerEffects } from './Interactive'
-import { Ambient } from './Ambient'
 
 /** The one layout every route uses: theme tokens, sticky header, main column and footer. */
 export default function PageShell({ lang, data, active, otherPath = '', children }: {
@@ -15,12 +15,12 @@ export default function PageShell({ lang, data, active, otherPath = '', children
     <div className="shell" id="top">
       <style>{themeCss(data.theme)}</style>
       <a className="skip-link" href="#main">{lang === 'ar' ? 'تخطي إلى المحتوى' : 'Skip to content'}</a>
-      <SiteHeader lang={lang} nickname={tr(data.identity.nickname, lang)} name={tr(data.identity.name, lang)} photo={data.identity.photo || '/uploads/profile.webp'} active={active} otherPath={otherPath} />
+      <SiteHeader lang={lang} nickname={tr(data.identity.nickname, lang)} name={tr(data.identity.name, lang)} photo={data.identity.photo || '/uploads/profile.webp'} active={active} otherPath={otherPath} social={socialLinks(data.links.filter((l) => l.group === 'personal'))} />
       <div className="progress" aria-hidden="true" />
       <RevealOnScroll />
       <BackgroundFX />
       <PointerEffects />
-      <Ambient />
+      <ScrollFX />
       <main className="main" id="main">{children}</main>
       <SiteFooter lang={lang} data={data} />
     </div>

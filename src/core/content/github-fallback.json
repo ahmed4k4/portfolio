@@ -1,0 +1,12 @@
+{
+  "_note": "Last numbers confirmed on the live site. Only used when GitHub cannot be reached; null means unknown (tile is hidden). The profile workflow and the live API replace these automatically.",
+  "publicRepositories": null,
+  "followers": null,
+  "stars": null,
+  "forks": null,
+  "pullRequests": null,
+  "issues": null,
+  "commitsTotal": 184,
+  "publicComments": null,
+  "updated": "2026-11-29T00:00:00.000Z"
+}

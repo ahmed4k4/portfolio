@@ -4,18 +4,32 @@ import '@fontsource-variable/geist'
 import '@fontsource-variable/geist-mono'
 import '@fontsource-variable/alexandria'
 import './globals.css'
+import './scenes.css'
 import { content, tr } from '../src/core/src'
+import { JsonLd, identitySchema } from '../lib/seo'
+
+const SITE = (process.env.NEXT_PUBLIC_SITE_URL || content.seo.siteUrl || 'https://ahmed4k4.vercel.app').replace(/\/$/, '')
 
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || content.seo.siteUrl || 'https://ahmed4k4.vercel.app'),
+  metadataBase: new URL(SITE),
   title: { default: tr(content.seo.title, 'en'), template: `%s | ${content.identity.nickname.en}` },
   description: tr(content.seo.description, 'en'),
-  keywords: content.seo.keywords.en.split(',').map((x) => x.trim()),
-  alternates: { canonical: '/en', languages: { en: '/en', ar: '/ar' } },
-  openGraph: { type: 'website', title: tr(content.seo.title, 'en'), description: tr(content.seo.description, 'en'), images: [content.seo.ogImage], siteName: content.identity.nickname.en },
+  applicationName: content.identity.nickname.en,
+  keywords: content.seo.keywords.en.split(',').map((x) => x.trim()).filter(Boolean),
+  authors: [{ name: content.identity.name.en, url: SITE }],
+  creator: content.identity.name.en,
+  publisher: content.identity.name.en,
+  category: 'technology',
+  formatDetection: { telephone: false, email: false, address: false },
+  alternates: { canonical: '/en', languages: { en: '/en', ar: '/ar', 'x-default': '/en' } },
+  openGraph: { type: 'website', title: tr(content.seo.title, 'en'), description: tr(content.seo.description, 'en'), images: [content.seo.ogImage], siteName: content.identity.nickname.en, locale: 'en_US', alternateLocale: ['ar_EG'] },
   twitter: { card: 'summary_large_image', title: tr(content.seo.title, 'en'), description: tr(content.seo.description, 'en'), images: [content.seo.ogImage] },
-  robots: { index: true, follow: true },
-  icons: { icon: '/favicon.svg', apple: '/apple-touch-icon.png' },
+  robots: { index: true, follow: true, googleBot: { index: true, follow: true, 'max-image-preview': 'large', 'max-snippet': -1, 'max-video-preview': -1 } },
+  verification: {
+    google: content.seo.googleVerification || process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION || undefined,
+    other: (content.seo.bingVerification || process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION) ? { 'msvalidate.01': (content.seo.bingVerification || process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION) as string } : undefined,
+  },
+  icons: { icon: [{ url: '/favicon.svg', type: 'image/svg+xml' }, { url: '/icon-192.png', sizes: '192x192', type: 'image/png' }], apple: '/apple-touch-icon.png' },
   manifest: '/site.webmanifest',
 }
 export const viewport: Viewport = {
@@ -24,23 +38,14 @@ export const viewport: Viewport = {
 }
 
 // Runs before first paint so language direction and theme are right on every route (no flash, no wrong RTL/LTR).
-const BOOT = `(function(){try{var d=document.documentElement,p=location.pathname.split('/')[1];if(p==='ar'||p==='en'){d.lang=p;d.dir=p==='ar'?'rtl':'ltr'}d.classList.add('js');var t=localStorage.getItem('theme');if(t!=='dark'&&t!=='light'){t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'}d.dataset.theme=t}catch(e){document.documentElement.dataset.theme='dark'}})()`
+const BOOT = `(function(){try{var d=document.documentElement,q=location.pathname.split('/').filter(Boolean),p=q[0]==='preview'?q[1]:q[0];if(p==='ar'||p==='en'){d.lang=p;d.dir=p==='ar'?'rtl':'ltr'}d.classList.add('js');var t=localStorage.getItem('theme');if(t!=='dark'&&t!=='light'){t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'}d.dataset.theme=t}catch(e){document.documentElement.dataset.theme='dark'}})()`
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  const siteUrl = content.seo.siteUrl || 'https://ahmed4k4.vercel.app'
-  const personSchema = {
-    '@context': 'https://schema.org', '@type': 'Person',
-    name: content.identity.name.en, alternateName: [content.identity.nickname.en, 'أحمد عادل فكري عبدالقادر'],
-    url: siteUrl, image: new URL(content.identity.photo || '/uploads/profile.webp', siteUrl).toString(),
-    jobTitle: content.identity.role.en, description: content.seo.description.en, email: `mailto:${content.identity.email}`,
-    sameAs: content.links.filter((link) => ['GitHub', 'LinkedIn'].includes(link.label)).map((link) => link.url),
-    knowsAbout: content.skills.map((skill) => skill.name),
-  }
   return (
     <html lang="en" dir="ltr" data-theme="dark" suppressHydrationWarning>
       <head><script dangerouslySetInnerHTML={{ __html: BOOT }} /></head>
       <body>
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(personSchema).replace(/</g, '\\u003c') }} />
+        <JsonLd data={identitySchema(SITE, content)} />
         {children}
       </body>
     </html>

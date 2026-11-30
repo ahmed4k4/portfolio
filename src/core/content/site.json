@@ -38,12 +38,12 @@
   },
   "seo": {
     "title": {
-      "en": "Ahmed Adel (Ahmed4k4) | Web Engineering, Embedded Systems, IoT & Robotics",
-      "ar": "أحمد عادل (Ahmed4k4) | هندسة الويب والأنظمة المدمجة وإنترنت الأشياء والروبوتات"
+      "en": "Ahmed Adel (Ahmed4k4) | Full-Stack Web & Embedded Systems Engineer",
+      "ar": "أحمد عادل (Ahmed4k4) | مهندس ويب متكامل وأنظمة مدمجة"
     },
     "description": {
-      "en": "Engineering portfolio of Ahmed Adel Fekry Abdelkader: full-stack business platforms, secure LMS, POS and customer systems, attendance/time tracking, C/C++ firmware, Arduino/AVR/ESP32, IoT automation, PCB design and robotics prototypes. Cairo, Egypt.",
-      "ar": "الموقع الهندسي لأحمد عادل فكري عبدالقادر: منصات ويب للأعمال والتعليم ونقاط البيع والعملاء والحضور وتتبع الوقت، وبرمجة C/C++ وArduino وAVR وESP32 وإنترنت الأشياء وتصميم PCB والروبوتات. القاهرة، مصر."
+      "en": "Ahmed Adel (Ahmed4k4), Cairo: full-stack web developer and embedded systems engineer. Next.js platforms, C/C++ firmware, ESP32, IoT and robotics.",
+      "ar": "أحمد عادل (Ahmed4k4) من القاهرة: مطور ويب متكامل ومهندس أنظمة مدمجة. منصات Next.js وبرمجة C/C++ وESP32 وإنترنت الأشياء والروبوتات."
     },
     "keywords": {
       "en": "Ahmed Adel, Ahmed4k4, Computer Engineering, Full Stack Web Developer, Next.js, React, TypeScript, Supabase, Firebase, PostgreSQL, Secure LMS, POS Print Agent, Attendance Management, Customer Management, C, C++, Embedded Systems, Firmware, Arduino, AVR, ATmega32, ESP32, ESP32-S3, IoT, PCB Design, KiCad, Robotics, Smart Home, Fire Fighting Robot, Interactive Robot, PID, Motor Control, ROV, AI PC Builder, DEPI, ITI, Cairo Egypt, FastAPI, Scapy, SQLAlchemy, WebSockets, Framer Motion, React Three Fiber, Network Monitoring, Traffic Analysis, ESP32 OLED Voice Assistant, Miniature Production Line, Computer Vision, AI Chatbot, AI Workflow Automation, Machine Learning Dataset Experiments, Python Automation, Obstacle Avoidance Robot, Bluetooth Robot Car, Power Supply PCB, PN532 NFC Prototype, ESP32-S3 AI Voice Terminal, Assistive Vision and One-Ear Audio Guidance, Laptop-Assisted Computer Vision",
@@ -142,6 +142,11 @@
     {
       "label": "LinkedIn",
       "url": "https://www.linkedin.com/in/ahmed-adel-4k4",
+      "group": "personal"
+    },
+    {
+      "label": "Facebook",
+      "url": "",
       "group": "personal"
     },
     {

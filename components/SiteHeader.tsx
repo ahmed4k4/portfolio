@@ -2,15 +2,16 @@
 
 import Link from 'next/link'
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { Cpu, FileText, FolderKanban, Github, Globe2, Home, Layers3, Mail, Menu, Moon, Sparkles, Sun, X, type LucideIcon } from 'lucide-react'
+import { Cpu, FileText, FolderKanban, Globe2, Home, Layers3, Mail, Menu, Moon, Sparkles, Sun, X, type LucideIcon } from 'lucide-react'
+import { SocialIcon } from './SocialLinks'
 import type { Lang } from '../src/core/src'
 import { ui } from '../lib/ui'
 
 export type NavView = 'overview' | 'web' | 'embedded' | 'ai' | 'projects' | 'cv'
 type Theme = 'dark' | 'light'
 
-export default function SiteHeader({ lang, nickname, name, photo, active = 'overview', otherPath = '' }: {
-  lang: Lang; nickname: string; name: string; photo?: string; active?: NavView; otherPath?: string
+export default function SiteHeader({ lang, nickname, name, photo, active = 'overview', otherPath = '', social = [] }: {
+  lang: Lang; nickname: string; name: string; photo?: string; active?: NavView; otherPath?: string; social?: { label: string; url: string }[]
 }) {
   const t = ui(lang)
   const ar = lang === 'ar'
@@ -71,7 +72,7 @@ export default function SiteHeader({ lang, nickname, name, photo, active = 'over
         <div className="site-tools">
           <Link className="tool" href={`/${other}${otherPath}`} hrefLang={other} lang={other} aria-label={t.switchLang}><Globe2 size={16} aria-hidden="true" /><span>{t.langShort}</span></Link>
           <button className="tool" type="button" onClick={switchTheme} aria-label={theme === 'dark' ? t.toLight : t.toDark}>{theme === 'dark' ? <Sun size={16} aria-hidden="true" /> : <Moon size={16} aria-hidden="true" />}</button>
-          <a className="tool tool-gh" href="https://github.com/ahmed4k4" target="_blank" rel="noreferrer" aria-label="GitHub"><Github size={16} aria-hidden="true" /></a>
+          {social.map((l) => <a key={l.url} className="tool tool-gh" href={l.url} target="_blank" rel="me noopener noreferrer" aria-label={l.label}><SocialIcon url={l.url} /></a>)}
           <button ref={toggle} className="tool tool-menu" type="button" aria-expanded={open} aria-controls="mobile-nav" aria-label={open ? t.closeMenu : t.openMenu} onClick={() => setOpen((v) => !v)}>{open ? <X size={20} aria-hidden="true" /> : <Menu size={20} aria-hidden="true" />}</button>
         </div>
       </div>
@@ -81,7 +82,7 @@ export default function SiteHeader({ lang, nickname, name, photo, active = 'over
         <ul>
           {items.map((item) => { const Icon = item.icon; return <li key={item.id}><Link href={item.href} aria-current={active === item.id ? 'page' : undefined} onClick={close}><Icon size={18} aria-hidden="true" />{item.label}</Link></li> })}
           <li><Link href={`/${lang}#contact`} onClick={close}><Mail size={18} aria-hidden="true" />{t.nav.contact}</Link></li>
-          <li><a href="https://github.com/ahmed4k4" target="_blank" rel="noreferrer" onClick={close}><Github size={18} aria-hidden="true" />GitHub</a></li>
+          {social.map((l) => <li key={l.url}><a href={l.url} target="_blank" rel="me noopener noreferrer" onClick={close}><SocialIcon url={l.url} size={18} />{l.label}</a></li>)}
         </ul>
       </nav>
     </header>

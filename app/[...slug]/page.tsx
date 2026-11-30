@@ -2,15 +2,29 @@ import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import { content, tr } from '../../src/core/src'
 import { fetchPublished } from '../../lib/remote'
-import ClientOnlyPortfolio from '../../components/ClientOnlyPortfolio'
 import HomeView from '../../components/HomeView'
 import SpecialtyPage, { type SpecialtyView } from '../../components/SpecialtyPage'
 import CaseStudyPage from '../../components/CaseStudyPage'
-
-type Props = { params: Promise<{ slug: string[] }>; searchParams?: Promise<Record<string, string | string[] | undefined>> }
-const siteBase = () => process.env.NEXT_PUBLIC_SITE_URL || content.seo.siteUrl || 'https://ahmed4k4.vercel.app'
+import { JsonLd, collectionSchema, homeSchema, projectSchema } from '../../lib/seo'
 
 const specialtyViews: SpecialtyView[] = ['web', 'embedded', 'ai', 'projects', 'cv']
+type Props = { params: Promise<{ slug: string[] }> }
+
+// Static, cacheable HTML for every page (fast first byte = better Core Web Vitals and crawl budget).
+// New pages published from the admin Studio are rendered on first request and then cached.
+export const revalidate = 300
+export const dynamicParams = true
+export function generateStaticParams() {
+  const slugs: string[][] = []
+  for (const lang of ['en', 'ar']) {
+    slugs.push([lang])
+    for (const view of specialtyViews) slugs.push([lang, view])
+    for (const project of content.projects.filter((p) => p.status === 'published')) slugs.push([lang, 'work', project.id])
+  }
+  return slugs.map((slug) => ({ slug }))
+}
+const siteBase = () => process.env.NEXT_PUBLIC_SITE_URL || content.seo.siteUrl || 'https://ahmed4k4.vercel.app'
+
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params
@@ -36,10 +50,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title,
     description,
     keywords: tr(active.seo.keywords, lang).split(',').map(x => x.trim()).filter(Boolean),
-    alternates: { canonical: canonicalPath, languages: { en: localizedPath('en'), ar: localizedPath('ar') } },
+    alternates: { canonical: canonicalPath, languages: { en: localizedPath('en'), ar: localizedPath('ar'), 'x-default': localizedPath('en') } },
     openGraph: {
-      type: 'website',
+      type: project ? 'article' : 'website',
       locale: lang === 'ar' ? 'ar_EG' : 'en_US',
+      alternateLocale: lang === 'ar' ? ['en_US'] : ['ar_EG'],
       title,
       description,
       url: new URL(canonicalPath, siteUrl).toString(),
@@ -51,20 +66,18 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   }
 }
 
-export default async function Page({ params, searchParams }: Props) {
+export default async function Page({ params }: Props) {
   const { slug } = await params
   if (slug[0] !== 'en' && slug[0] !== 'ar') notFound()
   const lang = slug[0] === 'ar' ? 'ar' : 'en'
   const active = await fetchPublished() ?? content
-  if (slug.length === 1) {
-    const preview = searchParams ? 'preview' in await searchParams : false
-    return preview ? <ClientOnlyPortfolio initialLang={lang} initial={active} /> : <HomeView lang={lang} data={active} />
-  }
+  const base = siteBase().replace(/\/$/, '')
+  if (slug.length === 1) return <><JsonLd data={homeSchema(base, lang, active)} /><HomeView lang={lang} data={active} /></>
   const view = specialtyViews.includes(slug[1] as SpecialtyView) ? slug[1] as SpecialtyView : undefined
-  if (view && slug.length === 2) return <SpecialtyPage lang={lang} view={view} data={active} />
+  if (view && slug.length === 2) return <><JsonLd data={collectionSchema(base, lang, view, active)} /><SpecialtyPage lang={lang} view={view} data={active} /></>
   if (slug[1] === 'work' && slug.length === 3) {
     const project = active.projects.find((p) => p.id === slug[2] && p.status === 'published')
-    if (project) return <CaseStudyPage lang={lang} data={active} project={project} />
+    if (project) return <><JsonLd data={projectSchema(base, lang, project, active)} /><CaseStudyPage lang={lang} data={active} project={project} /></>
   }
   notFound()
 }

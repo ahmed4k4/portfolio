@@ -20,7 +20,16 @@ const titleOf = (o: J): string => {
   for (const k of ['title', 'name', 'label', 'role', 'company']) { const v = r[k]; if (typeof v === 'string' && v) return v; if (isBi(v) && v.en) return v.en }
   return typeof r.id === 'string' ? r.id : 'Item'
 }
-const PRESETS: [string, string, string, string, string, string][] = [['Blueprint (original)', '#36C9F2', '#FFAA4C', '#07111D', '#0D1B2C', '#EDF6FF'], ['Brass & Graphite', '#E8B04A', '#5AA9A0', '#0F1115', '#171A20', '#E9E7E1'], ['Forest Ink', '#7FD1A0', '#E2B857', '#0C1512', '#13211B', '#E6EEE9'], ['Slate Blue', '#6F9BFF', '#F2A65A', '#0E1320', '#161D2E', '#E8ECF6'], ['Oxide', '#E5714C', '#8FB8C9', '#14100F', '#1E1816', '#F0E9E4']]
+const PRESETS: [string, string, string, string, string, string][] = [
+  // name, brand, accent, background, surface, text
+  ['Blueprint (original)', '#36C9F2', '#FFAA4C', '#07111D', '#0D1B2C', '#EDF6FF'], ['Brass & Graphite', '#E8B04A', '#5AA9A0', '#0F1115', '#171A20', '#E9E7E1'],
+  ['Forest Ink', '#7FD1A0', '#E2B857', '#0C1512', '#13211B', '#E6EEE9'], ['Slate Blue', '#6F9BFF', '#F2A65A', '#0E1320', '#161D2E', '#E8ECF6'], ['Oxide', '#E5714C', '#8FB8C9', '#14100F', '#1E1816', '#F0E9E4'],
+  ['Midnight Violet', '#A78BFA', '#22D3EE', '#0B0A14', '#14122A', '#EEEBFF'], ['Emerald Night', '#34D399', '#FBBF24', '#06130F', '#0C211A', '#E5F7EE'], ['Crimson Noir', '#FB7185', '#FDBA74', '#120A0C', '#1E1114', '#F8E9EB'],
+  ['Ocean Teal', '#2DD4BF', '#F472B6', '#06161A', '#0C262C', '#E3F6F7'], ['Sunset Amber', '#FB923C', '#A78BFA', '#150D07', '#241710', '#FBEFE3'], ['Cyber Lime', '#A3E635', '#38BDF8', '#0B1005', '#141C0A', '#F0F7E2'],
+  ['Rose Quartz', '#F472B6', '#60A5FA', '#140A12', '#221421', '#FBE9F4'], ['Arctic Steel', '#7DD3FC', '#FCA5A5', '#0A0F14', '#121A22', '#E8F1F8'], ['Pure Mono', '#FFFFFF', '#9CA3AF', '#050505', '#111111', '#F5F5F5'],
+  ['Paper Light', '#0F766E', '#C2410C', '#F7F6F2', '#FFFFFF', '#14211F'], ['Sky Light', '#2563EB', '#EA580C', '#F4F8FF', '#FFFFFF', '#0F1A2E'], ['Sand Light', '#B45309', '#0E7490', '#FAF5EC', '#FFFFFF', '#2A2118'], ['Mint Light', '#059669', '#7C3AED', '#F2FBF7', '#FFFFFF', '#10261D'],
+]
+const isLight = (hex: string) => { const n = parseInt(hex.replace('#', ''), 16); return ((n >> 16) * 299 + ((n >> 8) & 255) * 587 + (n & 255) * 114) / 1000 > 140 }
 
 async function toWebp(file: File): Promise<Blob> {
   const bmp = await createImageBitmap(file); const k = Math.min(1, 1400 / bmp.width)
@@ -165,7 +174,7 @@ function Preview({ d }: { d: Content }) {
     <div className="preview">
       <div className="ptools"><button type="button" aria-pressed={lang === 'en'} onClick={() => setLang('en')}>EN</button><button type="button" aria-pressed={lang === 'ar'} onClick={() => setLang('ar')}>AR</button><i />
         <button type="button" aria-pressed={!mob} onClick={() => setMob(false)} title="Desktop"><Monitor size={14} /></button><button type="button" aria-pressed={mob} onClick={() => setMob(true)} title="Mobile"><Smartphone size={14} /></button></div>
-      <div className="pframe"><iframe ref={ref} key={lang} title="Live preview" src={`${SITE}/${lang}?preview=1`} onLoad={send} style={{ width: mob ? 390 : '100%' }} /></div>
+      <div className="pframe"><iframe ref={ref} key={lang} title="Live preview" src={`${SITE}/preview/${lang}`} onLoad={send} style={{ width: mob ? 390 : '100%' }} /></div>
     </div>
   )
 }
@@ -237,7 +246,7 @@ function Studio({ initial, onSignOut }: { initial: Content; onSignOut?: () => vo
               </div>
             )}
             {tab === 'media' && <MediaLib />}
-            {tab === 'theme' && <div className="card"><div className="row2"><span className="lbl">Quick palettes</span>{PRESETS.map(([n, b, ac, bg, sf, tx]) => <button type="button" key={n} onClick={() => setD((x) => ({ ...x, theme: { ...x.theme, brand: b, accent: ac, bg, surface: sf, text: tx } }))}><i className="sw" style={{ background: bg }} /><i className="sw" style={{ background: b }} /><i className="sw" style={{ background: ac }} />{n}</button>)}</div></div>}
+            {tab === 'theme' && <div className="card"><div className="row2"><span className="lbl">Quick palettes</span>{PRESETS.map(([n, b, ac, bg, sf, tx]) => <button type="button" key={n} onClick={() => setD((x) => ({ ...x, theme: { ...x.theme, brand: b, accent: ac, bg, surface: sf, text: tx, mode: isLight(bg) ? 'light' : 'dark' } }))}><i className="sw" style={{ background: bg }} /><i className="sw" style={{ background: b }} /><i className="sw" style={{ background: ac }} />{n}</button>)}</div></div>}
             {sec.key && <div className="card"><div className="grid"><Node k={sec.key} v={d[sec.key]} cats={cats} proto={(content as unknown as Record<string, J>)[sec.key] instanceof Array ? ((content as unknown as Record<string, J[]>)[sec.key][0]) : undefined} on={(v) => setD((s) => ({ ...s, [sec.key as string]: v }) as Content)} /></div></div>}
           </div>
           {split && <Preview d={d} />}

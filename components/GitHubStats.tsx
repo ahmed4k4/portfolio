@@ -15,12 +15,17 @@ const LANG_COLORS = ['var(--signal)', 'var(--copper)', '#7ee0a8', '#a99bff', '#f
 export function GitHubHeroMetrics({ lang, projects }: { lang: Lang; projects: number }) {
   const t = ui(lang).gh
   const { data } = useGitHubStats()
-  const items = [
+  const comments = data?.publicComments ?? null
+  const all = [
     { label: lang === 'ar' ? 'دراسات حالة في الموقع' : 'Portfolio case studies', value: projects as number | null, static: true },
     { label: lang === 'ar' ? 'مستودعات GitHub' : 'GitHub repositories', value: data?.publicRepositories ?? null, static: false },
     { label: data?.commitsTotal != null ? t.commitsAll : t.commits, value: data?.commitsTotal ?? data?.commitsLastYear ?? null, static: false },
-    { label: commentsLabel(t, data?.commentsScope), value: data?.publicComments ?? null, static: false },
+    comments !== null
+      ? { label: commentsLabel(t, data?.commentsScope), value: comments, static: false }
+      : { label: t.followers, value: data?.followers ?? null, static: false },
   ]
+  // While loading every live tile counts up from 0; once loaded, a tile whose value is unknown is hidden, never shown as a dash.
+  const items = data ? all.filter((item) => item.static || item.value !== null) : all
   return (
     <div className="readout rv" role="group" aria-label={t.title}>
       <dl>{items.map((item) => <div key={item.label}><dt>{item.label}</dt><dd>{item.static ? fmtNumber(item.value, lang) : <CountUp value={item.value} format={(n) => fmtNumber(n, lang)} />}</dd></div>)}</dl>
@@ -42,10 +47,10 @@ export default function GitHubStats({ lang, showRepos = true }: { lang: Lang; sh
     { label: t.issues, value: data.issues },
     { label: data.commitsTotal !== null ? t.commitsAll : t.commits, value: data.commitsTotal ?? data.commitsLastYear },
     { label: commentsLabel(t, data.commentsScope), value: data.publicComments },
-  ] : []
+  ].filter((tile) => tile.value !== null) : []
   const total = data?.languages.reduce((sum, l) => sum + l.count, 0) || 1
   const scope = data ? (data.commentsScope === 'all-time' ? t.scopeAll : data.commentsScope === 'threads' ? t.scopeThreads : data.commentsScope === 'recent' ? t.scopeRecent : t.scopeNone) : ''
-  const source = data ? (data.source === 'live' ? t.sourceLive : data.source === 'snapshot' ? t.sourceSnapshot : t.sourcePublic) : ''
+  const source = data ? (data.source === 'live' ? t.sourceLive : data.source === 'snapshot' ? t.sourceSnapshot : data.source === 'last-known' ? t.sourceLast : t.sourcePublic) : ''
 
   return (
     <section className="card gh rv" aria-labelledby="gh-title">

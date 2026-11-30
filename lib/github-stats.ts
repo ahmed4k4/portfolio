@@ -1,13 +1,20 @@
 /**
- * GitHub statistics for the portfolio. Three sources, best first:
- *  1. live GraphQL  – when GITHUB_TOKEN / GH_STATS_TOKEN is set on the server (accurate, all-time)
- *  2. snapshot      – assets/github-stats.json written by the profile repo workflow (needs no manual secret)
- *  3. public REST   – repos / followers / stars / forks (+ recent comments from the public events feed)
- * Unknown values are `null` (rendered as "—"). A missing value is never shown as 0.
+ * GitHub statistics for the portfolio.
+ *
+ * Sources, best first. They are MERGED: the first source that answers is the base, and any number it could
+ * not provide is filled from the next one, so a single rate-limited call can never blank a tile.
+ *  1. live GraphQL  – when GITHUB_TOKEN / GH_STATS_TOKEN is set on the server (exact, all-time)
+ *  2. snapshot      – assets/github-stats.json written by the profile repo workflow (no secret needed)
+ *  3. public REST   – repos / followers / stars / forks + search totals (each call isolated and time-boxed)
+ *  4. last known    – src/core/content/github-fallback.json (numbers confirmed on the live site)
+ * A number that is unknown everywhere is `null`; the UI hides that tile instead of printing a dash.
  */
+import fallback from '../src/core/content/github-fallback.json'
+
 export const GITHUB_USER = 'ahmed4k4'
 const SNAPSHOT_URL = `https://raw.githubusercontent.com/${GITHUB_USER}/${GITHUB_USER}/main/assets/github-stats.json`
 const REVALIDATE = 1800
+const TIMEOUT = 9000
 
 export type GitHubRepo = { name: string; description: string | null; url: string; language: string | null; stars: number; pushedAt: string }
 
@@ -25,7 +32,7 @@ export type GitHubStatsPayload = {
   commentsScope: 'all-time' | 'threads' | 'recent' | 'unavailable'
   languages: { name: string; count: number }[]
   repos: GitHubRepo[]
-  source: 'live' | 'snapshot' | 'public-api'
+  source: 'live' | 'snapshot' | 'public-api' | 'last-known'
   updatedAt: string
 }
 
@@ -33,14 +40,20 @@ const token = () => process.env.GITHUB_TOKEN || process.env.GH_STATS_TOKEN || pr
 const num = (v: unknown): number | null => (typeof v === 'number' && Number.isFinite(v) ? v : null)
 const baseHeaders = (): Record<string, string> => ({
   Accept: 'application/vnd.github+json',
+  'X-GitHub-Api-Version': '2022-11-28',
   'User-Agent': 'ahmed4k4-portfolio',
   ...(token() ? { Authorization: `Bearer ${token()}` } : {}),
 })
 
 async function rest<T>(path: string): Promise<T> {
-  const res = await fetch(`https://api.github.com${path}`, { headers: baseHeaders(), next: { revalidate: REVALIDATE } })
+  const res = await fetch(`https://api.github.com${path}`, { headers: baseHeaders(), signal: AbortSignal.timeout(TIMEOUT), next: { revalidate: REVALIDATE } })
   if (!res.ok) throw new Error(`GitHub REST ${path} → ${res.status}`)
   return res.json() as Promise<T>
+}
+
+/** One isolated number from the search API; null on any failure. */
+async function searchTotal(kind: 'issues' | 'commits', query: string): Promise<number | null> {
+  try { return num((await rest<{ total_count: number }>(`/search/${kind}?q=${query}&per_page=1`)).total_count) } catch { return null }
 }
 
 const LIVE_QUERY = `query($login:String!){user(login:$login){
@@ -71,6 +84,7 @@ async function fromLive(): Promise<GitHubStatsPayload> {
     method: 'POST',
     headers: { ...baseHeaders(), 'Content-Type': 'application/json' },
     body: JSON.stringify({ query: LIVE_QUERY, variables: { login: GITHUB_USER } }),
+    signal: AbortSignal.timeout(TIMEOUT),
     next: { revalidate: REVALIDATE },
   })
   if (!res.ok) throw new Error(`GraphQL ${res.status}`)
@@ -87,7 +101,7 @@ async function fromLive(): Promise<GitHubStatsPayload> {
     pullRequests: u.pullRequests.totalCount,
     issues: u.issues.totalCount,
     commitsLastYear: u.contributionsCollection.totalCommitContributions,
-    commitsTotal: null,
+    commitsTotal: null, // GraphQL has no all-time commit total; the merge below fills it from search/snapshot
     publicComments: u.issueComments.totalCount + u.commitComments.totalCount + u.repositoryDiscussionComments.totalCount,
     commentsScope: 'all-time',
     languages: languagesOf(nodes),
@@ -106,7 +120,7 @@ type Snapshot = {
 }
 
 async function fromSnapshot(): Promise<GitHubStatsPayload> {
-  const res = await fetch(SNAPSHOT_URL, { next: { revalidate: REVALIDATE } })
+  const res = await fetch(SNAPSHOT_URL, { signal: AbortSignal.timeout(TIMEOUT), next: { revalidate: REVALIDATE } })
   if (!res.ok) throw new Error(`Snapshot ${res.status}`)
   const s = await res.json() as Snapshot
   if (s.username !== GITHUB_USER) throw new Error('Snapshot belongs to another account')
@@ -127,49 +141,68 @@ async function fromSnapshot(): Promise<GitHubStatsPayload> {
 }
 
 async function fromPublicApi(): Promise<GitHubStatsPayload> {
+  // Profile + repositories are cheap and not search-limited; this is the only call that must succeed.
   const profile = await rest<{ public_repos: number; followers: number }>(`/users/${GITHUB_USER}`)
-  const repos = await rest<{ name: string; description: string | null; html_url: string; pushed_at: string; fork: boolean; stargazers_count: number; forks_count: number; language: string | null }[]>(`/users/${GITHUB_USER}/repos?type=owner&per_page=100&sort=pushed`)
+  const repos = await rest<{ name: string; description: string | null; html_url: string; pushed_at: string; fork: boolean; stargazers_count: number; forks_count: number; language: string | null }[]>(`/users/${GITHUB_USER}/repos?type=owner&per_page=100&sort=pushed`).catch(() => [])
   const own = repos.filter((r) => !r.fork)
   const langs = new Map<string, number>()
   own.forEach((r) => r.language && langs.set(r.language, (langs.get(r.language) || 0) + 1))
-  const count = async (path: string) => { try { return num((await rest<{ total_count: number }>(path)).total_count) } catch { return null } }
-  const [pr, issues, commits] = await Promise.all([
-    count(`/search/issues?q=author:${GITHUB_USER}+type:pr+is:public&per_page=1`),
-    count(`/search/issues?q=author:${GITHUB_USER}+type:issue+is:public&per_page=1`),
-    count(`/search/commits?q=author:${GITHUB_USER}&per_page=1`),
+  // Search totals: each isolated, so one 403 never blanks the others.
+  const [pr, issues, commits, threads] = await Promise.all([
+    searchTotal('issues', `author:${GITHUB_USER}+type:pr+is:public`),
+    searchTotal('issues', `author:${GITHUB_USER}+type:issue+is:public`),
+    searchTotal('commits', `author:${GITHUB_USER}`),
+    searchTotal('issues', `commenter:${GITHUB_USER}+is:public`),
   ])
-  const totals = { pr, issues, commits }
-  // All-time and unauthenticated: how many public issues / pull requests this account has commented on.
-  let comments: number | null = null
-  let scope: GitHubStatsPayload['commentsScope'] = 'unavailable'
-  try {
-    const found = await rest<{ total_count: number }>(`/search/issues?q=commenter:${GITHUB_USER}+is:public&per_page=1`)
-    comments = num(found.total_count); if (comments !== null) scope = 'threads'
-  } catch { /* search rate-limited – try the recent-events feed */ }
-  if (comments === null) {
-    try {
-      const events = await rest<{ type: string }[]>(`/users/${GITHUB_USER}/events/public?per_page=100`)
-      const recent = events.filter((e) => ['IssueCommentEvent', 'PullRequestReviewCommentEvent', 'CommitCommentEvent'].includes(e.type)).length
-      if (recent > 0) { comments = recent; scope = 'recent' }
-    } catch { /* leave unknown */ }
-  }
   return {
     username: GITHUB_USER,
     publicRepositories: profile.public_repos, followers: profile.followers,
     stars: own.reduce((a, r) => a + r.stargazers_count, 0), forks: own.reduce((a, r) => a + r.forks_count, 0),
-    pullRequests: totals.pr, issues: totals.issues, commitsLastYear: null, commitsTotal: totals.commits,
-    publicComments: comments, commentsScope: scope,
+    pullRequests: pr, issues, commitsLastYear: null, commitsTotal: commits,
+    publicComments: threads, commentsScope: threads === null ? 'unavailable' : 'threads',
     languages: [...langs].map(([name, count]) => ({ name, count })).sort((a, b) => b.count - a.count).slice(0, 6),
     repos: own.slice(0, 6).map((r) => ({ name: r.name, description: r.description, url: r.html_url, language: r.language, stars: r.stargazers_count, pushedAt: r.pushed_at })),
     source: 'public-api', updatedAt: new Date().toISOString(),
   }
 }
 
+/** Numbers that were confirmed on the live site. Only non-null entries are used. */
+function lastKnown(): GitHubStatsPayload {
+  const f = fallback as Record<string, number | null | string | undefined>
+  const total = num(f.publicComments)
+  return {
+    username: GITHUB_USER,
+    publicRepositories: num(f.publicRepositories), followers: num(f.followers), stars: num(f.stars), forks: num(f.forks),
+    pullRequests: num(f.pullRequests), issues: num(f.issues), commitsLastYear: null, commitsTotal: num(f.commitsTotal),
+    publicComments: total, commentsScope: total === null ? 'unavailable' : 'threads',
+    languages: [], repos: [], source: 'last-known', updatedAt: typeof f.updated === 'string' ? f.updated : new Date().toISOString(),
+  }
+}
+
+const NUMERIC = ['publicRepositories', 'followers', 'stars', 'forks', 'pullRequests', 'issues', 'commitsLastYear', 'commitsTotal', 'publicComments'] as const
+const complete = (p: GitHubStatsPayload) => NUMERIC.every((k) => k === 'commitsLastYear' || p[k] !== null)
+
+/** Fill every missing number in `base` from `extra`, never overwriting a real value. */
+function fill(base: GitHubStatsPayload, extra: GitHubStatsPayload): GitHubStatsPayload {
+  const out = { ...base }
+  for (const k of NUMERIC) if (out[k] === null && extra[k] !== null) out[k] = extra[k]
+  if (base.publicComments === null && out.publicComments !== null) out.commentsScope = extra.commentsScope
+  if (!out.languages.length) out.languages = extra.languages
+  if (!out.repos.length) out.repos = extra.repos
+  return out
+}
+
 export async function getGitHubStats(): Promise<GitHubStatsPayload> {
   const attempts = [...(token() ? [fromLive] : []), fromSnapshot, fromPublicApi]
-  let last: unknown
+  let merged: GitHubStatsPayload | null = null
   for (const attempt of attempts) {
-    try { return await attempt() } catch (error) { last = error; console.warn('[github-stats]', (error as Error).message) }
+    if (merged && complete(merged)) break
+    try {
+      const next = await attempt()
+      merged = merged ? fill(merged, next) : next
+    } catch (error) { console.warn('[github-stats]', (error as Error).message) }
   }
-  throw last instanceof Error ? last : new Error('GitHub statistics unavailable')
+  const known = lastKnown()
+  if (!merged) return known
+  return fill(merged, known)
 }

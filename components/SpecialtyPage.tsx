@@ -6,6 +6,8 @@ import PageShell from './PageShell'
 import ProjectCard from './ProjectCard'
 import { toCard } from '../lib/cards'
 import GitHubStats from './GitHubStats'
+import Scene3D, { type SceneVariant } from './Scene3D'
+import { SocialRow } from './SocialLinks'
 import { ui } from '../lib/ui'
 
 export type SpecialtyView = 'web' | 'embedded' | 'ai' | 'projects' | 'cv'
@@ -44,6 +46,8 @@ const TEXT = {
     projectsTitle: 'مختارات من الأعمال الهندسية', projectsSub: 'عرض منظم للمنتجات والمنصات والنماذج المطورة في الويب والذكاء الاصطناعي والأنظمة المدمجة وإنترنت الأشياء والروبوتات.',
   },
 } as const
+
+const SCENE: Record<SpecialtyView, SceneVariant> = { web: 'cube', embedded: 'stack', ai: 'orbit', projects: 'city', cv: 'sheets' }
 
 const cvDownload = (value: string) => {
   if (value.startsWith('/cv/')) return `/api/cv/${encodeURIComponent(value.split('/').pop() || '')}`
@@ -85,7 +89,8 @@ export default function SpecialtyPage({ lang, view, data }: { lang: Lang; view: 
   return (
     <PageShell lang={lang} data={data} active={view} otherPath={`/${view}`}>
       <div className="page">
-        <header className="page-head">
+        <header className="page-head has-scene">
+          <div className="page-head-copy">
           <h1>{heading[0]}</h1>
           <p className="lead measure">{heading[1]}</p>
           {view === 'ai' && <p className="note">{t.aiNote}</p>}
@@ -100,6 +105,9 @@ export default function SpecialtyPage({ lang, view, data }: { lang: Lang; view: 
             <Link className="btn btn-primary" href={view === 'projects' ? `/${lang}/cv` : `/${lang}/projects`}>{view === 'projects' ? t.cv : t.allWork}<ArrowUpRight size={16} aria-hidden="true" /></Link>
             <a className="btn btn-ghost" href="https://github.com/ahmed4k4" target="_blank" rel="noreferrer"><Github size={16} aria-hidden="true" />{t.github}</a>
           </div>
+          <SocialRow links={data.links.filter((l) => l.group === 'personal')} lang={lang} />
+          </div>
+          <Scene3D variant={SCENE[view]} labels={view === 'cv' ? ['CV'] : undefined} reveal="zoom" />
         </header>
 
         {view === 'cv' ? (

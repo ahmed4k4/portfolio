@@ -4,6 +4,9 @@ import type { Content, I18n, Lang, Project } from '../src/core/src'
 import { tr } from '../src/core/src'
 import { ui } from '../lib/ui'
 import PageShell from './PageShell'
+import Scene3D, { type SceneVariant } from './Scene3D'
+
+const VARIANT: Record<string, SceneVariant> = { web: 'cube', ai: 'orbit', embedded: 'stack', hardware: 'stack', robotics: 'orbit' }
 
 export default function CaseStudyPage({ lang, data, project }: { lang: Lang; data: Content; project: Project }) {
   const t = ui(lang)
@@ -14,11 +17,14 @@ export default function CaseStudyPage({ lang, data, project }: { lang: Lang; dat
     <PageShell lang={lang} data={data} active="projects" otherPath={`/work/${project.id}`}>
       <article className="page case">
         <Link className="link-quiet back" href={`/${lang}/projects`}><Back size={15} aria-hidden="true" />{t.back}</Link>
-        <header className="case-head">
+        <header className="case-head has-scene">
+          <div>
           <div className="project-meta">{category && <span>{tr(category.name, lang)}</span>}<span className="stage" data-stage={project.stage}>{t.stages[project.stage]}</span></div>
           <h1>{tr(project.title, lang)}</h1>
           <p className="lead">{tr(project.summary, lang)}</p>
           <ul className="tags" aria-label={t.stack}>{project.tags.map((tag) => <li key={tag}>{tag}</li>)}</ul>
+          </div>
+          <Scene3D variant={VARIANT[project.categoryId] ?? 'orbit'} size="sm" reveal="zoom" />
         </header>
         {project.gallery?.length > 0 && <div className="case-gallery">{project.gallery.slice(0, 3).map((src, i) => (
           <figure key={src}><img src={src} alt={`${tr(project.title, lang)} — ${t.gallery[i]}`} loading={i === 0 ? 'eager' : 'lazy'} decoding="async" /><figcaption>{t.gallery[i]}</figcaption></figure>

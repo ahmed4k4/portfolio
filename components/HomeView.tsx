@@ -4,7 +4,8 @@ import { Download, Mail, MessageCircle } from 'lucide-react'
 import PageShell from './PageShell'
 import WorkSection from './WorkSection'
 import GitHubStats, { GitHubHeroMetrics } from './GitHubStats'
-import { HeroChip } from './Ambient'
+import Scene3D from './Scene3D'
+import { SocialRow } from './SocialLinks'
 import { toCard } from '../lib/cards'
 import { ui } from '../lib/ui'
 import { Briefcase, GraduationCap, GROUP_ICON, SERVICE_ICON, Sparkles } from './icons'
@@ -27,7 +28,7 @@ const STACK = {
   ar: { title: 'برمجيات وهاردوير في منظومة واحدة', text: 'أبني المسار كاملًا: الواجهة التي يستخدمها الناس، والـfirmware الذي يعمل على الجهاز، والإلكترونيات التي تحته.', layers: [['الواجهة', 'Next.js · React · TypeScript', 'لوحات تحكم وتطبيقات ويب ثنائية اللغة'], ['Firmware', 'C/C++ · ESP32 · AVR', 'درايفرات وبروتوكولات وتحكم لحظي'], ['الهاردوير', 'حساسات · موتورات · PCB', 'نماذج أولية وتوصيلات وتصميم دوائر']] },
 } as const
 
-/** Interactive isometric stack (pure CSS 3D). Rotates with the mouse on desktop, floats gently otherwise. */
+/** Interactive isometric stack (pure CSS 3D). Follows the mouse on desktop and the scroll position everywhere. */
 function StackSection({ lang }: { lang: Lang }) {
   const s = STACK[lang]
   return (
@@ -37,13 +38,7 @@ function StackSection({ lang }: { lang: Lang }) {
         <p className="lead">{s.text}</p>
         <ul>{s.layers.map(([name, tech, text]) => <li key={name}><b>{name}</b><span>{tech}</span><small>{text}</small></li>)}</ul>
       </div>
-      <div className="iso rv" aria-hidden="true">
-        <div className="iso-scene">
-          <div className="iso-layer iso-hw"><i /><i /><i /><i /><em>{s.layers[2][0]}</em></div>
-          <div className="iso-layer iso-fw"><i /><i /><i /><i /><em>{s.layers[1][0]}</em></div>
-          <div className="iso-layer iso-ui"><i /><i /><i /><em>{s.layers[0][0]}</em></div>
-        </div>
-      </div>
+      <Scene3D variant="stack" labels={s.layers.map((l) => l[0])} reveal="zoom" />
     </section>
   )
 }
@@ -62,7 +57,12 @@ export default function HomeView({ lang, data: c }: { lang: Lang; data: Content 
   const chips = lang === 'ar' ? ['Next.js', 'C++ Firmware', 'IoT'] : ['Next.js', 'C++ firmware', 'IoT']
 
   const blocks: Record<string, () => ReactNode> = {
-    about: () => <p className="lead measure rv">{tr(c.identity.bio, lang)}</p>,
+    about: () => (
+      <div className="about-grid">
+        <p className="lead measure rv">{tr(c.identity.bio, lang)}</p>
+        <Scene3D variant="cube" size="sm" reveal="zoom" />
+      </div>
+    ),
     skills: () => (
       <div className="grid grid-skills">{groups.map((g) => {
         const Icon = GROUP_ICON[g] ?? Sparkles
@@ -99,10 +99,17 @@ export default function HomeView({ lang, data: c }: { lang: Lang; data: Content 
     ),
     achievements: () => <ul className="checklist">{c.achievements.map((a) => <li className="rv" key={a.id}>{tr(a.title, lang)}</li>)}</ul>,
     contact: () => (
-      <div className="cta-row rv">
-        {c.identity.email && <a className="btn btn-primary" href={`mailto:${c.identity.email}`}><Mail size={17} aria-hidden="true" />{t.email}</a>}
-        {whatsapp && <a className="btn btn-ghost" href={whatsapp.url} target="_blank" rel="noopener noreferrer"><MessageCircle size={17} aria-hidden="true" />{t.whatsapp}</a>}
-        {cv && <a className="btn btn-ghost" href={cv} download><Download size={17} aria-hidden="true" />{t.downloadCv}</a>}
+      <div className="contact-band rv">
+        <div>
+          <h3>{lang === 'ar' ? 'عندك فكرة أو مشروع؟ خلينا نبنيه من الواجهة للهاردوير.' : 'Got a product in mind? Let\u2019s build it from the interface to the hardware.'}</h3>
+          <div className="cta-row">
+            {c.identity.email && <a className="btn btn-primary" href={`mailto:${c.identity.email}`}><Mail size={17} aria-hidden="true" />{t.email}</a>}
+            {whatsapp && <a className="btn btn-ghost" href={whatsapp.url} target="_blank" rel="noopener noreferrer"><MessageCircle size={17} aria-hidden="true" />{t.whatsapp}</a>}
+            {cv && <a className="btn btn-ghost" href={cv} download><Download size={17} aria-hidden="true" />{t.downloadCv}</a>}
+          </div>
+          <SocialRow links={c.links.filter((l) => l.group === 'personal')} lang={lang} />
+        </div>
+        <Scene3D variant="orbit" size="sm" />
       </div>
     ),
   }
@@ -130,7 +137,6 @@ export default function HomeView({ lang, data: c }: { lang: Lang; data: Content 
             <figure className="portrait tilt">
               <img src={c.identity.photo} alt={tr(c.identity.name, lang)} width={900} height={1193} fetchPriority="high" decoding="async" />
               {chips.map((x, i) => <span key={x} className={`float-chip float-chip-${i + 1}`} aria-hidden="true">{x}</span>)}
-              <HeroChip />
             </figure>
           )}
           <GitHubHeroMetrics lang={lang} projects={published.length} />

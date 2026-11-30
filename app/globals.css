@@ -366,7 +366,6 @@ html[dir="rtl"] .progress { transform-origin: 100% 50%; }
    Interactive layer: ambient network, card spotlight/tilt, CSS-3D chip.
    ========================================================================== */
 .shell { position: relative; z-index: 1; }
-.ambient { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
 .card { position: relative; isolation: isolate; }
 .card::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity .25s; background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%), color-mix(in srgb, var(--signal) 16%, transparent), transparent 70%); }
 @media (hover: hover) {
@@ -381,37 +380,7 @@ html:not(.js) .section-head::before, .section-head.is-in::before { transform: sc
 .skill-group li { transition: border-color .2s, color .2s, transform .2s; }
 @media (hover: hover) { .skill-group li:hover { border-color: var(--signal); color: var(--signal); transform: translateY(-2px); } }
 
-.chip3d { display: none; }
-@media (min-width: 901px) and (hover: hover) and (pointer: fine) {
-  .chip3d { display: block; position: absolute; z-index: 3; inset-inline-start: -78px; bottom: -34px; width: 190px; height: 190px; perspective: 700px; cursor: pointer; --px: 0; --py: 0; }
-  .chip-tilt, .chip-float, .chip-body { position: absolute; inset: 0; transform-style: preserve-3d; }
-  .chip-tilt { transform: rotateX(calc(58deg + var(--py) * -16deg)) rotateZ(calc(-32deg + var(--px) * 26deg)); transition: transform .25s ease-out; }
-  .chip-float { animation: chipfloat 7s ease-in-out infinite; }
-  .is-spin .chip-float { animation: chipflip 1.1s cubic-bezier(.3, .7, .2, 1); }
-  .chip-body { inset: 35px; }
-  .chip-board { position: absolute; inset: -34px; transform: translateZ(-22px); border: 1px dashed var(--line); border-radius: 6px; background: color-mix(in srgb, var(--bg-2) 70%, transparent); background-image: linear-gradient(var(--line-soft) 1px, transparent 1px), linear-gradient(90deg, var(--line-soft) 1px, transparent 1px); background-size: 14px 14px; }
-  .face { position: absolute; display: block; backface-visibility: hidden; }
-  .f-top, .f-bottom { inset: 0; border-radius: 3px; }
-  .f-top { transform: translateZ(9px); background: linear-gradient(145deg, color-mix(in srgb, var(--card) 70%, var(--text)), var(--card)); border: 1px solid var(--line); display: grid; place-items: center; }
-  .f-top::before { content: ""; position: absolute; width: 5px; height: 5px; border-radius: 50%; top: 7px; inset-inline-start: 7px; background: var(--line); }
-  .f-top em { font: 700 1.5rem var(--font-mono); font-style: normal; color: var(--signal); letter-spacing: .04em; text-shadow: 0 0 14px color-mix(in srgb, var(--signal) 70%, transparent); animation: chipglow 3s ease-in-out infinite; }
-  .f-bottom { transform: translateZ(-9px) rotateY(180deg); background: var(--card); }
-  .f-n, .f-s { left: 0; right: 0; height: 18px; background: color-mix(in srgb, var(--card) 80%, #000); }
-  .f-n { top: 0; transform: rotateX(-90deg); transform-origin: top; }
-  .f-s { bottom: 0; transform: rotateX(90deg); transform-origin: bottom; }
-  .f-e, .f-w { top: 0; bottom: 0; width: 18px; background: color-mix(in srgb, var(--card) 70%, #000); }
-  .f-e { right: 0; transform: rotateY(90deg); transform-origin: right; } .f-w { left: 0; transform: rotateY(-90deg); transform-origin: left; }
-  .pins { position: absolute; display: flex; justify-content: space-between; }
-  .pins b { display: block; background: linear-gradient(var(--copper), color-mix(in srgb, var(--copper) 55%, #000)); border-radius: 1px; }
-  .pins-n, .pins-s { left: 9px; right: 9px; height: 14px; } .pins-n b, .pins-s b { width: 5px; height: 14px; }
-  .pins-n { top: -13px; } .pins-s { bottom: -13px; }
-  .pins-e, .pins-w { top: 9px; bottom: 9px; width: 14px; flex-direction: column; } .pins-e b, .pins-w b { width: 14px; height: 5px; }
-  .pins-e { right: -13px; } .pins-w { left: -13px; }
-}
-@keyframes chipfloat { 0%, 100% { transform: translateZ(0) rotateZ(-6deg); } 50% { transform: translateZ(18px) rotateZ(6deg); } }
-@keyframes chipflip { to { transform: translateZ(26px) rotateZ(360deg); } }
-@keyframes chipglow { 50% { opacity: .55; } }
-@media (prefers-reduced-motion: reduce) { .chip3d { display: none !important; } .ambient { display: none; } }
+
 
 
 /* ==========================================================================
@@ -436,7 +405,6 @@ html[dir="rtl"] .stack-copy li { padding: .7rem 1rem .7rem 0; }
 .stack-copy li b { font-family: var(--font-display); font-size: 1.05rem; }
 .stack-copy li span { color: var(--signal); font: 500 .8rem var(--font-mono); }
 .stack-copy li small { color: var(--muted); font-size: .86rem; }
-.iso { --ix: 0deg; --iy: 0deg; display: grid; place-items: center; height: 420px; perspective: 1200px; }
 .iso-scene { position: relative; width: 250px; height: 250px; transform-style: preserve-3d; transform: rotateX(calc(58deg + var(--ix))) rotateZ(calc(-38deg + var(--iy))); transition: transform .25s ease-out; }
 .iso-layer { position: absolute; inset: 0; border: 1.5px solid var(--signal); border-radius: 6px; background: color-mix(in srgb, var(--card) 72%, transparent); transform: translateZ(var(--z)); transform-style: preserve-3d; animation: layerfloat 6s ease-in-out infinite; }
 .iso-hw { --z: 0px; border-color: var(--copper); background-image: linear-gradient(color-mix(in srgb, var(--copper) 28%, transparent) 1px, transparent 1px), linear-gradient(90deg, color-mix(in srgb, var(--copper) 28%, transparent) 1px, transparent 1px); background-size: 25px 25px; }
@@ -451,7 +419,6 @@ html[dir="rtl"] .stack-copy li { padding: .7rem 1rem .7rem 0; }
 @media (max-width: 900px), (pointer: coarse) { .fx-canvas { display: none; } }
 @media (max-width: 900px) {
   .stack { grid-template-columns: 1fr; }
-  .iso { height: 330px; order: -1; }
   .iso-scene { width: 200px; height: 200px; }
   .iso-fw { --z: 70px; } .iso-ui { --z: 140px; }
 }

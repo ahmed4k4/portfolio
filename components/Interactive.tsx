@@ -62,33 +62,56 @@ export function BackgroundFX() {
   return <canvas ref={ref} className="fx-canvas" aria-hidden="true" />
 }
 
-/** One delegated pointer listener: 3D tilt + light spot on `.tilt`, and mouse-driven rotation of `.iso`. */
+/**
+ * One delegated pointer listener for the whole site:
+ *  - 3D tilt on `.tilt` (project cards, portrait)
+ *  - light spot that follows the pointer on every `.card`
+ *  - mouse-driven rotation of every visible 3D scene (`[data-scene]`)
+ *  - a small magnetic pull on buttons
+ * Desktop with a fine pointer only; everything is skipped for reduced motion.
+ */
 export function PointerEffects() {
   useEffect(() => {
     if (!fine()) return
     let raf = 0
     let ev: PointerEvent | null = null
+    let magnet: HTMLElement | null = null
     const run = () => {
       raf = 0
       if (!ev) return
-      const target = (ev.target as HTMLElement | null)?.closest<HTMLElement>('.tilt')
-      if (target) {
-        const r = target.getBoundingClientRect(), x = (ev.clientX - r.left) / r.width, y = (ev.clientY - r.top) / r.height
-        target.style.setProperty('--ry', ((x - .5) * 9).toFixed(2) + 'deg')
-        target.style.setProperty('--rx', ((.5 - y) * 7).toFixed(2) + 'deg')
-        target.style.setProperty('--mx', (x * 100).toFixed(1) + '%'); target.style.setProperty('--my', (y * 100).toFixed(1) + '%')
+      const el = ev.target as HTMLElement | null
+      const card = el?.closest<HTMLElement>('.card')
+      if (card) {
+        const r = card.getBoundingClientRect()
+        card.style.setProperty('--mx', `${(ev.clientX - r.left).toFixed(0)}px`); card.style.setProperty('--my', `${(ev.clientY - r.top).toFixed(0)}px`)
       }
-      const iso = document.querySelector<HTMLElement>('.iso')
-      if (iso) {
-        const r = iso.getBoundingClientRect()
-        if (r.bottom > 0 && r.top < innerHeight) {
-          iso.style.setProperty('--iy', (((ev.clientX / innerWidth) - .5) * 24).toFixed(1) + 'deg')
-          iso.style.setProperty('--ix', (((ev.clientY / innerHeight) - .5) * -14).toFixed(1) + 'deg')
-        }
+      const tilt = el?.closest<HTMLElement>('.tilt')
+      if (tilt) {
+        const r = tilt.getBoundingClientRect(), x = (ev.clientX - r.left) / r.width, y = (ev.clientY - r.top) / r.height
+        tilt.style.setProperty('--ry', ((x - .5) * 9).toFixed(2) + 'deg')
+        tilt.style.setProperty('--rx', ((.5 - y) * 7).toFixed(2) + 'deg')
       }
+      const btn = el?.closest<HTMLElement>('.btn')
+      if (magnet && magnet !== btn) { magnet.style.removeProperty('translate'); magnet = null }
+      if (btn) {
+        const r = btn.getBoundingClientRect()
+        btn.style.translate = `${((ev.clientX - (r.left + r.width / 2)) * .12).toFixed(1)}px ${((ev.clientY - (r.top + r.height / 2)) * .22).toFixed(1)}px`
+        magnet = btn
+      }
+      const vh = innerHeight
+      document.querySelectorAll<HTMLElement>('[data-scene]').forEach((sc) => {
+        const r = sc.getBoundingClientRect()
+        if (r.bottom < 0 || r.top > vh) return
+        sc.style.setProperty('--iy', (((ev!.clientX / innerWidth) - .5) * 28).toFixed(1) + 'deg')
+        sc.style.setProperty('--ix', (((ev!.clientY / vh) - .5) * -16).toFixed(1) + 'deg')
+      })
     }
     const move = (e: PointerEvent) => { ev = e; if (!raf) raf = requestAnimationFrame(run) }
-    const out = (e: PointerEvent) => { const t = (e.target as HTMLElement | null)?.closest<HTMLElement>('.tilt'); if (t) { t.style.setProperty('--rx', '0deg'); t.style.setProperty('--ry', '0deg') } }
+    const out = (e: PointerEvent) => {
+      const el = e.target as HTMLElement | null
+      const t = el?.closest<HTMLElement>('.tilt'); if (t) { t.style.setProperty('--rx', '0deg'); t.style.setProperty('--ry', '0deg') }
+      const b = el?.closest<HTMLElement>('.btn'); if (b) b.style.removeProperty('translate')
+    }
     addEventListener('pointermove', move, { passive: true }); addEventListener('pointerout', out, { passive: true })
     return () => { cancelAnimationFrame(raf); removeEventListener('pointermove', move); removeEventListener('pointerout', out) }
   }, [])
