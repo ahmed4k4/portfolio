@@ -93,3 +93,12 @@ export function PerfGuard() {
   }, [])
   return null
 }
+
+/** Keeps <html lang/dir> in step with the page language on client-side navigation (the boot script only runs on a full load). */
+export function LangSync({ lang }: { lang: 'en' | 'ar' }) {
+  useEffect(() => {
+    const d = document.documentElement
+    d.lang = lang; d.dir = lang === 'ar' ? 'rtl' : 'ltr'
+  }, [lang])
+  return null
+}

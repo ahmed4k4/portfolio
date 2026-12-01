@@ -5,6 +5,7 @@ import PageShell from './PageShell'
 import WorkSection from './WorkSection'
 import GitHubStats, { GitHubHeroMetrics } from './GitHubStats'
 import Scene3D from './Scene3D'
+import ContactForm from './ContactForm'
 import { SocialRow } from './SocialLinks'
 import { toCard } from '../lib/cards'
 import { ui } from '../lib/ui'
@@ -108,6 +109,7 @@ export default function HomeView({ lang, data: c }: { lang: Lang; data: Content 
             {cv && <a className="btn btn-ghost" href={cv} download><Download size={17} aria-hidden="true" />{t.downloadCv}</a>}
           </div>
           <SocialRow links={c.links.filter((l) => l.group === 'personal')} lang={lang} />
+          <ContactForm lang={lang} />
         </div>
         <Scene3D variant="orbit" size="sm" />
       </div>

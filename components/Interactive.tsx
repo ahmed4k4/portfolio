@@ -99,6 +99,8 @@ export function PointerEffects() {
         magnet = btn
       }
       const vh = innerHeight
+      const rs = document.documentElement.style
+      rs.setProperty('--ptx', ((ev.clientX / innerWidth) - .5).toFixed(3)); rs.setProperty('--pty', ((ev.clientY / vh) - .5).toFixed(3))
       document.querySelectorAll<HTMLElement>('[data-scene]').forEach((sc) => {
         const r = sc.getBoundingClientRect()
         if (r.bottom < 0 || r.top > vh) return

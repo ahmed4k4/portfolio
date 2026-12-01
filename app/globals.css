@@ -314,7 +314,7 @@ html[dir="rtl"] .traces { transform: scaleX(-1); }
 .float-chip-1 { inset-inline-start: -2rem; top: 10%; } .float-chip-2 { inset-inline-end: -1rem; top: 34%; animation-delay: -2s; } .float-chip-3 { display: none; }
 
 .marquee { overflow: hidden; direction: ltr; margin-top: clamp(1.8rem, 4vw, 3rem); border-block: 1px solid var(--line); background: var(--bg-2); -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); }
-.marquee-track { display: flex; gap: 2.2rem; width: max-content; padding-block: .85rem; animation: marq 70s linear infinite; will-change: transform; }
+.marquee-track { display: flex; gap: 2.2rem; width: max-content; padding-block: .85rem; animation: marq 190s linear infinite; will-change: transform; }
 .marquee-track span { display: inline-flex; align-items: center; gap: 2.2rem; color: var(--muted); font: 500 .85rem var(--font-mono); white-space: nowrap; }
 .marquee-track span::after { content: ""; width: 5px; height: 5px; background: var(--signal); transform: rotate(45deg); }
 
@@ -332,7 +332,7 @@ html[dir="rtl"] .progress { transform-origin: 100% 50%; }
 /* ---------- phones & touch: lighter, calmer, easier to read ---------- */
 @media (max-width: 900px), (pointer: coarse) {
   .traces, .float-chip { display: none; }
-  .marquee-track { animation-duration: 90s; }
+  .marquee-track { animation-duration: 240s; }
 }
 @media (max-width: 560px) {
   :root { --gutter: 1rem; }
