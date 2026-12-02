@@ -26,8 +26,8 @@ const CITY: [number, number, number][] = [[0, 0, 70], [1, 0, 120], [2, 0, 50], [
 
 type Box = [left: number, top: number, width: number, height: number, kind?: 'fill' | 'dash' | 'dot' | 'dotfill']
 type Layer = { name: [string, string]; boxes: Box[]; tone?: 'copper' }
-const lines = (n: number, top = 22, step = 10): Box[] => Array.from({ length: n }, (_, i) => [14, top + i * step, i % 3 === 2 ? 44 : 72, 4, 'fill'])
-const nodes = (pts: [number, number][]): Box[] => pts.map(([l, t], i) => [l, t, 12, 12, i % 3 === 0 ? 'dotfill' : 'dot'])
+const lines = (n: number, top = 22, step = 10): Box[] => Array.from({ length: n }, (_, i): Box => [14, top + i * step, i % 3 === 2 ? 44 : 72, 4, 'fill'])
+const nodes = (pts: [number, number][]): Box[] => pts.map(([l, t], i): Box => [l, t, 12, 12, i % 3 === 0 ? 'dotfill' : 'dot'])
 
 // Top layer first. Pure data -> CSS 3D, so each page and section gets a different light-weight drawing (EN / AR labels).
 const LAYERS: Record<LayerKind, Layer[]> = {

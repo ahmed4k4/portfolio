@@ -48,7 +48,7 @@ export async function POST(req: Request) {
   const ip = (req.headers.get('x-forwarded-for') || 'local').split(',')[0].trim()
   if (limited(ip)) return fail('rate_limited', 429)
 
-  const to = process.env.CONTACT_TO_EMAIL || (site as { identity?: { email?: string } }).identity?.email || ''
+  const to = process.env.CONTACT_TO_EMAIL || (site as unknown as { identity?: { email?: string } }).identity?.email || ''
   if (!to) return fail('not_configured', 500)
   const when = new Date().toLocaleString('en-GB', { timeZone: 'Africa/Cairo', dateStyle: 'full', timeStyle: 'short' }) + ' (Cairo)'
   const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'ahmed4k4.vercel.app'
