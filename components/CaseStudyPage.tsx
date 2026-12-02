@@ -4,9 +4,11 @@ import type { Content, I18n, Lang, Project } from '../src/core/src'
 import { tr } from '../src/core/src'
 import { ui } from '../lib/ui'
 import PageShell from './PageShell'
-import Scene3D, { type SceneVariant } from './Scene3D'
+import Scene3D, { type SceneVariant, type LayerKind } from './Scene3D'
 
 const VARIANT: Record<string, SceneVariant> = { web: 'cube', ai: 'orbit', embedded: 'stack', hardware: 'stack', robotics: 'orbit' }
+
+const LAYER_OF: Record<string, string> = { web: 'web', embedded: 'embedded', hardware: 'embedded', robotics: 'embedded', ai: 'ai' }
 
 export default function CaseStudyPage({ lang, data, project }: { lang: Lang; data: Content; project: Project }) {
   const t = ui(lang)
@@ -33,6 +35,7 @@ export default function CaseStudyPage({ lang, data, project }: { lang: Lang; dat
           {block(t.role, project.caseStudy.role)}{block(t.problem, project.caseStudy.problem)}{block(t.solution, project.caseStudy.solution)}
           {block(t.architecture, project.caseStudy.architecture)}{block(t.result, project.caseStudy.result)}
         </div>
+        <div className="sec-scene case-scene hide-lite"><p className="muted">{lang === 'ar' ? 'هيكل المشروع طبقة فوق طبقة.' : 'The project, layer by layer.'}</p><Scene3D variant="layers" kind={(LAYER_OF[project.categoryId] ?? 'web') as LayerKind} lang={lang} size="sm" reveal="zoom" /></div>
         {project.url && project.url !== '#' && <a className="btn btn-primary" href={project.url} target="_blank" rel="noopener noreferrer">{t.visit}<ArrowUpRight size={16} aria-hidden="true" /></a>}
       </article>
     </PageShell>

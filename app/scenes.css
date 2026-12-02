@@ -167,44 +167,15 @@ html[dir="rtl"].js .rv[data-rv="end"].is-in { animation-name: slidestart; }
 .cf-msg.is-ok { color: #2fa36b; } .cf-msg.is-err { color: #d9534f; }
 @media (max-width: 560px) { .contact-form .cf-row { grid-template-columns: 1fr; } }
 
-/* ---------- decorative 3D objects in the margins ---------- */
-.deco3d { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
-.shell { overflow-x: clip; }
-.d3 { position: absolute; width: var(--s); height: var(--s); perspective: 600px; opacity: .6; filter: drop-shadow(0 0 14px color-mix(in srgb, var(--signal) 45%, transparent));
-  translate: calc(var(--ptx, 0) * var(--dp) * -40px) calc(var(--scroll, 0) * var(--dp) * -30vh);
-  translate: calc(var(--ptx, 0) * var(--dp) * -40px + cos(calc(var(--scroll, 0) * var(--f) * 1turn)) * 5vw) calc(sin(calc(var(--scroll, 0) * var(--f) * 1turn)) * 24vh * var(--dp)); transition: translate .35s ease-out; }
-.d3 > .dz { display: block; position: absolute; inset: 0; animation: d3float 11s ease-in-out infinite alternate; animation-delay: var(--dl); }
-@keyframes d3float { from { transform: translate3d(0, -14px, 0) scale(.96); } to { transform: translate3d(10px, 18px, 0) scale(1.06); } }
-.d3 > .dz > b { position: absolute; inset: 0; transform-style: preserve-3d; rotate: 1 1 0 calc(var(--scroll, 0) * 1080deg * var(--dp)); animation: d3spin 24s linear infinite; animation-delay: var(--dl); }
-.d3 i { position: absolute; display: block; border: 1.5px solid var(--signal); background: color-mix(in srgb, var(--signal) 10%, transparent); }
-@keyframes d3spin { to { transform: rotateX(360deg) rotateY(360deg); } }
-.d3-cube i.f { inset: 0; }
-.d3-cube .f0 { transform: translateZ(calc(var(--s) / 2)); } .d3-cube .f1 { transform: rotateY(180deg) translateZ(calc(var(--s) / 2)); }
-.d3-cube .f2 { transform: rotateY(90deg) translateZ(calc(var(--s) / 2)); } .d3-cube .f3 { transform: rotateY(-90deg) translateZ(calc(var(--s) / 2)); }
-.d3-cube .f4 { transform: rotateX(90deg) translateZ(calc(var(--s) / 2)); } .d3-cube .f5 { transform: rotateX(-90deg) translateZ(calc(var(--s) / 2)); }
-.d3-ring i.rg { inset: 0; border-radius: 50%; background: none; border-color: var(--copper); }
-.d3-ring .r2 { transform: rotateY(60deg); } .d3-ring .r3 { transform: rotateY(120deg); }
-.d3-gem i.gm { inset: 0; border-radius: 2px; }
-.d3-gem .gm0 { transform: rotateY(0) rotate(45deg); } .d3-gem .gm1 { transform: rotateY(90deg) rotate(45deg); }
-.d3-gem .gm2 { transform: rotateY(45deg) rotate(45deg); border-color: var(--copper); } .d3-gem .gm3 { transform: rotateY(135deg) rotate(45deg); border-color: var(--copper); }
-.d3-grid i.plane { inset: 0; border-color: var(--line); background-image: linear-gradient(var(--signal) 1px, transparent 1px), linear-gradient(90deg, var(--signal) 1px, transparent 1px); background-size: 25% 25%; opacity: .6; transform: rotateX(65deg); }
-.d3-grid > .dz > b { animation-name: d3sway; animation-duration: 14s; animation-direction: alternate; animation-timing-function: ease-in-out; }
-@keyframes d3sway { from { transform: rotateZ(-25deg); } to { transform: rotateZ(35deg); } }
-.d3-tri i.tr { inset: 0; border: 0; background: none; clip-path: polygon(50% 0, 100% 100%, 0 100%); background: color-mix(in srgb, var(--signal) 22%, transparent); }
-.d3-tri .tr1 { transform: rotateY(60deg); background: color-mix(in srgb, var(--copper) 22%, transparent); } .d3-tri .tr2 { transform: rotateY(120deg); }
-
-/* more drifting background particles, reacting to scroll + pointer */
-.fx-back u { position: absolute; display: block; width: 8px; height: 8px; border: 1.5px solid var(--signal); border-radius: 2px; opacity: .22; animation: fxfloat 18s ease-in-out infinite alternate; translate: calc(var(--ptx, 0) * var(--k, 1) * -26px) calc(var(--scroll, 0) * var(--k, 1) * -420px); }
-@keyframes fxfloat { from { transform: translateY(0) rotate(0); } to { transform: translateY(-5vh) rotate(180deg); } }
-.fx-back u:nth-of-type(3n) { border-radius: 50%; border-color: var(--copper); width: 12px; height: 12px; }
-.fx-back u:nth-of-type(4n) { width: 5px; height: 5px; background: var(--signal); border: 0; opacity: .3; }
-.fx-back u:nth-of-type(1) { left: 6%; top: 18%; --k: 1.2; } .fx-back u:nth-of-type(2) { left: 18%; top: 72%; --k: .6; animation-delay: -4s; }
-.fx-back u:nth-of-type(3) { left: 31%; top: 38%; --k: 1.8; animation-delay: -9s; } .fx-back u:nth-of-type(4) { left: 44%; top: 85%; --k: 1; animation-delay: -2s; }
-.fx-back u:nth-of-type(5) { left: 55%; top: 12%; --k: .8; animation-delay: -7s; } .fx-back u:nth-of-type(6) { left: 63%; top: 55%; --k: 1.5; animation-delay: -12s; }
-.fx-back u:nth-of-type(7) { left: 72%; top: 28%; --k: 2; animation-delay: -5s; } .fx-back u:nth-of-type(8) { left: 81%; top: 78%; --k: .7; animation-delay: -10s; }
-.fx-back u:nth-of-type(9) { left: 90%; top: 45%; --k: 1.3; animation-delay: -3s; } .fx-back u:nth-of-type(10) { left: 95%; top: 10%; --k: .9; animation-delay: -8s; }
-.fx-back u:nth-of-type(11) { left: 12%; top: 52%; --k: 1.6; animation-delay: -6s; } .fx-back u:nth-of-type(12) { left: 38%; top: 62%; --k: 1.1; animation-delay: -11s; }
-.fx-back u:nth-of-type(13) { left: 68%; top: 90%; --k: 1.4; animation-delay: -1s; } .fx-back u:nth-of-type(14) { left: 25%; top: 8%; --k: .5; animation-delay: -13s; }
-.lite .fx-back u, .lite .deco3d { display: none; }
-@media (max-width: 900px) { .deco3d { display: none; } .fx-back u:nth-of-type(n+7) { display: none; } }
-@media (prefers-reduced-motion: reduce) { .d3 > .dz, .d3 > .dz > b, .fx-back u { animation: none; } .d3 { translate: none; } }
+/* ---------- night sky: twinkling parallax stars + shooting stars ---------- */
+.fx-back { --star: color-mix(in srgb, var(--text) 85%, transparent); }
+.star-layer { position: absolute; top: 0; left: 0; display: block; width: var(--sz); height: var(--sz); border-radius: 50%; background: transparent; opacity: .8; animation: twinkle 5s ease-in-out infinite alternate; translate: calc(var(--ptx, 0) * var(--k) * -10px) calc(var(--scroll, 0) * var(--k) * -40vh); will-change: transform, opacity; }
+.star-layer:nth-of-type(3) { filter: drop-shadow(0 0 3px var(--star)); opacity: .8; }
+@keyframes twinkle { 0% { opacity: .25; } 50% { opacity: .75; } 100% { opacity: .4; } }
+.meteor { position: absolute; display: block; width: 140px; height: 1.5px; border-radius: 2px; opacity: 0; transform: rotate(-35deg); background: linear-gradient(270deg, #fff, var(--star) 12%, transparent); filter: drop-shadow(0 0 4px var(--signal)); animation: shoot 9s linear infinite; }
+@keyframes shoot { 0% { opacity: 0; translate: 0 0; } 2% { opacity: 1; } 9% { opacity: 0; translate: -42vw 30vh; } 100% { opacity: 0; translate: -42vw 30vh; } }
+html[data-theme="light"] .fx-back { --star: color-mix(in srgb, var(--signal) 70%, var(--text)); }
+.lite .meteor, .lite .star-layer:nth-of-type(n+3) { display: none; }
+.lite .star-layer { animation: none; opacity: .4; translate: none; }
+@media (prefers-reduced-motion: reduce) { .star-layer, .meteor { animation: none; } .meteor { display: none; } }
+.case-scene { margin-top: 2rem; padding: 1.5rem; border: 1px dashed var(--line); border-radius: var(--r-card); }

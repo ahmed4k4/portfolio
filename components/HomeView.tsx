@@ -65,11 +65,11 @@ export default function HomeView({ lang, data: c }: { lang: Lang; data: Content 
       </div>
     ),
     skills: () => (
-      <div className="grid grid-skills">{groups.map((g) => {
+      <div className="sec-scene"><div className="grid grid-skills">{groups.map((g) => {
         const Icon = GROUP_ICON[g] ?? Sparkles
         return <div className="card skill-group rv" key={g}><h3><Icon size={17} strokeWidth={1.75} aria-hidden="true" />{g}</h3>
           <ul>{c.skills.filter((s) => s.group === g).map((s) => <li key={s.id}>{s.name}{tr(s.level, lang) && <em>{tr(s.level, lang)}</em>}</li>)}</ul></div>
-      })}</div>
+      })}</div><Scene3D variant="orbit" size="sm" className="hide-lite" reveal="zoom" /></div>
     ),
     experience: () => (
       <div className="sec-scene"><ol className="timeline">{c.experience.map((e) => (
@@ -93,12 +93,14 @@ export default function HomeView({ lang, data: c }: { lang: Lang; data: Content 
       ) })}</div><Scene3D variant="layers" kind="web" lang={lang} size="sm" className="hide-lite" reveal="zoom" /></div>
     ),
     education: () => (
-      <div className="grid grid-cards">{c.education.map((e) => (
+      <div className="sec-scene"><div className="grid grid-cards">{c.education.map((e) => (
         <div className="card service rv" key={e.id}><span className="icon-box"><GraduationCap size={22} strokeWidth={1.5} aria-hidden="true" /></span>
           <h3>{tr(e.title, lang)}</h3><p>{tr(e.place, lang)} · {tr(e.period, lang)}</p></div>
-      ))}</div>
+      ))}</div><Scene3D variant="sheets" labels={[lang === 'ar' ? 'التعليم' : 'Education']} size="sm" className="hide-lite" reveal="zoom" /></div>
     ),
-    achievements: () => <ul className="checklist">{c.achievements.map((a) => <li className="rv" key={a.id}>{tr(a.title, lang)}</li>)}</ul>,
+    achievements: () => (
+      <div className="sec-scene"><ul className="checklist">{c.achievements.map((a) => <li className="rv" key={a.id}>{tr(a.title, lang)}</li>)}</ul><Scene3D variant="cube" size="sm" className="hide-lite" reveal="zoom" /></div>
+    ),
     contact: () => (
       <div className="contact-band rv">
         <div>

@@ -11,7 +11,7 @@ export const UI = {
     downloadCv: 'Download CV', allCv: 'All CV versions', email: 'Email me', github: 'GitHub profile', whatsapp: 'WhatsApp', topOfPage: 'Back to top',
     gh: {
       title: 'Live from GitHub', lead: 'Numbers below come straight from the GitHub API and refresh automatically.',
-      repos: 'Public repositories', stars: 'Stars', forks: 'Forks', followers: 'Followers', prs: 'Pull requests opened', issues: 'Issues opened', commits: 'Commits (last year)', commitsAll: 'Public commits', languages: 'Main languages', langCount: 'Languages', latest: 'Latest repositories', updated: 'Updated', open: 'Open GitHub profile',
+      repos: 'Public repositories', stars: 'Stars', forks: 'Forks', followers: 'Followers', prs: 'Pull requests opened', issues: 'Issues opened', commits: 'Commits (last year)', commitsAll: 'Public commits', languages: 'Main languages', langCount: 'Top languages', latest: 'Latest repositories', updated: 'Updated', open: 'Open GitHub profile',
       loading: 'Loading GitHub data…', failed: 'GitHub data is temporarily unavailable.', retry: 'Try again', publicOnly: 'Only public activity is counted. Private repositories are never included.',
       sourceLive: 'Live API', sourceSnapshot: 'Profile workflow', sourcePublic: 'Public API', sourceLast: 'Last confirmed numbers',
     },
@@ -28,7 +28,7 @@ export const UI = {
     downloadCv: 'تحميل السيرة الذاتية', allCv: 'كل نسخ السيرة الذاتية', email: 'راسلني', github: 'حساب GitHub', whatsapp: 'واتساب', topOfPage: 'العودة للأعلى',
     gh: {
       title: 'مباشر من GitHub', lead: 'الأرقام هنا تُجلب مباشرة من GitHub API وتتحدّث تلقائيًا.',
-      repos: 'المستودعات العامة', stars: 'النجوم', forks: 'التفرعات', followers: 'المتابعون', prs: 'طلبات الدمج', issues: 'المشكلات المفتوحة', commits: 'الـCommits (آخر سنة)', commitsAll: 'الـCommits (منذ البداية)', languages: 'أكثر اللغات استخدامًا', langCount: 'اللغات', latest: 'أحدث المستودعات', updated: 'آخر تحديث', open: 'فتح حساب GitHub',
+      repos: 'المستودعات العامة', stars: 'النجوم', forks: 'التفرعات', followers: 'المتابعون', prs: 'طلبات الدمج', issues: 'المشكلات المفتوحة', commits: 'الـCommits (آخر سنة)', commitsAll: 'الـCommits (منذ البداية)', languages: 'أكثر اللغات استخدامًا', langCount: 'أعلى اللغات', latest: 'أحدث المستودعات', updated: 'آخر تحديث', open: 'فتح حساب GitHub',
       loading: 'جارٍ تحميل بيانات GitHub…', failed: 'بيانات GitHub غير متاحة مؤقتًا.', retry: 'إعادة المحاولة', publicOnly: 'يتم احتساب النشاط العام فقط، ولا تُحسب المستودعات الخاصة.',
       sourceLive: 'API مباشر', sourceSnapshot: 'Workflow الملف الشخصي', sourcePublic: 'API عام', sourceLast: 'آخر أرقام مؤكدة',
     },

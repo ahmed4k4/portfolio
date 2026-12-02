@@ -42,7 +42,7 @@ const BOOT = `(function(){try{var d=document.documentElement,q=location.pathname
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" dir="ltr" data-theme="dark" suppressHydrationWarning>
+    <html lang="en" dir="ltr" data-theme="dark" data-scroll-behavior="smooth" suppressHydrationWarning>
       <head><script dangerouslySetInnerHTML={{ __html: BOOT }} /></head>
       <body>
         <JsonLd data={identitySchema(SITE, content)} />
