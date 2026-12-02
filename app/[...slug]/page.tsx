@@ -36,7 +36,15 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     en: { web: 'Web Engineering', embedded: 'Embedded Systems & IoT', ai: 'AI & Automation', projects: 'Selected Engineering Projects', cv: 'CV Downloads' },
     ar: { web: 'هندسة الويب', embedded: 'الأنظمة المدمجة وإنترنت الأشياء', ai: 'الذكاء الاصطناعي والأتمتة', projects: 'المشاريع الهندسية', cv: 'تحميل السيرة الذاتية' },
   }
-  const title = project ? tr(project.title, lang) : view ? `${pageNames[lang][view]} — ${active.identity.name[lang]}` : tr(active.seo.title, lang)
+  const viewTitles = {
+    en: { web: 'Full-Stack Web Developer in Cairo: Next.js Platforms', embedded: 'Embedded Systems & IoT Engineer: ESP32, Arduino, AVR', ai: 'AI & Automation Projects: Chatbots, Workflows, Vision', projects: 'Engineering Projects: Web, Embedded & Robotics', cv: 'CV: Computer Engineering, Web & Embedded' },
+    ar: { web: 'مطور ويب متكامل في القاهرة: منصات Next.js', embedded: 'مهندس أنظمة مدمجة وIoT: ESP32 وArduino وAVR', ai: 'مشاريع الذكاء الاصطناعي والأتمتة', projects: 'مشاريع هندسية: ويب وأنظمة مدمجة وروبوتات', cv: 'السيرة الذاتية: هندسة حاسبات وويب وأنظمة مدمجة' },
+  }
+  const brand = lang === 'ar' ? 'أحمد عادل فكري' : 'Ahmed Adel Fekry'
+  const category = project ? active.categories.find((k) => k.id === project.categoryId) : undefined
+  const title = project
+    ? `${tr(project.title, lang)}${category ? `: ${tr(category.name, lang)}` : ''} | ${brand}`
+    : view ? `${viewTitles[lang][view]} | ${brand}` : tr(active.seo.title, lang)
   const descriptions = {
     en: { web: 'Full-stack web platforms, business systems, e-commerce, secure learning products and data-driven applications.', embedded: 'Embedded firmware, Arduino, AVR, ESP32, IoT, PCB-oriented hardware and robotics prototypes.', ai: 'AI-assisted product workflows, intelligent automation, computer configuration and edge-AI research.', projects: 'A curated portfolio of web, AI, embedded, IoT, hardware and robotics engineering projects.', cv: 'Download the comprehensive, Web Developer, and Embedded Systems CV versions in PDF and editable Word formats.' },
     ar: { web: 'منصات Full-Stack وأنظمة أعمال وتجارة إلكترونية ومنتجات تعليمية وتطبيقات تعتمد على البيانات.', embedded: 'Firmware وArduino وAVR وESP32 وإنترنت الأشياء والهاردوير وتصميم PCB ونماذج الروبوتات.', ai: 'تطبيقات مدعومة بالذكاء الاصطناعي والأتمتة الذكية وتجميع الحواسيب وأبحاث Edge AI.', projects: 'ملف أعمال منظم لمشروعات الويب والذكاء الاصطناعي والأنظمة المدمجة وإنترنت الأشياء والهاردوير والروبوتات.', cv: 'تحميل نسخ PDF وWord من السيرة الذاتية الشاملة وسيرة مطور الويب وسيرة الأنظمة المدمجة.' },
@@ -47,7 +55,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const siteUrl = siteBase()
   const image = new URL(active.seo.ogImage || '/og.png', siteUrl).toString()
   return {
-    title,
+    title: { absolute: title },
     description,
     keywords: tr(active.seo.keywords, lang).split(',').map(x => x.trim()).filter(Boolean),
     alternates: { canonical: canonicalPath, languages: { en: localizedPath('en'), ar: localizedPath('ar'), 'x-default': localizedPath('en') } },

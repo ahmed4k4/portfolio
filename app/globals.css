@@ -214,8 +214,9 @@ html[dir="rtl"] .portrait img { clip-path: polygon(var(--cut) 0, 100% 0, 100% 10
 .site-header { position: sticky; top: 0; z-index: 100; background: var(--header-bg); border-bottom: 1px solid var(--line);  }
 .site-bar { display: flex; align-items: center; gap: 1rem; width: min(var(--page-w), 100%); height: var(--header-h); margin-inline: auto; padding-inline: var(--gutter); }
 .brand { display: flex; align-items: center; gap: .65rem; min-width: 0; text-decoration: none; flex: none; }
-.brand img, .brand-mark { width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--line); object-fit: cover; object-position: 50% 20%; flex: none; }
-.brand-mark { display: grid; place-items: center; background: var(--bg-2); font-weight: 800; }
+.brand img { width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--line); object-fit: cover; object-position: 50% 20%; flex: none; }
+/* fallback mark shown only when no profile photo is set */
+.brand .brand-logo { border: 0; border-radius: 10px; object-fit: contain; }
 .brand span:last-child { display: grid; line-height: 1.2; min-width: 0; }
 .brand b { font-size: .98rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .brand small { color: var(--muted); font-size: .72rem; white-space: nowrap; }

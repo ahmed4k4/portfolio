@@ -60,7 +60,7 @@ export default function SiteHeader({ lang, nickname, name, photo, active = 'over
     <header className={`site-header${open ? ' is-open' : ''}`}>
       <div className="site-bar">
         <Link className="brand" href={`/${lang}`} aria-label={name} onClick={close}>
-          {photo ? <img src={photo} alt="" width={40} height={40} /> : <span className="brand-mark">A4</span>}
+          {photo ? <img src={photo} alt="" width={40} height={40} /> : <img className="brand-logo" src="/logo-4k4.svg" alt="" width={40} height={40} />}
           <span><b>{nickname || name}</b><small>{t.brandTag}</small></span>
         </Link>
 

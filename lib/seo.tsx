@@ -31,7 +31,10 @@ export function identitySchema(base: string, c: Content): Json[] {
   return [
     {
       '@context': 'https://schema.org', '@type': 'Person', '@id': personId(base),
-      name: c.identity.name.en, alternateName: [c.identity.nickname.en, c.identity.name.ar, c.identity.handle].filter(Boolean),
+      name: c.identity.name.en, givenName: 'Ahmed', familyName: 'Abdelkader',
+      alternateName: [...new Set([c.identity.nickname.en, c.identity.handle, 'Ahmed Adel', 'Ahmed Adel Fekry', 'Ahmed Adel Fekry Abdelkader', c.identity.name.ar, 'أحمد عادل', 'أحمد عادل فكري'].filter(Boolean))],
+      mainEntityOfPage: `${base}/en`, nationality: { '@type': 'Country', name: 'Egypt' },
+      alumniOf: { '@type': 'CollegeOrUniversity', name: 'Modern Academy for Engineering and Technology' },
       url: base, image: abs(base, c.identity.photo || '/uploads/profile.webp'),
       jobTitle: c.identity.role.en, description: c.seo.description.en, email: `mailto:${c.identity.email}`,
       address: { '@type': 'PostalAddress', addressLocality: 'Cairo', addressCountry: 'EG' },
@@ -42,14 +45,15 @@ export function identitySchema(base: string, c: Content): Json[] {
       ...(company ? { url: company.url } : {}), ...(companyGit ? { sameAs: [companyGit.url] } : {}), founder: { '@id': personId(base) },
     },
     {
-      '@context': 'https://schema.org', '@type': 'WebSite', '@id': `${base}/#website`, url: base, name: `${c.identity.nickname.en} — ${c.identity.name.en}`,
-      inLanguage: ['en', 'ar'], publisher: { '@id': personId(base) },
+      '@context': 'https://schema.org', '@type': 'WebSite', '@id': `${base}/#website`, url: base, name: c.identity.nickname.en, alternateName: [c.identity.name.en, 'Ahmed Adel Fekry', c.identity.name.ar, `${c.identity.nickname.en} Portfolio`],
+      description: c.seo.description.en, inLanguage: ['en', 'ar'], publisher: { '@id': personId(base) },
     },
   ]
 }
 
 export function homeSchema(base: string, lang: Lang, c: Content): Json[] {
-  return [{
+  const nav = (['web', 'embedded', 'ai', 'projects', 'cv'] as SpecialtyView[]).map((v) => ({ '@type': 'SiteNavigationElement', name: NAV_LABEL[lang][v], url: `${base}/${lang}/${v}` }))
+  return [...nav.map((n) => ({ '@context': 'https://schema.org', ...n })), {
     '@context': 'https://schema.org', '@type': 'ProfilePage', '@id': `${base}/${lang}#profile`, url: `${base}/${lang}`,
     name: tr(c.seo.title, lang), description: tr(c.seo.description, lang), inLanguage: lang,
     isPartOf: { '@id': `${base}/#website` }, mainEntity: { '@id': personId(base) },

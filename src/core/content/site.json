@@ -38,16 +38,16 @@
   },
   "seo": {
     "title": {
-      "en": "Ahmed Adel (Ahmed4k4) | Full-Stack Web & Embedded Systems Engineer",
-      "ar": "أحمد عادل (Ahmed4k4) | مهندس ويب متكامل وأنظمة مدمجة"
+      "en": "Ahmed Adel Fekry (Ahmed4k4) | Embedded & Full-Stack Engineer",
+      "ar": "أحمد عادل فكري (Ahmed4k4) | مهندس أنظمة مدمجة وويب"
     },
     "description": {
-      "en": "Ahmed Adel (Ahmed4k4), Cairo: full-stack web developer and embedded systems engineer. Next.js platforms, C/C++ firmware, ESP32, IoT and robotics.",
-      "ar": "أحمد عادل (Ahmed4k4) من القاهرة: مطور ويب متكامل ومهندس أنظمة مدمجة. منصات Next.js وبرمجة C/C++ وESP32 وإنترنت الأشياء والروبوتات."
+      "en": "Ahmed Adel Fekry Abdelkader (Ahmed4k4) is a Cairo-based embedded systems and full-stack web engineer: C/C++ firmware, ESP32, IoT, robotics and Next.js platforms. Portfolio, projects and CV.",
+      "ar": "أحمد عادل فكري عبدالقادر (Ahmed4k4) من القاهرة: مهندس أنظمة مدمجة ومطور ويب متكامل. Firmware بـC/C++ وESP32 وإنترنت الأشياء والروبوتات ومنصات Next.js. أعمال وسيرة ذاتية."
     },
     "keywords": {
-      "en": "Ahmed Adel, Ahmed4k4, Computer Engineering, Full Stack Web Developer, Next.js, React, TypeScript, Supabase, Firebase, PostgreSQL, Secure LMS, POS Print Agent, Attendance Management, Customer Management, C, C++, Embedded Systems, Firmware, Arduino, AVR, ATmega32, ESP32, ESP32-S3, IoT, PCB Design, KiCad, Robotics, Smart Home, Fire Fighting Robot, Interactive Robot, PID, Motor Control, ROV, AI PC Builder, DEPI, ITI, Cairo Egypt, FastAPI, Scapy, SQLAlchemy, WebSockets, Framer Motion, React Three Fiber, Network Monitoring, Traffic Analysis, ESP32 OLED Voice Assistant, Miniature Production Line, Computer Vision, AI Chatbot, AI Workflow Automation, Machine Learning Dataset Experiments, Python Automation, Obstacle Avoidance Robot, Bluetooth Robot Car, Power Supply PCB, PN532 NFC Prototype, ESP32-S3 AI Voice Terminal, Assistive Vision and One-Ear Audio Guidance, Laptop-Assisted Computer Vision",
-      "ar": "أحمد عادل, Ahmed4k4, هندسة حاسبات, تطوير ويب, Next.js, React, TypeScript, Supabase, Firebase, PostgreSQL, منصة كورسات, نقاط بيع, طباعة حرارية, الحضور والانصراف, إدارة العملاء, C, C++, أنظمة مدمجة, Firmware, Arduino, AVR, ATmega32, ESP32, ESP32-S3, إنترنت الأشياء, تصميم PCB, KiCad, روبوتات, منزل ذكي, روبوت إطفاء, روبوت تفاعلي, تحكم PID, ROV, تجميع الكمبيوتر بالذكاء الاصطناعي, DEPI, ITI, القاهرة, مصر, FastAPI, Scapy, SQLAlchemy, WebSockets, Framer Motion, React Three Fiber, مراقبة الشبكات, تحليل تدفقات البيانات, مساعد صوتي ESP32 OLED, خط إنتاج مصغر, رؤية حاسوبية, Chatbot, أتمتة Workflows, تجارب تعلم آلي, سكريبتات Python, روبوت تجنب العوائق, سيارة Bluetooth, تصميم PCB لمصدر طاقة, PN532 NFC, وحدة صوتية ESP32-S3 بالذكاء الاصطناعي, مساعد الرؤية والتوجيه الصوتي, رؤية حاسوبية بمساعدة اللابتوب"
+      "en": "Ahmed Adel, Ahmed Adel Fekry, Ahmed Adel Fekry Abdelkader, Ahmed4k4, embedded systems engineer Egypt, full-stack web developer Cairo, ESP32, IoT, robotics, C/C++ firmware, Next.js, Ahmed Adel, Ahmed4k4, Computer Engineering, Full Stack Web Developer, Next.js, React, TypeScript, Supabase, Firebase, PostgreSQL, Secure LMS, POS Print Agent, Attendance Management, Customer Management, C, C++, Embedded Systems, Firmware, Arduino, AVR, ATmega32, ESP32, ESP32-S3, IoT, PCB Design, KiCad, Robotics, Smart Home, Fire Fighting Robot, Interactive Robot, PID, Motor Control, ROV, AI PC Builder, DEPI, ITI, Cairo Egypt, FastAPI, Scapy, SQLAlchemy, WebSockets, Framer Motion, React Three Fiber, Network Monitoring, Traffic Analysis, ESP32 OLED Voice Assistant, Miniature Production Line, Computer Vision, AI Chatbot, AI Workflow Automation, Machine Learning Dataset Experiments, Python Automation, Obstacle Avoidance Robot, Bluetooth Robot Car, Power Supply PCB, PN532 NFC Prototype, ESP32-S3 AI Voice Terminal, Assistive Vision and One-Ear Audio Guidance, Laptop-Assisted Computer Vision",
+      "ar": "أحمد عادل, أحمد عادل فكري, أحمد عادل فكري عبدالقادر, Ahmed4k4, مهندس أنظمة مدمجة, مطور ويب القاهرة, ESP32, إنترنت الأشياء, روبوتات, أحمد عادل, Ahmed4k4, هندسة حاسبات, تطوير ويب, Next.js, React, TypeScript, Supabase, Firebase, PostgreSQL, منصة كورسات, نقاط بيع, طباعة حرارية, الحضور والانصراف, إدارة العملاء, C, C++, أنظمة مدمجة, Firmware, Arduino, AVR, ATmega32, ESP32, ESP32-S3, إنترنت الأشياء, تصميم PCB, KiCad, روبوتات, منزل ذكي, روبوت إطفاء, روبوت تفاعلي, تحكم PID, ROV, تجميع الكمبيوتر بالذكاء الاصطناعي, DEPI, ITI, القاهرة, مصر, FastAPI, Scapy, SQLAlchemy, WebSockets, Framer Motion, React Three Fiber, مراقبة الشبكات, تحليل تدفقات البيانات, مساعد صوتي ESP32 OLED, خط إنتاج مصغر, رؤية حاسوبية, Chatbot, أتمتة Workflows, تجارب تعلم آلي, سكريبتات Python, روبوت تجنب العوائق, سيارة Bluetooth, تصميم PCB لمصدر طاقة, PN532 NFC, وحدة صوتية ESP32-S3 بالذكاء الاصطناعي, مساعد الرؤية والتوجيه الصوتي, رؤية حاسوبية بمساعدة اللابتوب"
     },
     "siteUrl": "https://ahmed4k4.vercel.app",
     "ogImage": "/og.png",
@@ -146,7 +146,7 @@
     },
     {
       "label": "Facebook",
-      "url": "",
+      "url": "https://www.facebook.com/share/1DiTARnjEu/",
       "group": "personal"
     },
     {
