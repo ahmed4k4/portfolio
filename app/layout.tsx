@@ -8,6 +8,9 @@ import './scenes.css'
 import { content, tr } from '../src/core/src'
 import { JsonLd, identitySchema } from '../lib/seo'
 
+// Google Search Console ownership token (the content of the google-site-verification meta tag).
+const GOOGLE_VERIFICATION = '506ndYBG16iCIa5kgesRqLvspEvdSNPHfZ3Svv8VP_U'
+
 const SITE = (process.env.NEXT_PUBLIC_SITE_URL || content.seo.siteUrl || 'https://ahmed4k4.vercel.app').replace(/\/$/, '')
 
 export const metadata: Metadata = {
@@ -26,7 +29,7 @@ export const metadata: Metadata = {
   twitter: { card: 'summary_large_image', title: tr(content.seo.title, 'en'), description: tr(content.seo.description, 'en'), images: [content.seo.ogImage] },
   robots: { index: true, follow: true, googleBot: { index: true, follow: true, 'max-image-preview': 'large', 'max-snippet': -1, 'max-video-preview': -1 } },
   verification: {
-    google: content.seo.googleVerification || process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION || undefined,
+    google: content.seo.googleVerification || process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION || GOOGLE_VERIFICATION,
     other: (content.seo.bingVerification || process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION) ? { 'msvalidate.01': (content.seo.bingVerification || process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION) as string } : undefined,
   },
   icons: { icon: [{ url: '/favicon.svg', type: 'image/svg+xml' }, { url: '/icon-192.png', sizes: '192x192', type: 'image/png' }], apple: '/apple-touch-icon.png' },
