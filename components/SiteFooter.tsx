@@ -39,6 +39,7 @@ export default function SiteFooter({ lang, data }: { lang: Lang; data: Content }
       </div>
       <div className="footer-bar">
         <span>© {new Date().getFullYear()} {tr(data.identity.name, lang)} · {t.footer.rights} · {t.footer.location}</span>
+        <Link href={`/${lang}/privacy`}>{lang === 'ar' ? 'الخصوصية والكوكيز' : 'Privacy & cookies'}</Link>
         <a href="#top"><ArrowUp size={14} aria-hidden="true" />{t.topOfPage}</a>
       </div>
     </footer>

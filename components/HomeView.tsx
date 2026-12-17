@@ -6,6 +6,7 @@ import WorkSection from './WorkSection'
 import GitHubStats, { GitHubHeroMetrics } from './GitHubStats'
 import Scene3D from './Scene3D'
 import ContactForm from './ContactForm'
+import FaqSection from './FaqSection'
 import { SocialRow } from './SocialLinks'
 import { toCard } from '../lib/cards'
 import { ui } from '../lib/ui'
@@ -155,6 +156,7 @@ export default function HomeView({ lang, data: c }: { lang: Lang; data: Content 
             {n.id === 'work' && <section className="section" id="github"><GitHubStats lang={lang} /></section>}
           </div>
         ))}
+        <FaqSection lang={lang} data={c} />
       </div>
     </PageShell>
   )

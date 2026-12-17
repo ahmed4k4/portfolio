@@ -424,3 +424,15 @@ html[dir="rtl"] .stack-copy li { padding: .7rem 1rem .7rem 0; }
   .iso-fw { --z: 70px; } .iso-ui { --z: 140px; }
 }
 @media (prefers-reduced-motion: reduce) { .iso-layer { animation: none; } }
+
+/* FAQ, related projects, privacy */
+.faq { display: grid; gap: .9rem; margin: 0; }
+.faq-item { padding: 1rem 1.2rem; border: 1px solid var(--line-soft); border-radius: 14px; background: color-mix(in srgb, var(--surface, transparent) 70%, transparent); }
+.faq dt { font-weight: 600; margin: 0 0 .35rem; }
+.faq dd { margin: 0; color: var(--muted); line-height: 1.65; }
+.case-related { margin-block: 2.5rem 1rem; }
+.case-related h2 { font-size: 1.1rem; margin: 0 0 .6rem; }
+.case-related ul { display: flex; flex-wrap: wrap; gap: .6rem 1.2rem; list-style: none; padding: 0; margin: 0; }
+.privacy .case-block { max-width: 70ch; }
+.privacy-controls { margin-top: 1rem; padding: 1rem 1.2rem; border: 1px solid var(--line-soft); border-radius: 14px; }
+.footer-bar .privacy-link { margin-inline-start: auto; }

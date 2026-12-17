@@ -1,4 +1,7 @@
 import { NextResponse } from 'next/server'
+import { after } from 'next/server'
+import { cleanPath } from '../../../lib/analytics-core'
+import { recordServerEvent } from '../../../lib/analytics-server'
 import site from '../../../src/core/content/site.json'
 
 export const runtime = 'nodejs'
@@ -37,8 +40,10 @@ const emailHtml = (o: { name: string; email: string; subject: string; message: s
 </table></td></tr></table></body></html>`
 
 export async function POST(req: Request) {
-  const fail = (error: string, status = 400) => NextResponse.json({ ok: false, error }, { status })
   let body: Record<string, unknown>
+  // Analytics only: the outcome is recorded on the server (never the message text). sid/page come from the browser and are validated.
+  const track = (name: 'contact_form_success' | 'contact_form_error', status?: number) => after(() => recordServerEvent(req, { name, sid: typeof body?.sid === 'string' ? body.sid : null, path: cleanPath(typeof body?.page === 'string' ? body.page : '') || '/', props: status ? { status } : {} }))
+  const fail = (error: string, status = 400) => { if (status >= 500) track('contact_form_error', status); return NextResponse.json({ ok: false, error }, { status }) }
   try { body = await req.json() } catch { return NextResponse.json({ ok: false, error: 'invalid', field: 'body' }, { status: 400 }) }
   if (clean(body.website, 200)) return NextResponse.json({ ok: true }) // honeypot: pretend success
   const name = clean(body.name, 120), email = clean(body.email, 200), subject = clean(body.subject, 160), message = clean(body.message, 5000)
@@ -73,6 +78,7 @@ export async function POST(req: Request) {
           signal: AbortSignal.timeout(12000),
         })
     if (!res.ok) { console.warn('[contact] provider status', res.status); return fail('send_failed', 502) }
+    track('contact_form_success')
     return NextResponse.json({ ok: true })
   } catch (e) {
     console.warn('[contact]', (e as Error).message)

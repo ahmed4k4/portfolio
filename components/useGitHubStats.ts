@@ -1,6 +1,7 @@
 'use client'
 import { useCallback, useEffect, useState } from 'react'
 import type { GitHubStatsPayload } from '../lib/github-stats'
+import { track } from '../lib/analytics-client'
 
 let cache: { data: GitHubStatsPayload; at: number } | null = null
 let inflight: Promise<GitHubStatsPayload> | null = null
@@ -10,7 +11,7 @@ function load(force: boolean): Promise<GitHubStatsPayload> {
   if (!force && cache && Date.now() - cache.at < TTL) return Promise.resolve(cache.data)
   if (inflight) return inflight
   inflight = fetch('/api/github-stats', { cache: 'no-store' })
-    .then((res) => { if (!res.ok) throw new Error(`stats ${res.status}`); return res.json() as Promise<GitHubStatsPayload> })
+    .then((res) => { if (!res.ok) { track('api_failure', { props: { endpoint: '/api/github-stats', status: res.status } }); throw new Error(`stats ${res.status}`) }; return res.json() as Promise<GitHubStatsPayload> })
     .then((data) => { cache = { data, at: Date.now() }; return data })
     .finally(() => { inflight = null })
   return inflight

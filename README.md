@@ -88,3 +88,17 @@ The canonical host is set in metadata, hreflang alternates, project URLs, robots
 ## Release validation
 
 The package report documents static validation and CV visual review. A full dependency-installed production build and real-device browser QA must be run after `npm install` in a network-enabled environment. The live Supabase migration, Auth UUID grant, Vercel deployment, Search Console submission and GitHub push are owner-side steps and have not been performed by this local package build.
+
+## Analytics (privacy-first, first-party)
+
+Events go from `components/Tracker.tsx` to `POST /api/collect`, are validated again on the server (`lib/analytics-core.ts`) and stored in Supabase through the `analytics_track` RPC. Only admins can read them (`is_admin()` inside every reporting RPC). Stored: random visitor id, random session id, page path without query or hash, channel, referrer host, UTM values, device class, browser, OS, country (from the CDN header). Never stored: IP address, user agent string, cookies, fingerprints, GPS, form text. Do-Not-Track, Global Privacy Control and the visitor opt-out switch everything off; `/en/privacy` and `/ar/privacy` let a visitor opt out or erase their data. Reports are in Studio → Insights → Analytics (timezone Africa/Cairo, stored as UTC; CSV export; print layout).
+
+Setup: run `supabase/migrations/0013_analytics.sql` in the Supabase SQL editor (the optional `pg_cron` retention line is commented inside). No new environment variables are needed beyond the existing `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` and `NEXT_PUBLIC_SITE_URL`.
+
+Tests: `npm test` (taxonomy and validation). SQL tests are in `tests/sql/` and run against any Postgres 16 with `00_supabase_stub.sql` loaded first.
+
+## Indexing audit
+
+`npm run audit:site -- https://ahmed4k4.vercel.app --out audit-report.md` checks every sitemap URL for status, redirects, robots meta, X-Robots-Tag, canonical, hreflang, JSON-LD validity, thin content and orphan pages. It measures technical indexability only; Google's actual index status is visible only in Search Console.
+
+Owner steps after deploy: (1) Search Console → Sitemaps → resubmit `/sitemap.xml`; (2) URL Inspection → Request indexing for `/en`, `/ar` and the main project pages; (3) request a recrawl of the homepage so Google refreshes the favicon; (4) re-run the audit and compare. Note that content published from Supabase overrides `site.json`, so edit keywords in the Studio too if they were saved there.

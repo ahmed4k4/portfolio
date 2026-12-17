@@ -23,7 +23,7 @@ export default function ProjectCard({ project, lang, categoryName, priority = fa
         <ul className="tags" aria-label={t.stack}>{project.tags.map((tag) => <li key={tag}>{tag}</li>)}</ul>
         <div className="project-actions">
           <Link className="link-arrow" href={`/${lang}/work/${project.id}`}>{t.viewCase}<ArrowUpRight size={15} aria-hidden="true" /></Link>
-          {hasRepo && <a className="link-quiet" href={project.url} target="_blank" rel="noreferrer"><Github size={14} aria-hidden="true" />{t.source}</a>}
+          {hasRepo && <a className="link-quiet" href={project.url} target="_blank" rel="noreferrer" data-track="project_click" data-project={project.id} data-kind="external"><Github size={14} aria-hidden="true" />{t.source}</a>}
         </div>
       </div>
     </article>

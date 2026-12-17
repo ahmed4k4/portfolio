@@ -1,6 +1,7 @@
 'use client'
 import { useState, type FormEvent } from 'react'
 import { Send, CheckCircle2, AlertCircle } from 'lucide-react'
+import { getSessionContext, track } from '../lib/analytics-client'
 
 const T = {
   en: { name: 'Your name', email: 'Your email', subject: 'Subject (optional)', message: 'Tell me about your project…', send: 'Send message', sending: 'Sending…', ok: 'Message sent — I will reply to your email soon.', invalid: 'Please check your details.', errName: 'Please enter your name.', emailBad: 'Please enter a valid email address.', msgShort: 'Please write a slightly longer message.', limit: 'Too many attempts. Please try again in a few minutes.', fail: 'Could not send right now. Please email me directly instead.' },
@@ -17,12 +18,15 @@ export default function ContactForm({ lang }: { lang: 'en' | 'ar' }) {
     const form = e.currentTarget
     const data = Object.fromEntries(new FormData(form)) as Record<string, string>
     setState('sending')
+    track('contact_form_submit') // outcome only; the text typed in the form is never read by analytics
+    data.sid = getSessionContext()?.sid ?? ''; data.page = location.pathname
     try {
       const res = await fetch('/api/contact', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) })
       if (res.ok) { setState('ok'); form.reset(); return }
       if (res.status === 400) setField(((await res.json().catch(() => ({}))) as { field?: string }).field || '')
+      if (res.status === 429 || res.status === 400) track('contact_form_error', { props: { status: res.status } })
       setState(res.status === 429 ? 'limit' : res.status === 400 ? 'invalid' : 'fail')
-    } catch { setState('fail') }
+    } catch { setState('fail'); track('contact_form_error', { props: { status: 0 } }) }
   }
   const msg = state === 'ok' ? t.ok : state === 'invalid' ? (field === 'name' ? t.errName : field === 'email' ? t.emailBad : field === 'message' ? t.msgShort : t.invalid) : state === 'limit' ? t.limit : state === 'fail' ? t.fail : ''
   return (

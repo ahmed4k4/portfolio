@@ -1,5 +1,7 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { LogOut, ArrowDown, ArrowUp, Briefcase, Copy, Eye, FolderKanban, GraduationCap, Images, FileText, LayoutDashboard, Layers, Link2, Menu, Monitor, Palette, Plus, Save, Search, Smartphone, Sparkles, Tags, Trash2, Trophy, Undo2, Upload, User } from 'lucide-react'
+import { Activity } from 'lucide-react'
+import Analytics from './Analytics'
 import { ContentSchema, content, type Content } from '../../src/core/src'
 import { cloud, listFiles, loadContent, removeFile, saveContent, sb, uploadFile, type MediaFile } from './backend'
 
@@ -181,6 +183,7 @@ function Preview({ d }: { d: Content }) {
 
 const SECTIONS: { id: string; label: string; icon: ReactNode; key?: keyof Content; group: string; hint?: string }[] = [
   { id: 'overview', label: 'Overview', icon: <LayoutDashboard size={17} />, group: '' },
+  { id: 'analytics', label: 'Analytics', icon: <Activity size={17} />, group: 'Insights', hint: 'Privacy-first visitor statistics: traffic, pages, CV downloads, sources, journeys, funnels and exports.' },
   { id: 'identity', label: 'Profile & About', icon: <User size={17} />, key: 'identity', group: 'Site', hint: 'Navbar display name (nickname), name, role, bio, photo, CV and contact email.' },
   { id: 'theme', label: 'Theme Studio', icon: <Palette size={17} />, key: 'theme', group: 'Site', hint: 'Five site colors (background, surface, text, primary, secondary), default mode, font and motion level.' },
   { id: 'seo', label: 'SEO', icon: <Search size={17} />, key: 'seo', group: 'Site', hint: 'Page title and description used by search engines.' },
@@ -216,7 +219,7 @@ function Studio({ initial, onSignOut }: { initial: Content; onSignOut?: () => vo
     setSaved(JSON.stringify(d)); setMsg(publish ? 'Published — the site shows these changes' : 'Draft saved (not public yet)')
   }
   const pub = d.projects.filter((p) => p.status === 'published').length
-  const groups = ['', 'Site', 'Content', 'Assets']
+  const groups = ['', 'Insights', 'Site', 'Content', 'Assets']
 
   return (
     <div className={`shell${split ? ' split' : ''}`}>
@@ -228,11 +231,11 @@ function Studio({ initial, onSignOut }: { initial: Content; onSignOut?: () => vo
         <header className="top">
           <button type="button" className="burger" onClick={() => setNav(!nav)} aria-label="Menu"><Menu size={18} /></button>
           <div className="ttl"><h1>{sec.label}</h1>{sec.hint && <p>{sec.hint}</p>}</div>
-          <span className={`chip ${issues.length ? 'bad' : dirty ? 'warn' : 'ok'}`}>{issues.length ? `${issues.length} issue${issues.length > 1 ? 's' : ''}` : dirty ? 'Unsaved changes' : 'All saved'}</span>
+          {tab !== 'analytics' && <><span className={`chip ${issues.length ? 'bad' : dirty ? 'warn' : 'ok'}`}>{issues.length ? `${issues.length} issue${issues.length > 1 ? 's' : ''}` : dirty ? 'Unsaved changes' : 'All saved'}</span>
           <button type="button" aria-pressed={split} onClick={() => setSplit(!split)}><Eye size={15} /> Live preview</button>
           <button type="button" disabled={!dirty} onClick={() => { setD(JSON.parse(saved) as Content); setMsg('') }}><Undo2 size={15} /> Discard</button>
           {cloud && <button type="button" disabled={!dirty || issues.length > 0} onClick={() => void save(false)}><Save size={15} /> Save draft</button>}
-          <button type="button" className="primary" disabled={(!dirty && !cloud) || issues.length > 0} onClick={() => void save(true)}><Save size={15} /> {cloud ? 'Publish' : 'Save & publish'}</button>
+          <button type="button" className="primary" disabled={(!dirty && !cloud) || issues.length > 0} onClick={() => void save(true)}><Save size={15} /> {cloud ? 'Publish' : 'Save & publish'}</button></>}
           {onSignOut && <button type="button" onClick={onSignOut} title="Sign out"><LogOut size={15} /></button>}
         </header>
         {msg && <div className="toast" role="status">{msg}</div>}
@@ -245,11 +248,12 @@ function Studio({ initial, onSignOut }: { initial: Content; onSignOut?: () => vo
                 <div className="card wide"><h3>How it works</h3><p>Everything on the site comes from this content: edit any section on the left, watch it in <b>Live preview</b>, then <b>Save &amp; publish</b>. Profile photo and CV are managed in <b>Profile &amp; About</b> (upload or pick from the Media Library).</p></div>
               </div>
             )}
+            {tab === 'analytics' && <Analytics />}
             {tab === 'media' && <MediaLib />}
             {tab === 'theme' && <div className="card"><div className="row2"><span className="lbl">Quick palettes</span>{PRESETS.map(([n, b, ac, bg, sf, tx]) => <button type="button" key={n} onClick={() => setD((x) => ({ ...x, theme: { ...x.theme, brand: b, accent: ac, bg, surface: sf, text: tx, mode: isLight(bg) ? 'light' : 'dark' } }))}><i className="sw" style={{ background: bg }} /><i className="sw" style={{ background: b }} /><i className="sw" style={{ background: ac }} />{n}</button>)}</div></div>}
             {sec.key && <div className="card"><div className="grid"><Node k={sec.key} v={d[sec.key]} cats={cats} proto={(content as unknown as Record<string, J>)[sec.key] instanceof Array ? ((content as unknown as Record<string, J[]>)[sec.key][0]) : undefined} on={(v) => setD((s) => ({ ...s, [sec.key as string]: v }) as Content)} /></div></div>}
           </div>
-          {split && <Preview d={d} />}
+          {split && tab !== 'analytics' && <Preview d={d} />}
         </div>
       </main>
     </div>

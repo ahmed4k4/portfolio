@@ -1,6 +1,7 @@
 import type { Content, Lang, Project } from '../src/core/src'
 import { tr } from '../src/core/src'
 import type { SpecialtyView } from '../components/SpecialtyPage'
+import { buildFaq } from './faq'
 
 type Json = Record<string, unknown>
 
@@ -58,6 +59,9 @@ export function homeSchema(base: string, lang: Lang, c: Content): Json[] {
     name: tr(c.seo.title, lang), description: tr(c.seo.description, lang), inLanguage: lang,
     isPartOf: { '@id': `${base}/#website` }, mainEntity: { '@id': personId(base) },
     primaryImageOfPage: abs(base, c.seo.ogImage || '/og.png'),
+  }, {
+    '@context': 'https://schema.org', '@type': 'FAQPage', '@id': `${base}/${lang}#faq`, inLanguage: lang,
+    mainEntity: buildFaq(c, lang).map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
   }]
 }
 
@@ -85,12 +89,13 @@ export function projectSchema(base: string, lang: Lang, p: Project, c: Content):
   return [
     crumbs(base, [{ name: c.identity.nickname.en, path: `/${lang}` }, { name: NAV_LABEL[lang].projects, path: `/${lang}/projects` }, { name: tr(p.title, lang), path: `/${lang}/work/${p.id}` }]),
     {
-      '@context': 'https://schema.org', '@type': 'CreativeWork', '@id': `${url}#project`, url, name: tr(p.title, lang), headline: tr(p.title, lang),
+      '@context': 'https://schema.org', '@type': /github\.com/i.test(p.url) ? ['CreativeWork', 'SoftwareSourceCode'] : 'CreativeWork', '@id': `${url}#project`, url, name: tr(p.title, lang), headline: tr(p.title, lang),
       description: tr(p.summary, lang), inLanguage: lang, keywords: p.tags.join(', '),
       ...(category ? { genre: tr(category.name, lang) } : {}),
       image: p.gallery.map((src) => abs(base, src)),
       author: { '@id': personId(base) }, creator: { '@id': personId(base) }, isPartOf: { '@id': `${base}/#website` },
       ...(/^https?:\/\//i.test(p.url) ? { sameAs: p.url } : {}),
+      ...(/github\.com/i.test(p.url) ? { codeRepository: p.url } : {}),
     },
   ]
 }
